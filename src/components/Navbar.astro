@@ -9,14 +9,14 @@ const navItem = (isActive: boolean) =>
     : 'px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-[#141413] hover:bg-[#FAF6ED] uppercase whitespace-nowrap transition-colors';
 ---
 <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-    <!-- Identity Pill -->
-    <a href="/" class="pointer-events-auto nb-pill nb-pill-hover bg-white px-3 py-1.5 shrink-0">
-      <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FBBF24] border-2 border-[#141413] text-[11px] font-extrabold text-[#141413]">PK</span>
-      <span class="font-bold text-xs tracking-wide text-[#141413] pr-1 whitespace-nowrap">Pavan Kumar S.</span>
-    </a>
+  <div class="max-w-7xl mx-auto flex items-center justify-between md:justify-center gap-3 relative">
+    <!-- Mobile Menu Trigger (left on <md) -->
+    <button id="nb-mob-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="pointer-events-auto nb-pill nb-pill-hover md:hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white text-xs font-extrabold uppercase tracking-wider text-[#141413] cursor-pointer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
 
-    <!-- Clean 5-Link Center Pill -->
+    <!-- Centered Pill Nav (md+) -->
     <nav aria-label="Primary" class="pointer-events-auto hidden md:flex items-center gap-1 rounded-full bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] px-2 py-1.5 relative">
       <a class={navItem(active === 'home')} href="/">Home</a>
       <div class="relative" id="nb-work-wrap">
@@ -67,16 +67,13 @@ const navItem = (isActive: boolean) =>
     </nav>
 
     <!-- Right Utilities -->
-    <div class="pointer-events-auto flex items-center gap-2 shrink-0">
+    <div class="pointer-events-auto flex items-center gap-2 shrink-0 md:absolute md:right-0">
       <button id="nb-cmd-btn" type="button" class="nb-pill nb-pill-hover hidden sm:inline-flex bg-white px-3 py-1.5 text-xs font-extrabold text-[#141413] cursor-pointer">
         <span>⌘K</span>
       </button>
       <a href="/#contact" class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold tracking-wider uppercase text-[#141413]">
         Connect
       </a>
-      <button id="nb-mob-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="nb-pill nb-pill-hover md:hidden inline-flex items-center justify-center w-9 h-9 bg-white text-[#141413] cursor-pointer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
     </div>
   </div>
 </header>
