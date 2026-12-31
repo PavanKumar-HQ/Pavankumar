@@ -1,0 +1,90 @@
+[
+  {
+    "id": "brandex-studio",
+    "title": "Brandex Studio",
+    "category": "brandex",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCJEbss4121SaHEu-di2Z1o5pJMbBh6mybq6uwJc7IpvSSpiTIPJ7ur8hduIocBaU_iLTFeDRNGT--kvWyzYQFrP5qa1Bzk7E0H0An6eO6hEld9P29D9ehYlggB86egxdBM934wtjQJqBIj02bnq9voU7CFiuiwLn4xnxyHELD5J18WOVwazx92CU9Cq34pdENoDGVciROs_XqS7eCTO9nCUx3KxDYPnzi1MDMiJqcPPIjB7vxqDWBjBebuwaedOg",
+    "caption": "Product strategy and engineering in Bengaluru."
+  },
+  {
+    "id": "brandex-demo",
+    "title": "Brandex Product Demo",
+    "category": "brandex",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA13oTB5eloRTsixbbfTh2DLE9sYpuyAyZuRlpIqEKtnj5rlpBP_yh3aMtuctuQjHrdaTQas7gH-6c-qx5Yn18U8J02Dsie9vLrnCb1FQZ4a3G4XBYFrtxkmp9tGtQYA-jaMUyUYIAcAyrkhMlHOeZvGuZ8Ry_97xUSynh1uA_sgB_5T8WxrsGz9xs1nakIOdElp_LDZB0jJHTwgXxkNvc0h3L8j5CJ2ZUU2Da9T-rzXl37YwXZUPUasgMDF9w3BA",
+    "caption": "Clean workflow automation and client demos."
+  },
+  {
+    "id": "brandex-strategy",
+    "title": "Brandex Strategy Session",
+    "category": "brandex",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuC9tRkRlI84HrbRQuwW05CMqASWuROO_1yFwZ7fYas_yPFwf3T7KR_iOdGsQZI8oJiDI1OHdyxIwt7_d85rKzXfs8c-UCYVnVRJ6WNuL_LmdjvF0Rk7exUJtJLGGrRXff5rg3N0hEQ2FiOvqxB8jLdISZ3m6HdXiYsFUJfMA9QK6wl5fS_jG0XWkVX7pJmymcMg5oGD6mVRjItLfF9tLZpchwcjTttQtVTdJXrsGM6poYwk2EOfaO7v-Af_3iWglA",
+    "caption": "Architecture and FinTech workflow whiteboarding."
+  },
+  {
+    "id": "genius-workshop",
+    "title": "Geniusphere Workshop",
+    "category": "geniusphere",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDHRhraQnHXWjPPluWzPCAWQ_lB6waOtXB9ehhBLFDNsQa2pr08N_emfXsTi9lS5XBLPD9tCXkACYC7a_c828Krb5fVCPHuAfAwIBYSPLgtF6uT8dK5zUjqEn3qSHdCteeWpzxAniWtMBA_TUtY0v5KaFUdJbqgCvYisI2Dt8ab6nlgvTlPkMzVf-DzUR697EGXlBacXpZ-fhaA8mLhqMCz9HBpEXM2OO4kNtAJ_b4tWr7fW0TolwVi5lHAyRHk-g",
+    "caption": "AI literacy and hands-on student mentoring."
+  },
+  {
+    "id": "genius-unplugged",
+    "title": "Unplugged CS Session",
+    "category": "geniusphere",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCeBo6gpUMpdDovFnifJHf0dixd5fFMJ19QlVbrLFOw3IS5qiAfBAC-G22XiP44rXENjBDXeWYEp4Ly4MBD6ql2q_2mcTmBcf20n6Z-VQsAIid_A-FfMWFu7TpQnNwkutKcORBoJLKcnGNm8wb-Z0Xi61aPQbL448MvvIMHzNPY48JN5aHo5Rd9wihamcfCwYwGb7HRlNmOMn7JvLASQcn0g2aVidYE4y8AcMmp_TBjnokmrNKhugPg5u_xuNWxPA",
+    "caption": "Teaching logic and computing without individual laptops."
+  },
+  {
+    "id": "genius-classroom",
+    "title": "Classroom Outreach",
+    "category": "geniusphere",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuBPtF2G7Ga9MJ797pX2G5oFN4Ae0MPctasqulMwNJ72YPK6_HqN_6hcF2GRULx4ondJhu55JjxvEWKTtgWt9GehPbap5x0G_haVglRYArSIqnxY0WxvjduYZ9jlP9qjWcaQW8PgcwfDXjhXazvTe9bG6rrbISlMak1JOT7P6429HP580EcoMD49iG4BjwdWSiBc79NrrOe7bSKXFGFiEPnLG5yKUyYbNLin4n_s4mbGzQxdH5Q9hW5KoJCAt0GF_g",
+    "caption": "Interactive workshops at local Bengaluru schools."
+  },
+  {
+    "id": "zerodha-session",
+    "title": "Varsity Tribe Session",
+    "category": "zerodha",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuC32L-fJxQmekn-4GkEEAc19aDcp1bFirof3sEPWQZxySas9AyMEYLItIgXsIZWmlg1kcmnwZYgvggcAsEH6YStilpdpA350EQy1DemM0LrN5jMAqMhWdpRPhkBBiE_h3wh28UhiYGeW_nKk2kUgnpRRY9P6PTYPuPLo-MbR1f_1CIs2Wz31Yd10Wy9dBy86STn2Hp-uSWKX19jGHKycEMJwTmmw2tcDCSZdsx03nERplaFjCsOWXAtn_mD_Guz_w",
+    "caption": "Financial literacy and compounding basics on the board."
+  },
+  {
+    "id": "zerodha-class",
+    "title": "Government School Session",
+    "category": "zerodha",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDlAXinmB4aeSTe8tFjQxdsy3SKy1u00ikuVAYhtT7hiP2VpMjjl9bzRuYWdUBzOggj9hcr6lVvYDZhr7a0lK_-wFwN1Oc4I2QOkKYp-y7GOGpEHBgUDQvB6woxf_Mz2oR-iEPulSLLA-6SJ4S5ZFAOt1nM60GFuKnp63KLoTDnAeFEP0ok19hvfQXwHLDKiALgwvtoPFR0xTdeHKl1cCJZ6peo7w3ft1cdiVsvCqLixNt9bvj8K492D5znPPIacg",
+    "caption": "Pocket money, budgeting games, and UPI safety."
+  },
+  {
+    "id": "hackathon-bcu",
+    "title": "BCU Innovex \u2014 22h Sprint",
+    "category": "volunteering",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuB_31RHJ3Xcfj3RYz4g-DiYuSrKYJF-V_xGp9MKCWkP_veddeka7tf5KV1Av3sj6ufIbIPLEbPT7Fn_x3bDn5tuzkKC7zsHyhAI9a7-iLoDysC5ZvNePSTXBXsPNUYfDy4Pujg_xxFEWE5v0mLjXpq2ZavWwFODIpIiaxv9kuhYA2-jr8gjEY_cR8dqmMSpKZTyf7eDzpCzhpQnIHT9WlMVNRjobHwxgeo0WafQgw4WJ5Qto0wMjAqcGqZIs1I_OQ",
+    "caption": "Building and shipping under a 22-hour clock."
+  },
+  {
+    "id": "hackathon-jss",
+    "title": "JSS Navotthana \u2014 24h Sprint",
+    "category": "volunteering",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuC8SBmkfZA56A3xqGQ0knLA227Bb_e_dQYM7xch8C8a6uCkm8YaGeZqe4ogHDgjN4zpyVgME8TaRW-Q0DGYvkSwQ_0wad1ZubIlhxJQlNVWcqNl885XB9fO7bVsgS4EqGOpmLnBMirIs_lK1XRYFsXQUMUhg7jWjxbAms-W2x2-4svdQkGkzTysGJioDacb5ps8que7gGYN8LHJ_8CmfY6809pdc_MKE6Q3uSDAJJyF65fq_gAaG0usOZG_tlpVoQ",
+    "caption": "24-hour student hackathon collaboration."
+  },
+  {
+    "id": "pes-campus",
+    "title": "PES University",
+    "category": "education",
+    "type": "photo",
+    "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDJDfow5GDp-MsPg8fkbceME22Ncv31BpMXk0_jVS22XkvdcDt_gu8cn6dIezudD8MQW2vQlpaLwGGnkDGwHLQvBghJvaoyvT4dKB_XE5oPYfVErM4sy4AQhepp7rvaQtG2sGBFkk1I7RGSV3YvnS_Mg760lNJGgrMnBCArGlHSJVBpXqMHItTLSKdu3J2wTbmvB1ZAbsdTLyh6B70FvBoWHi_NBamnH9Bs6azQTMumtp_FbFHvYxAvCQqhOa4AoQ",
+    "caption": "MCA coursework and campus life in Bengaluru."
+  }
+]

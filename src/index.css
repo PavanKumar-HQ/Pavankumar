@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FBF7F0;
+  --color-paper-tint: #F3ECE0;
+  --color-ink: #171513;
+  --color-muted: #5F5852;
+  --color-cobalt: #7C3AED;
+  --color-vermilion: #FF5A5F;
+  --color-emerald: #00A878;
+  --color-saffron: #F59E0B;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.rule-t {
+  border-top: 1px solid rgba(23, 21, 19, 0.11);
+}
+
+.rule-b {
+  border-bottom: 1px solid rgba(23, 21, 19, 0.11);
+}
+
+.nav-solid {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 34px rgba(23, 21, 19, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(23, 21, 19, 0.04);
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 30px rgba(23, 21, 19, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.soft-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(23, 21, 19, 0.08);
+  box-shadow: 0 2px 12px rgba(23, 21, 19, 0.03);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.soft-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(124, 58, 237, 0.28);
+  box-shadow: 0 14px 32px rgba(23, 21, 19, 0.08);
+}
+
+.editorial-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover {
+  background-size: 100% 1.5px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background-color: #7C3AED;
+  color: #FBF7F0;
+}

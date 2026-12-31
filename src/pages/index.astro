@@ -1,0 +1,2537 @@
+---
+// Pavan Kumar S. — Editorial FinTech Portfolio (Astro)
+---
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pavan Kumar S. — FinTech Founder, CEO &amp; Student Educator</title>
+<meta name="description" content="Pavan Kumar S. — CEO at Brandex, Founder of Geniusphere, Zerodha Varsity Tribe Founding Member. Bridging FinTech workflows and unplugged CS education in Bengaluru."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Pavan Kumar S. — FinTech Founder, CEO &amp; Student Educator"/>
+<meta property="og:description" content="Building financial technology workflows, unplugged computer science education, and student-led literacy initiatives across Bengaluru."/>
+<meta property="og:image" content="/bridge-the-gap.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries" is:inline></script>
+<script id="tailwind-config" is:inline>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#8d3000",
+            "on-primary-fixed": "#25005a",
+            "on-primary": "#ffffff",
+            "background": "#fbf8fc",
+            "surface-dim": "#EDE9F2",
+            "on-primary-fixed-variant": "#0F766E",
+            "on-secondary-container": "#006f66",
+            "on-tertiary-fixed-variant": "#7f2b00",
+            "surface-container-high": "#F3EFF6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#370e00",
+            "primary-fixed": "#CCFBF1",
+            "outline": "#78716C",
+            "surface-container-highest": "#E8E3EE",
+            "outline-variant": "#E4E1E6",
+            "surface-tint": "#0D9488",
+            "inverse-primary": "#99F6E4",
+            "surface": "#fbf8fc",
+            "secondary-fixed": "#89f5e7",
+            "on-surface-variant": "#4a4455",
+            "inverse-on-surface": "#F4F0F7",
+            "on-secondary-fixed-variant": "#005049",
+            "on-surface": "#1b1b1e",
+            "secondary": "#006a61",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#b54000",
+            "on-secondary-fixed": "#00201d",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb599",
+            "primary-container": "#0D9488",
+            "tertiary-fixed": "#ffdbce",
+            "secondary-fixed-dim": "#6bd8cb",
+            "surface-container": "#F3EFF6",
+            "surface-container-low": "#F7F4FA",
+            "secondary-container": "#86f2e4",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#99F6E4",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "primary": "#0F766E",
+            "on-tertiary-container": "#ffe0d5",
+            "on-background": "#1b1b1e",
+            "surface-bright": "#fbf8fc",
+            "surface-variant": "#E4E1E6",
+            "on-primary-container": "#CCFBF1",
+            "inverse-surface": "#303033",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Newsreader"],
+            "label-mono": ["DM Sans"],
+            "display-lg-mobile": ["Newsreader"],
+            "body-md": ["DM Sans"],
+            "body-sm": ["DM Sans"],
+            "headline-sm": ["DM Sans"],
+            "display-lg": ["Newsreader"],
+            "body-lg": ["DM Sans"],
+            "headline-md": ["Newsreader"],
+            "label-lg": ["DM Sans"],
+            "metric-mono": ["DM Sans"],
+            "headline-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "label-mono": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "metric-mono": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style is:inline>
+    .font-serif-ed { font-family: 'Newsreader', serif; }
+    .font-mono-ed { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    @keyframes pkHeroEnter {
+      from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .pk-hero-enter {
+      animation: pkHeroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .pk-hero-enter-delay {
+      animation: pkHeroEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+    .pk-magnetic {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      will-change: transform;
+    }
+    .pk-shelf-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 12px 0;
+    overflow-x: auto;
+  }
+  .pk-book-3d {
+    position: relative;
+    height: 270px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    border-radius: 2px 2px 0 0;
+    overflow: hidden;
+    box-shadow: 2px 0 6px rgba(27, 27, 30, 0.16), -1px 0 2px rgba(0, 0, 0, 0.08);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    transform-origin: bottom center;
+    display: block;
+  }
+  .pk-book-3d img {
+    display: block;
+    height: 100%;
+    width: auto;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pk-book-3d.is-open {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 20px -8px rgba(27, 27, 30, 0.28);
+    z-index: 8;
+  }
+  .pk-book-3d:hover {
+    transform: translateY(-16px) rotate(-1deg);
+    box-shadow: 0 22px 30px -8px rgba(27, 27, 30, 0.34);
+    z-index: 12;
+  }
+  .pk-shelf-plank {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #E8DFD1 0%, #D4C5AE 45%, #BFA98B 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 12px 24px -8px rgba(68, 49, 28, 0.32),
+      0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+  .pk-cmd-item.is-active {
+    background: rgba(13, 148, 136, 0.12);
+    color: #0F766E;
+  }
+  .pk-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .pk-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(280px circle at var(--sx, -200px) var(--sy, -200px), rgba(13, 148, 136, 0.10), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  .pk-spotlight:hover::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+      .pk-hero-enter, .pk-hero-enter-delay { animation: none; }
+    }
+    .font-headline-sm { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; font-weight: 600; }
+    .font-headline-md { font-family: 'Newsreader', serif; font-weight: 500; }
+    .font-headline-lg { font-family: 'Newsreader', serif; font-weight: 500; }
+    .ledger-canvas {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background-color: #fbf8fc;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 82% 6%, rgba(13, 148, 136, 0.09), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 10% 42%, rgba(234, 88, 12, 0.055), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 75% 82%, rgba(139, 92, 246, 0.05), transparent 65%),
+        radial-gradient(circle, rgba(123, 116, 135, 0.14) 1px, transparent 1px),
+        linear-gradient(to right, rgba(123, 116, 135, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 116, 135, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 96px 96px, 96px 96px;
+    }
+    .pk-tape {
+      position: absolute;
+      width: 78px;
+      height: 24px;
+      background: linear-gradient(180deg, rgba(247, 236, 189, 0.82) 0%, rgba(236, 219, 158, 0.72) 100%);
+      border-left: 1px dashed rgba(180, 155, 95, 0.35);
+      border-right: 1px dashed rgba(180, 155, 95, 0.35);
+      box-shadow: 0 2px 6px rgba(24, 24, 27, 0.10);
+      backdrop-filter: blur(2px);
+      z-index: 20;
+      pointer-events: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s ease-out, opacity 0.2s ease-out;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-item[data-open="false"] .accordion-inner {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-top-width: 0 !important;
+    }
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+      transition: padding 0.28s ease-out;
+    }
+    .accordion-item[data-open="true"] [data-icon="expand_more"] {
+      transform: rotate(180deg);
+    }
+  
+  @keyframes pkPlaneFloat {
+    0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+    50% { transform: translate(6px, -8px) rotate(2deg); }
+  }
+  .pk-plane-float {
+    animation: pkPlaneFloat 3.6s ease-in-out infinite;
+  }
+  .pk-shelf-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 12px 0;
+    overflow-x: auto;
+  }
+  .pk-book-3d {
+    position: relative;
+    height: 270px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    border-radius: 2px 2px 0 0;
+    overflow: hidden;
+    box-shadow: 2px 0 6px rgba(27, 27, 30, 0.16), -1px 0 2px rgba(0, 0, 0, 0.08);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    transform-origin: bottom center;
+    display: block;
+  }
+  .pk-book-3d img {
+    display: block;
+    height: 100%;
+    width: auto;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pk-book-3d.is-open {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 20px -8px rgba(27, 27, 30, 0.28);
+    z-index: 8;
+  }
+  .pk-book-3d:hover {
+    transform: translateY(-16px) rotate(-1deg);
+    box-shadow: 0 22px 30px -8px rgba(27, 27, 30, 0.34);
+    z-index: 12;
+  }
+  .pk-shelf-plank {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #E8DFD1 0%, #D4C5AE 45%, #BFA98B 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 12px 24px -8px rgba(68, 49, 28, 0.32),
+      0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+  .pk-cmd-item.is-active {
+    background: rgba(13, 148, 136, 0.12);
+    color: #0F766E;
+  }
+  .pk-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .pk-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(280px circle at var(--sx, -200px) var(--sy, -200px), rgba(13, 148, 136, 0.10), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  .pk-spotlight:hover::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pk-plane-float { animation: none !important; }
+  }
+  .pk-reveal {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+    transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    will-change: opacity, transform;
+  }
+  .pk-reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+  /* Thin top scroll progress indicator */
+  #pk-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 100;
+    background: linear-gradient(90deg, #0D9488 0%, #EA580C 60%, #D97706 100%);
+    pointer-events: none;
+    transition: width 40ms linear;
+  }
+
+  /* Open hairline row hover sweep (zero box borders) */
+  .pk-row {
+    position: relative;
+    transition: transform 0.32s cubic-bezier(0.22,1,0.36,1), background-color 0.28s ease, border-color 0.28s ease;
+  }
+  .pk-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--row-accent, #0D9488);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+  }
+  .pk-row:hover {
+    background-color: rgba(255, 255, 255, 0.55);
+    transform: translateX(6px);
+  }
+  .pk-row:hover::before {
+    transform: scaleY(0.72);
+  }
+  .pk-row .pk-row-arrow {
+    transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), color 0.25s ease;
+  }
+  .pk-row:hover .pk-row-arrow {
+    transform: translate(4px, -2px);
+    color: var(--row-accent, #0D9488);
+  }
+
+  /* Borderless photo hover zoom (composes cleanly with scroll parallax --py) */
+  .pk-photo-frame {
+    overflow: hidden;
+    border-radius: 1.125rem;
+    transform: translate3d(0, var(--py, 0px), 0);
+    transition: box-shadow 0.45s cubic-bezier(0.22,1,0.36,1), filter 0.35s ease;
+    will-change: transform;
+  }
+  .pk-photo-frame img {
+    transition: transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    will-change: transform;
+  }
+  .pk-photo-group:hover .pk-photo-frame {
+    transform: translate3d(0, calc(var(--py, 0px) - 6px), 0);
+    box-shadow: 0 22px 44px -18px rgba(27, 27, 30, 0.24);
+  }
+  .pk-photo-group:hover .pk-photo-frame img {
+    transform: scale(1.065);
+  }
+
+  /* Smooth slow hover-reveal drawer for Initiative cards */
+  .pk-venture-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pk-venture-reveal > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .pk-tilt:hover .pk-venture-reveal,
+  .pk-tilt:focus-visible .pk-venture-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* 3D pointer-reactive tilt & spotlight sheen on Initiative portals */
+  .pk-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.38s cubic-bezier(0.22,1,0.36,1), box-shadow 0.38s ease;
+    will-change: transform;
+  }
+  .pk-tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+  }
+  .pk-tilt:hover::after {
+    opacity: 1;
+  }
+
+  /* Parallax hero frame transition */
+  .pk-hero-frame {
+    will-change: transform;
+    transition: box-shadow 0.35s ease, z-index 0s;
+  }
+  .pk-hero-frame:hover {
+    z-index: 35 !important;
+    box-shadow: 0 28px 56px -18px rgba(27, 27, 30, 0.28) !important;
+  }
+
+  .pk-shelf-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 12px 0;
+    overflow-x: auto;
+  }
+  .pk-book-3d {
+    position: relative;
+    height: 270px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background: transparent;
+    border-radius: 2px 2px 0 0;
+    overflow: hidden;
+    box-shadow: 2px 0 6px rgba(27, 27, 30, 0.16), -1px 0 2px rgba(0, 0, 0, 0.08);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    transform-origin: bottom center;
+    display: block;
+  }
+  .pk-book-3d img {
+    display: block;
+    height: 100%;
+    width: auto;
+    user-select: none;
+    pointer-events: none;
+  }
+  .pk-book-3d.is-open {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 20px -8px rgba(27, 27, 30, 0.28);
+    z-index: 8;
+  }
+  .pk-book-3d:hover {
+    transform: translateY(-16px) rotate(-1deg);
+    box-shadow: 0 22px 30px -8px rgba(27, 27, 30, 0.34);
+    z-index: 12;
+  }
+  .pk-shelf-plank {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #E8DFD1 0%, #D4C5AE 45%, #BFA98B 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 12px 24px -8px rgba(68, 49, 28, 0.32),
+      0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+  .pk-cmd-item.is-active {
+    background: rgba(13, 148, 136, 0.12);
+    color: #0F766E;
+  }
+  .pk-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .pk-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(280px circle at var(--sx, -200px) var(--sy, -200px), rgba(13, 148, 136, 0.10), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  .pk-spotlight:hover::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pk-reveal, .pk-row, .pk-photo-frame, .pk-photo-frame img, .pk-tilt, .pk-strip-track {
+      transition: none !important;
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+  header nav a.is-active { background: #0D9488; color: #FFFFFF !important; padding: 5px 14px; border-radius: 999px; }
+  header nav a { padding: 5px 10px; border-radius: 999px; transition: all 0.2s ease; }
+  .pk-dock-link.is-active { background: #0D9488; color: #FFFFFF !important; }
+  #chapter-rail { right: 18px !important; }
+  #chapter-rail .rail-dot span:first-child { white-space: nowrap; pointer-events: none; }
+  #chapter-rail .rail-dot.is-active span:last-child { background: #0D9488 !important; width: 22px !important; height: 8px !important; }
+  #chapter-rail .rail-dot.is-active:hover span:first-child { opacity: 1 !important; color: #0D9488 !important; border-color: #0D9488 !important; }
+
+  
+  .pk-glass {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(28px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 10px 34px rgba(24, 24, 27, 0.08), inset 0 1px 1px rgba(255,255,255,1), inset 0 -1px 0 rgba(13,148,136,0.06) !important;
+  }
+  /* Apple-style Refractive Liquid Glass Navbar */
+  header.pk-liquid-nav,
+  header {
+    background: linear-gradient(135deg, rgba(250, 248, 244, 0.92) 0%, rgba(255, 255, 255, 0.88) 50%, rgba(250, 248, 244, 0.92) 100%) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    border: 1px solid rgba(20, 20, 19, 0.10) !important;
+    box-shadow:
+      0 14px 36px -12px rgba(24, 24, 27, 0.16),
+      0 2px 8px rgba(13, 148, 136, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    overflow: hidden;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.06) 44%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.28) 100%);
+    z-index: 0;
+  }
+  header > * {
+    position: relative;
+    z-index: 1;
+  }
+  .filter-btn.bg-on-surface {
+    background: #0D9488 !important;
+    color: #FFFFFF !important;
+  }
+  .pk-venture-card { cursor: pointer; }
+
+  
+  @keyframes pkMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .pk-strip-track {
+    animation: pkMarquee 32s linear infinite;
+  }
+  .pk-strip-wrap:hover .pk-strip-track {
+    animation-play-state: paused;
+  }
+  .pk-manifesto-word {
+    transition: color 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    padding: 0 2px;
+  }
+  .pk-manifesto-word:hover {
+    color: #0D9488;
+    border-bottom-color: #0D9488;
+  }
+  /* Blinking cursor for Hero typewriter */
+  @keyframes pkBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .pk-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #0D9488;
+    margin-left: 3px;
+    vertical-align: -0.14em;
+    animation: pkBlink 0.9s steps(1) infinite;
+  }
+  /* Prevent harsh color flash on click/tap */
+  * { -webkit-tap-highlight-color: transparent; }
+  #education, #education *, #hero, #hero * { outline: none; }
+  ::selection { background: rgba(27, 27, 30, 0.1); color: inherit; }
+  .pk-social-icon {
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+  .pk-social-icon:hover {
+    transform: translateY(-2px);
+  }
+  .pk-social-ig:hover { color: #E4405F !important; border-color: #E4405F !important; background: #FFF0F3 !important; }
+  .pk-social-li:hover { color: #0A66C2 !important; border-color: #0A66C2 !important; background: #EFF6FF !important; }
+  .pk-social-gh:hover { color: #18181B !important; border-color: #18181B !important; background: #F4F4F5 !important; }
+  .pk-social-yt:hover { color: #FF0000 !important; border-color: #FF0000 !important; background: #FEF2F2 !important; }
+  .pk-social-x:hover { color: #000000 !important; border-color: #000000 !important; background: #F4F4F5 !important; }
+  .pk-social-or:hover { color: #A6CE39 !important; border-color: #A6CE39 !important; background: #F7FEE7 !important; }
+
+</style>
+</head>
+<body class="ledger-canvas text-on-surface antialiased">
+<!-- SVG Refraction Filter for Apple-style Liquid Glass Navbar -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+  <defs>
+    <filter id="pk-liquid-filter" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<div id="pk-scroll-progress" aria-hidden="true"></div>
+<canvas id="pk-three-bg" class="pointer-events-none fixed inset-0 z-0 w-full h-full opacity-55" aria-hidden="true"></canvas>
+<!-- Top Floating Liquid Glass Pill Navbar -->
+<header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-2 lg:gap-4 px-4 sm:px-5 lg:px-6 py-2 max-w-5xl w-11/12 rounded-full bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant shadow-md">
+<div class="flex items-center gap-4 shrink-0">
+<a class="font-headline-md text-base lg:text-headline-md text-on-surface font-bold tracking-tight whitespace-nowrap" href="#hero">Pavan Kumar S.</a>
+</div>
+<nav class="hidden md:flex items-center md:gap-2.5 lg:gap-6">
+<a class="font-label-lg text-[13px] lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="#initiatives">Initiatives</a>
+<a class="font-label-lg text-[13px] lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="#education">Education</a>
+<a class="font-label-lg text-[13px] lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="#volunteering">Volunteering</a>
+<a class="font-label-lg text-[13px] lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="#media">Media</a>
+<a class="font-label-lg text-[13px] lg:text-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200 whitespace-nowrap" href="/about">About</a>
+</nav>
+<div class="flex items-center gap-2 shrink-0">
+<a class="px-3.5 lg:px-4 py-1.5 rounded-full text-white font-label-lg text-[13px] lg:text-label-lg shadow-sm hover:opacity-90 transition-all duration-200 active:scale-95 whitespace-nowrap" style="background:#0D9488;" href="#contact">
+        Connect
+      </a>
+<button id="pk-mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 border border-[#E4E1E6] text-[#1b1b1e] cursor-pointer">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+</div>
+</header>
+<div id="pk-mobile-menu" class="hidden md:hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E4E1E6] shadow-xl p-3 space-y-1">
+  <a class="pk-mob-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="#initiatives">Initiatives</a>
+  <a class="pk-mob-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="#education">Education</a>
+  <a class="pk-mob-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="#volunteering">Volunteering</a>
+  <a class="pk-mob-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="/moments">Moments Archive</a>
+  <a class="pk-mob-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="/notes">Notes &amp; Reflections</a>
+  <a class="pk-mob-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[#0D9488] hover:bg-[#F3EFF6]" href="/about">About &amp; Certificates</a>
+</div>
+<!-- Main Content -->
+<main class="relative overflow-x-hidden">
+<!-- Subtle Architectural Ledger Market-Curve SVG Background -->
+<div id="pk-bg-curves" class="pointer-events-none fixed inset-0 z-0 opacity-25 will-change-transform">
+<svg class="w-full h-full" fill="none" preserveaspectratio="none" viewbox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+<path d="M-40 680 C 220 650, 380 540, 620 490 C 860 440, 1080 280, 1480 180" stroke="#78716C" stroke-dasharray="4 4" stroke-width="1"></path>
+<path d="M-40 760 C 280 730, 520 620, 780 520 C 1040 420, 1240 310, 1480 240" stroke="#D6D0C4" stroke-width="1"></path>
+<g stroke="#D6D0C4" stroke-width="1">
+<line x1="120" x2="120" y1="880" y2="896"></line>
+<line x1="240" x2="240" y1="872" y2="896"></line>
+<line x1="360" x2="360" y1="884" y2="896"></line>
+<line x1="480" x2="480" y1="868" y2="896"></line>
+<line x1="600" x2="600" y1="878" y2="896"></line>
+<line x1="720" x2="720" y1="864" y2="896"></line>
+<line x1="840" x2="840" y1="882" y2="896"></line>
+<line x1="960" x2="960" y1="870" y2="896"></line>
+<line x1="1080" x2="1080" y1="876" y2="896"></line>
+<line x1="1200" x2="1200" y1="862" y2="896"></line>
+<line x1="1320" x2="1320" y1="880" y2="896"></line>
+</g>
+</svg>
+</div>
+<section class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 md:px-8 pt-24 pb-12 md:pt-32 md:pb-20" id="hero">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+    <div class="lg:col-span-7 pk-glass pk-spotlight rounded-3xl p-6 sm:p-10 flex flex-col justify-between gap-6 pk-hero-enter border border-[#E4E1E6]">
+      <div class="space-y-4">
+        <h1 class="text-on-surface font-medium" style="font-family:'Newsreader',serif;font-size:clamp(2.5rem,5.6vw,4.75rem);line-height:0.96;letter-spacing:-0.035em;">
+          Pavan Kumar S.
+        </h1>
+        <p class="font-label-mono text-xs sm:text-base font-medium text-[#0D9488] min-h-[2.6rem] sm:min-h-[1.75rem] leading-snug">
+          <span id="pk-typewriter"></span><span class="pk-cursor" aria-hidden="true"></span>
+        </p>
+        <p class="font-body-lg text-sm sm:text-lg text-on-surface-variant max-w-xl leading-relaxed">
+          Building financial technology workflows, unplugged computer science education, and student-led literacy initiatives across Bengaluru classrooms and campuses.
+        </p>
+      </div>
+      <div class="space-y-6 pt-1">
+        <div class="flex flex-wrap items-center gap-3">
+          <a class="pk-magnetic inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#0D9488] text-white font-label-lg text-sm font-semibold shadow-md hover:bg-[#0F766E] active:scale-95" href="#initiatives">
+            Explore Work <span aria-hidden="true">→</span>
+          </a>
+          <a class="pk-magnetic inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white border border-[#E4E1E6] text-on-surface font-label-lg text-sm font-semibold hover:border-[#0D9488] hover:text-[#0D9488] shadow-sm" href="/about">
+            About Me
+          </a>
+        </div>
+        <div class="pt-5 border-t border-[#E4E1E6] grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/brandex" class="group block">
+            <p class="font-label-mono text-[10px] text-on-surface-variant">01</p>
+            <p class="font-headline-sm text-base font-bold text-[#0D9488] leading-tight group-hover:underline">Brandex</p>
+            <p class="text-xs text-on-surface-variant">Co-Founder &amp; CEO</p>
+          </a>
+          <a href="/geniusphere" class="group block">
+            <p class="font-label-mono text-[10px] text-on-surface-variant">02</p>
+            <p class="font-headline-sm text-base font-bold text-[#EA580C] leading-tight group-hover:underline">Geniusphere</p>
+            <p class="text-xs text-on-surface-variant">Founder &amp; Managing Director</p>
+          </a>
+          <a href="/zerodha" class="group block">
+            <p class="font-label-mono text-[10px] text-on-surface-variant">03</p>
+            <p class="font-headline-sm text-base font-bold text-[#1b1b1e] leading-tight group-hover:underline">Varsity Tribe</p>
+            <p class="text-xs text-on-surface-variant">Founding Member</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 pk-hero-enter-delay flex items-center justify-center pt-2 lg:pt-0">
+      <div class="relative w-full max-w-[300px] sm:max-w-[360px] bg-white p-3.5 pb-6 rounded-sm border border-[#E4E1E6] shadow-[0_24px_54px_rgba(24,24,27,0.13)] -rotate-[1.8deg] hover:rotate-0 transition-transform duration-500">
+        <span class="pk-tape -top-3 left-4 -rotate-[22deg]" aria-hidden="true"></span>
+        <span class="pk-tape -top-3 right-4 rotate-[20deg]" aria-hidden="true"></span>
+        <div class="aspect-[4/5] rounded-xs overflow-hidden bg-[#F3EFF6]">
+          <img alt="Pavan Kumar S." class="w-full h-full object-cover object-top" src="/media/hero-portrait.jpg"/>
+        </div>
+        <p class="mt-4 text-center text-sm italic text-[#4a4455]" style="font-family:'Newsreader',serif;">Bengaluru · Builder &amp; Educator</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 2. HORIZONTAL PHOTO & VIDEO GALLERY STRIP -->
+<section class="relative z-10 py-10 border-y border-outline-variant bg-surface-container-low/60" id="gallery-strip">
+<div class="max-w-7xl mx-auto px-6 md:px-8 mb-5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Workshops, campus meetups &amp; hackathon reels</span>
+</div>
+<a class="inline-flex items-center gap-1.5 rounded-full bg-white border border-outline-variant px-4 py-1.5 text-xs font-semibold text-[#141413] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-colors whitespace-nowrap" href="/moments">View full archive →</a>
+</div>
+<div class="pk-strip-wrap overflow-hidden pb-3"><div class="pk-strip-track flex gap-6 w-max px-6">
+<!-- Strip Item 1 -->
+<article class="pk-photo-group flex-none w-72 rounded-2xl bg-white/85 backdrop-blur-md border border-[#E2DDD3] shadow-[0_6px_20px_rgba(27,27,30,0.06)] overflow-hidden hover:shadow-[0_16px_36px_rgba(13,148,136,0.14)] transition-all duration-300 cursor-pointer">
+<div class="h-1 w-full bg-[#0D9488]"></div>
+<div class="pk-photo-frame !rounded-none aspect-video bg-surface-container-low relative">
+<img alt="Brandex Demo" class="w-full h-full object-cover" data-alt="A bright editorial photograph of a product demo session at Brandex in Bengaluru, showing clean UI wireframes on a monitor with warm daylight and minimalist stationery on a white table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA13oTB5eloRTsixbbfTh2DLE9sYpuyAyZuRlpIqEKtnj5rlpBP_yh3aMtuctuQjHrdaTQas7gH-6c-qx5Yn18U8J02Dsie9vLrnCb1FQZ4a3G4XBYFrtxkmp9tGtQYA-jaMUyUYIAcAyrkhMlHOeZvGuZ8Ry_97xUSynh1uA_sgB_5T8WxrsGz9xs1nakIOdElp_LDZB0jJHTwgXxkNvc0h3L8j5CJ2ZUU2Da9T-rzXl37YwXZUPUasgMDF9w3BA"/>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-on-surface/80 backdrop-blur-sm text-surface font-label-mono text-[10px]">01:14</span>
+</div>
+<div class="p-4 flex items-baseline justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">Workflow Automation Sprint</h3>
+<span class="font-label-mono text-[10px] font-semibold text-[#0D9488] shrink-0">BRANDEX</span>
+</div>
+</article>
+<!-- Strip Item 2 -->
+<article class="pk-photo-group flex-none w-72 rounded-2xl bg-white/85 backdrop-blur-md border border-[#E2DDD3] shadow-[0_6px_20px_rgba(27,27,30,0.06)] overflow-hidden hover:shadow-[0_16px_36px_rgba(234,88,12,0.14)] transition-all duration-300 cursor-pointer">
+<div class="h-1 w-full bg-[#EA580C]"></div>
+<div class="pk-photo-frame !rounded-none aspect-video bg-surface-container-low">
+<img alt="Geniusphere Workshop" class="w-full h-full object-cover" data-alt="A candid, sunlit classroom photograph of students collaborating on AI literacy flashcards during a Geniusphere workshop, warm parchment tones and natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHRhraQnHXWjPPluWzPCAWQ_lB6waOtXB9ehhBLFDNsQa2pr08N_emfXsTi9lS5XBLPD9tCXkACYC7a_c828Krb5fVCPHuAfAwIBYSPLgtF6uT8dK5zUjqEn3qSHdCteeWpzxAniWtMBA_TUtY0v5KaFUdJbqgCvYisI2Dt8ab6nlgvTlPkMzVf-DzUR697EGXlBacXpZ-fhaA8mLhqMCz9HBpEXM2OO4kNtAJ_b4tWr7fW0TolwVi5lHAyRHk-g"/>
+</div>
+<div class="p-4 flex items-baseline justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">AI Literacy &amp; Future Skills</h3>
+<span class="font-label-mono text-[10px] font-semibold text-[#EA580C] shrink-0">GENIUSPHERE</span>
+</div>
+</article>
+<!-- Strip Item 3 -->
+<article class="pk-photo-group flex-none w-72 rounded-2xl bg-white/85 backdrop-blur-md border border-[#E2DDD3] shadow-[0_6px_20px_rgba(27,27,30,0.06)] overflow-hidden hover:shadow-[0_16px_36px_rgba(13,148,136,0.14)] transition-all duration-300 cursor-pointer">
+<div class="h-1 w-full bg-[#0F766E]"></div>
+<div class="pk-photo-frame !rounded-none aspect-video bg-surface-container-low">
+<img alt="Varsity Tribe" class="w-full h-full object-cover" data-alt="A documentary-style photograph of a Zerodha Varsity Tribe financial literacy session in a Bengaluru school, clean whiteboard diagrams of compounding curves, bright natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBewRhg_DJ3sv-uvSvSv6VIgo6ED6J5rum640EGafPo9s_xBNdoK9satcogJ6Ei9K6BxWMYhCENg0YD0K5bKS0nHItluO6kdWln-1scy4B9mNG6CmE1fCtqZ3UkM-0GbSMlwZ6RBvomXDTcXrNV0BnRphiihFzmTC4HyeAI7BPX-a0Ba-mwNDk_ELugf0DZVmYxrzsI0teaZGf5CsFZdZUk0zrZxuFTI1MIGxj3Ze1nJ13QUKFl3lNN0eRDIySCiQ"/>
+</div>
+<div class="p-4 flex items-baseline justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">Compounding in Classrooms</h3>
+<span class="font-label-mono text-[10px] font-semibold text-[#0F766E] shrink-0">VARSITY</span>
+</div>
+</article>
+<!-- Strip Item 4 -->
+<article class="pk-photo-group flex-none w-72 rounded-2xl bg-white/85 backdrop-blur-md border border-[#E2DDD3] shadow-[0_6px_20px_rgba(27,27,30,0.06)] overflow-hidden hover:shadow-[0_16px_36px_rgba(217,119,6,0.14)] transition-all duration-300 cursor-pointer">
+<div class="h-1 w-full bg-[#D97706]"></div>
+<div class="pk-photo-frame !rounded-none aspect-video bg-surface-container-low">
+<img alt="PES University" class="w-full h-full object-cover" data-alt="An architectural photograph of PES University campus in Bengaluru under clear morning light, modern academic buildings framed by green trees, crisp editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJDfow5GDp-MsPg8fkbceME22Ncv31BpMXk0_jVS22XkvdcDt_gu8cn6dIezudD8MQW2vQlpaLwGGnkDGwHLQvBghJvaoyvT4dKB_XE5oPYfVErM4sy4AQhepp7rvaQtG2sGBFkk1I7RGSV3YvnS_Mg760lNJGgrMnBCArGlHSJVBpXqMHItTLSKdu3J2wTbmvB1ZAbsdTLyh6B70FvBoWHi_NBamnH9Bs6azQTMumtp_FbFHvYxAvCQqhOa4AoQ"/>
+</div>
+<div class="p-4 flex items-baseline justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">MCA Cohort · PES University</h3>
+<span class="font-label-mono text-[10px] font-semibold text-[#D97706] shrink-0">EDU</span>
+</div>
+</article>
+<!-- Strip Item 5 -->
+<article class="pk-photo-group flex-none w-72 rounded-2xl bg-white/85 backdrop-blur-md border border-[#E2DDD3] shadow-[0_6px_20px_rgba(27,27,30,0.06)] overflow-hidden hover:shadow-[0_16px_36px_rgba(219,39,119,0.14)] transition-all duration-300 cursor-pointer">
+<div class="h-1 w-full bg-[#DB2777]"></div>
+<div class="pk-photo-frame !rounded-none aspect-video bg-surface-container-low relative">
+<img alt="Hackathon" class="w-full h-full object-cover" data-alt="A lively daytime photograph of a 24-hour student hackathon at JSS Navotthana with teams sketching system architectures on whiteboards, bright airy hall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8SBmkfZA56A3xqGQ0knLA227Bb_e_dQYM7xch8C8a6uCkm8YaGeZqe4ogHDgjN4zpyVgME8TaRW-Q0DGYvkSwQ_0wad1ZubIlhxJQlNVWcqNl885XB9fO7bVsgS4EqGOpmLnBMirIs_lK1XRYFsXQUMUhg7jWjxbAms-W2x2-4svdQkGkzTysGJioDacb5ps8que7gGYN8LHJ_8CmfY6809pdc_MKE6Q3uSDAJJyF65fq_gAaG0usOZG_tlpVoQ"/>
+<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-on-surface/80 backdrop-blur-sm text-surface font-label-mono text-[10px]">00:48</span>
+</div>
+<div class="p-4 flex items-baseline justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">JSS Navotthana 24h</h3>
+<span class="font-label-mono text-[10px] font-semibold text-[#DB2777] shrink-0">HACK</span>
+</div>
+</article>
+</div></div></section>
+<!-- 3. INITIATIVES (ASYMMETRIC BENTO LAYOUT) -->
+<!-- Editorial Manifesto Statement Fused with Bridge Metaphor -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 border-t border-outline-variant">
+  <div class="relative rounded-3xl overflow-hidden border border-[#E4E1E6] shadow-[0_18px_48px_rgba(20,20,19,0.06)] bg-[#fbf8fc] min-h-[500px] sm:min-h-[560px] flex flex-col justify-between p-7 sm:p-12 lg:p-14">
+    <img
+      src="/bridge-the-gap.jpg"
+      alt="Bridge the Gap — connecting FinTech systems and classrooms"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 pointer-events-none"
+      style="background:linear-gradient(180deg, rgba(251,248,252,0.88) 0%, rgba(251,248,252,0.52) 45%, rgba(251,248,252,0.32) 68%, rgba(251,248,252,0.86) 100%);"
+    ></div>
+
+    <!-- Top: Philosophy Statement in the Warm Sky -->
+    <div class="relative z-10 max-w-4xl space-y-4">
+      <span class="font-label-mono text-label-mono text-[#0F766E] uppercase tracking-widest">Philosophy</span>
+      <h2 class="font-headline-lg text-[#141413] font-medium tracking-[-0.025em] leading-[1.06]" style="font-size:clamp(2rem,4.5vw,3.65rem);font-family:'Newsreader',serif;">
+        I&apos;m interested in what happens when <span class="pk-manifesto-word" data-phil="tech">technology</span> <em class="pk-manifesto-word text-[#0F766E]" data-phil="screen">leaves the screen</em> and starts doing <span class="pk-manifesto-word font-semibold" data-phil="useful">something useful.<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#EA580C] ml-2 align-middle"></span></span>
+      </h2>
+    </div>
+
+    <!-- Bottom: Interactive Detail Panel Grounded in the Mist -->
+    <div class="relative z-10 pt-24 sm:pt-32 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div id="pk-phil-panel" class="max-w-xl rounded-2xl p-5 flex items-start gap-4 transition-all bg-[#FAF8F4]/82 backdrop-blur-md border border-[#E2DDD3] shadow-sm">
+        <span id="pk-phil-dot" class="mt-1.5 h-2.5 w-2.5 rounded-full shrink-0 bg-[#0D9488]"></span>
+        <div>
+          <p id="pk-phil-label" class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#0F766E]">Hover or click a highlighted phrase above</p>
+          <p id="pk-phil-text" class="mt-1 text-sm sm:text-base text-[#3a3632] leading-relaxed">
+            Software that removes friction for real teams. Classrooms that make AI and financial literacy click for every student. Community ecosystems built to last.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 self-start lg:self-end pb-1">
+        <span class="font-mono-ed text-[10px] uppercase tracking-[0.16em] text-[#3a2d24]/85">FinTech Systems</span>
+        <span class="h-px w-10 bg-[#3a2d24]/30"></span>
+        <span class="font-mono-ed text-[10px] uppercase tracking-[0.16em] text-[#3a2d24]/85">Classrooms</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-20" id="initiatives">
+  <div class="space-y-8"><div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <h2 class="font-headline-lg text-3xl sm:text-[42px] font-semibold tracking-[-0.025em] leading-[1.08] text-on-surface">
+          Turning Ideas Into <span class="text-[#0D9488]">Impact.</span>
+        </h2>
+        <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
+          Hover a venture to see what I build there — click to open its full page with stories &amp; photos.
+        </p>
+      </div>
+      <div class="pt-1 shrink-0">
+        <a href="/moments" class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-lowest px-5 py-2.5 text-sm font-medium text-on-surface hover:border-[#0D9488] hover:text-[#0D9488] transition-colors shadow-sm">
+          <span>View All Media</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div><div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <a href="/brandex" class="pk-tilt group relative h-[320px] rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(24,24,27,0.1)] flex flex-col justify-between p-6 text-white">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJEbss4121SaHEu-di2Z1o5pJMbBh6mybq6uwJc7IpvSSpiTIPJ7ur8hduIocBaU_iLTFeDRNGT--kvWyzYQFrP5qa1Bzk7E0H0An6eO6hEld9P29D9ehYlggB86egxdBM934wtjQJqBIj02bnq9voU7CFiuiwLn4xnxyHELD5J18WOVwazx92CU9Cq34pdENoDGVciROs_XqS7eCTO9nCUx3KxDYPnzi1MDMiJqcPPIjB7vxqDWBjBebuwaedOg" alt="Brandex" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"/>
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(16,42,46,0.36) 0%, rgba(15,38,40,0.88) 70%, rgba(12,30,32,0.96) 100%);"></div>
+        <div class="relative z-10 inline-flex w-fit items-center rounded-xl bg-white/92 backdrop-blur-md px-3 py-1.5 shadow-sm">
+          <img src="https://www.brandex.co.in/main_logo.webp" alt="Brandex Logo" class="h-6 w-auto object-contain"/>
+        </div>
+        <div class="relative z-10">
+          <div>
+            <h3 class="text-xl font-bold leading-tight flex items-center gap-1.5">Brandex <span class="text-sm opacity-80 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span></h3>
+            <p class="text-[11px] text-white/80 font-medium mt-0.5">Co-Founder &amp; CEO · May 2026 – Present</p>
+          </div>
+          <div class="pk-venture-reveal">
+            <div class="pt-3 space-y-2.5">
+              <p class="text-xs text-white/90 leading-relaxed">Leading vision, product development &amp; practical digital solutions for business growth.</p>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/35 px-3.5 py-1.5 font-label-mono text-[11px] font-semibold text-white group-hover:bg-white group-hover:text-[#141413] transition-all">Explore full page <span class="transition-transform group-hover:translate-x-1">→</span></span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/geniusphere" class="pk-tilt group relative h-[320px] rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(234,88,12,0.18)] flex flex-col justify-between p-6 text-white">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHRhraQnHXWjPPluWzPCAWQ_lB6waOtXB9ehhBLFDNsQa2pr08N_emfXsTi9lS5XBLPD9tCXkACYC7a_c828Krb5fVCPHuAfAwIBYSPLgtF6uT8dK5zUjqEn3qSHdCteeWpzxAniWtMBA_TUtY0v5KaFUdJbqgCvYisI2Dt8ab6nlgvTlPkMzVf-DzUR697EGXlBacXpZ-fhaA8mLhqMCz9HBpEXM2OO4kNtAJ_b4tWr7fW0TolwVi5lHAyRHk-g" alt="Geniusphere" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"/>
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(154,52,18,0.38) 0%, rgba(194,65,12,0.88) 72%, rgba(124,45,18,0.96) 100%);"></div>
+        <div class="relative z-10 inline-flex w-fit items-center rounded-xl bg-[#071124]/90 backdrop-blur-md p-1.5 border border-white/15 shadow-sm">
+          <img src="https://geniusphere.tech/logo-192.png" alt="Geniusphere Logo" class="h-8 w-8 rounded-lg object-cover"/>
+        </div>
+        <div class="relative z-10">
+          <div>
+            <h3 class="text-xl font-bold leading-tight flex items-center gap-1.5">Geniusphere <span class="text-sm opacity-80 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span></h3>
+            <p class="text-[11px] text-white/85 font-medium mt-0.5">Founder &amp; Managing Director · Jan 2024 – Present</p>
+          </div>
+          <div class="pk-venture-reveal">
+            <div class="pt-3 space-y-2.5">
+              <p class="text-xs text-white/90 leading-relaxed">Empowering students with Technology, Finance &amp; Professional skills.</p>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/35 px-3.5 py-1.5 font-label-mono text-[11px] font-semibold text-white group-hover:bg-white group-hover:text-[#141413] transition-all">Explore full page <span class="transition-transform group-hover:translate-x-1">→</span></span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="/zerodha" class="pk-tilt group relative h-[320px] rounded-2xl overflow-hidden shadow-[0_12px_32px_rgba(13,148,136,0.18)] flex flex-col justify-between p-6 text-white">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC32L-fJxQmekn-4GkEEAc19aDcp1bFirof3sEPWQZxySas9AyMEYLItIgXsIZWmlg1kcmnwZYgvggcAsEH6YStilpdpA350EQy1DemM0LrN5jMAqMhWdpRPhkBBiE_h3wh28UhiYGeW_nKk2kUgnpRRY9P6PTYPuPLo-MbR1f_1CIs2Wz31Yd10Wy9dBy86STn2Hp-uSWKX19jGHKycEMJwTmmw2tcDCSZdsx03nERplaFjCsOWXAtn_mD_Guz_w" alt="Zerodha Varsity Tribe" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"/>
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(13,148,136,0.36) 0%, rgba(15,118,110,0.88) 70%, rgba(10,78,72,0.96) 100%);"></div>
+        <div class="relative z-10 inline-flex w-fit items-center rounded-xl bg-white/92 backdrop-blur-md px-3 py-1.5 shadow-sm">
+          <img src="https://zerodha.com/varsity/wp-content/themes/varsity2/images/logo.png" alt="Zerodha Varsity Logo" class="h-6 w-auto object-contain"/>
+        </div>
+        <div class="relative z-10">
+          <div>
+            <h3 class="text-xl font-bold leading-tight flex items-center gap-1.5">Zerodha Varsity <span class="text-sm opacity-80 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">↗</span></h3>
+            <p class="text-[11px] text-white/85 font-medium mt-0.5">Founding Member · Feb 2026 – Present</p>
+          </div>
+          <div class="pk-venture-reveal">
+            <div class="pt-3 space-y-2.5">
+              <p class="text-xs text-white/90 leading-relaxed">Financial education &amp; awareness in rural schools and communities.</p>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/35 px-3.5 py-1.5 font-label-mono text-[11px] font-semibold text-white group-hover:bg-white group-hover:text-[#141413] transition-all">Explore full page <span class="transition-transform group-hover:translate-x-1">→</span></span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 md:px-8 py-10 md:py-14 border-t border-outline-variant" id="education">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+          Academic Foundation
+        </h2>
+<a href="/about#certificates" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E4E1E6] px-4 py-2 text-xs font-semibold text-[#1b1b1e] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-all">Certificates &amp; Internships →</a>
+</div>
+<a class="inline-flex items-center gap-2.5 rounded-full bg-[#141413] text-white px-4 py-2 text-xs font-semibold shadow-sm hover:bg-[#0D9488] transition-colors shrink-0 w-fit" href="https://orcid.org/0009-0006-7886-6388" rel="noopener noreferrer" target="_blank">
+<span class="opacity-70">ORCID</span>
+<span>0009-0006-7886-6388</span>
+<span>↗</span>
+</a>
+</div>
+
+<!-- Compact Card-Free Academic Ledger -->
+<div class="divide-y divide-[#E4E1E6] border-y border-[#E4E1E6]">
+  <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex items-center gap-4">
+      <img src="/media/pesu-logo.png" alt="PES University Official Logo" class="h-9 w-14 object-contain shrink-0"/>
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-[#1b1b1e]">MCA — PES University</h3>
+        <p class="text-xs sm:text-sm text-[#4a4455]">Master of Computer Applications · FinTech Systems &amp; Applied AI</p>
+      </div>
+    </div>
+    <span class="text-xs font-semibold text-[#0F766E] sm:text-right shrink-0">Oct 2026 – Present · Bengaluru</span>
+  </div>
+
+  <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex items-center gap-4">
+      <img src="/media/kle-logo.png" alt="KLE Society Official Logo" class="h-9 w-14 object-contain shrink-0"/>
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-[#1b1b1e]">BCA — KLE Society&apos;s Degree College</h3>
+        <p class="text-xs sm:text-sm text-[#4a4455]">Bachelor of Computer Applications · Nagarbhavi, Bengaluru</p>
+      </div>
+    </div>
+    <span class="text-xs font-semibold text-[#B45309] sm:text-right shrink-0">Aug 2023 – Sep 2026 · Completed</span>
+  </div>
+</div>
+</section>
+<!-- 5. VOLUNTEERING & COMMUNITY IMPACT (Interactive Tabbed Showcase) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-20 border-t border-outline-variant" id="volunteering">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+  <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+    Classrooms, Code Clubs &amp; Hackathons
+  </h2>
+  <div class="flex flex-wrap gap-2" id="vol-tabs">
+    <button type="button" class="vol-tab px-4 py-2 rounded-full text-xs font-semibold bg-[#0D9488] text-white shadow-sm transition-all cursor-pointer" data-vol="varsity">Varsity Tribe</button>
+    <button type="button" class="vol-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/80 border border-[#E2DDD3] text-[#57534E] hover:border-[#DB2777] hover:text-[#DB2777] transition-all cursor-pointer" data-vol="codeclub">Code Club</button>
+    <button type="button" class="vol-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/80 border border-[#E2DDD3] text-[#57534E] hover:border-[#EA580C] hover:text-[#EA580C] transition-all cursor-pointer" data-vol="geniusphere">Geniusphere</button>
+    <button type="button" class="vol-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/80 border border-[#E2DDD3] text-[#57534E] hover:border-[#D97706] hover:text-[#D97706] transition-all cursor-pointer" data-vol="hackathons">Hackathons</button>
+  </div>
+</div>
+<div id="vol-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+  <div id="vol-story" class="lg:col-span-6 rounded-3xl p-8 bg-white border border-[#E2DDD3] shadow-[0_8px_24px_rgba(27,27,30,0.05)] flex flex-col justify-between transition-all duration-300">
+    <div>
+      <span id="vol-badge" class="inline-flex rounded-full bg-[#0D9488]/12 px-3 py-1 font-label-mono text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">Zerodha Varsity Tribe</span>
+      <h3 id="vol-title" class="font-headline-sm text-2xl sm:text-3xl font-bold text-[#141413] mt-4 leading-tight">Schools &amp; Govt Classrooms</h3>
+      <p id="vol-desc" class="font-body-md text-[#57534E] mt-4 leading-relaxed">
+        Teaching saving habits, compounding, and real-world financial decision-making (including UPI scam safety) to students across Bengaluru classrooms.
+      </p>
+    </div>
+    <div id="vol-highlights" class="mt-8 pt-5 border-t border-black/10 flex flex-wrap gap-2">
+      <span class="rounded-full bg-white/85 border border-[#E2DDD3] px-3 py-1 font-label-mono text-[11px] text-[#141413]">Pocket-Money Games</span>
+      <span class="rounded-full bg-white/85 border border-[#E2DDD3] px-3 py-1 font-label-mono text-[11px] text-[#141413]">Compounding Basics</span>
+      <span class="rounded-full bg-white/85 border border-[#E2DDD3] px-3 py-1 font-label-mono text-[11px] text-[#141413]">UPI Safety</span>
+    </div>
+  </div>
+  <div class="lg:col-span-6 rounded-3xl bg-white/85 p-3 border border-[#E2DDD3] shadow-[0_12px_32px_rgba(27,27,30,0.06)]">
+    <div class="pk-photo-frame h-full min-h-[260px] bg-surface-container-low rounded-2xl overflow-hidden">
+      <img id="vol-img" alt="Varsity Tribe Classroom" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlAXinmB4aeSTe8tFjQxdsy3SKy1u00ikuVAYhtT7hiP2VpMjjl9bzRuYWdUBzOggj9hcr6lVvYDZhr7a0lK_-wFwN1Oc4I2QOkKYp-y7GOGpEHBgUDQvB6woxf_Mz2oR-iEPulSLLA-6SJ4S5ZFAOt1nM60GFuKnp63KLoTDnAeFEP0ok19hvfQXwHLDKiALgwvtoPFR0xTdeHKl1cCJZ6peo7w3ft1cdiVsvCqLixNt9bvj8K492D5znPPIacg"/>
+    </div>
+  </div>
+</div>
+</section>
+<!-- 6. FULL MEDIA ARCHIVE (Framed Photo Tiles) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-20 border-t border-outline-variant" id="media">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div class="flex flex-wrap items-center gap-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+            Photos &amp; Workshop Reels
+          </h2>
+<a href="/moments" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E4E1E6] px-4 py-2 text-xs font-semibold text-[#1b1b1e] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-all">See all photos &amp; reels →</a>
+</div>
+<!-- Filter Pills -->
+<div class="flex flex-wrap gap-2" id="media-filters">
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-on-surface text-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="all" type="button">All</button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="brandex" type="button">Brandex</button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="geniusphere" type="button">Geniusphere</button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="varsity" type="button">Varsity Tribe</button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="volunteering" type="button">Volunteering</button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="videos" type="button">Videos</button>
+<button class="filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-all cursor-pointer" data-filter="education" type="button">Education</button>
+</div>
+</div>
+<!-- Varied Framed Masonry Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6" id="media-grid">
+<article class="media-card pk-photo-group md:col-span-7 bg-white/90 rounded-2xl border border-[#E2DDD3] p-2.5 shadow-[0_8px_24px_rgba(27,27,30,0.05)] cursor-pointer" data-category="brandex videos" data-parallax="0.025">
+<div class="pk-photo-frame aspect-[16/10] bg-surface-container-low relative rounded-xl">
+<img alt="Brandex Strategy" class="w-full h-full object-cover" src="/media/brandex-strategy.jpg"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm font-label-mono text-[10px] font-semibold text-primary">01:42</span>
+</div>
+<div class="p-3.5 pt-4 flex items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-[17px] font-semibold text-on-surface">Brandex Product &amp; Automation</h3>
+<p class="font-body-sm text-xs text-on-surface-variant mt-0.5">Behind the scenes of building Document-to-Itinerary.</p>
+</div>
+<span class="rounded-full bg-[#CCFBF1]/70 px-2.5 py-1 font-label-mono text-[10px] font-semibold text-[#0F766E] shrink-0">BRANDEX</span>
+</div>
+</article>
+<article class="media-card pk-photo-group md:col-span-5 bg-white/90 rounded-2xl border border-[#E2DDD3] p-2.5 shadow-[0_8px_24px_rgba(27,27,30,0.05)] cursor-pointer flex flex-col" data-category="geniusphere" data-parallax="-0.02">
+<div class="pk-photo-frame aspect-[4/3] bg-surface-container-low rounded-xl flex-1">
+<img alt="Unplugged CS" class="w-full h-full object-cover" data-alt="A bright classroom photograph of students holding paper binary cards during a Geniusphere Unplugged CS workshop, warm natural light and crisp editorial framing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeBo6gpUMpdDovFnifJHf0dixd5fFMJ19QlVbrLFOw3IS5qiAfBAC-G22XiP44rXENjBDXeWYEp4Ly4MBD6ql2q_2mcTmBcf20n6Z-VQsAIid_A-FfMWFu7TpQnNwkutKcORBoJLKcnGNm8wb-Z0Xi61aPQbL448MvvIMHzNPY48JN5aHo5Rd9wihamcfCwYwGb7HRlNmOMn7JvLASQcn0g2aVidYE4y8AcMmp_TBjnokmrNKhugPg5u_xuNWxPA"/>
+</div>
+<div class="p-3.5 pt-4 flex items-center justify-between gap-4">
+<h3 class="font-headline-sm text-[17px] font-semibold text-on-surface">Teaching Without Laptops</h3>
+<span class="rounded-full bg-[#FFEDD5] px-2.5 py-1 font-label-mono text-[10px] font-semibold text-[#EA580C] shrink-0">GENIUSPHERE</span>
+</div>
+</article>
+<article class="media-card pk-photo-group md:col-span-4 bg-white/90 rounded-2xl border border-[#E2DDD3] p-2.5 shadow-[0_8px_24px_rgba(27,27,30,0.05)] cursor-pointer" data-category="varsity volunteering" data-parallax="0.018">
+<div class="pk-photo-frame aspect-square bg-surface-container-low rounded-xl">
+<img alt="Varsity Tribe Classroom" class="w-full h-full object-cover" data-alt="A documentary photograph of a Zerodha Varsity Tribe financial literacy session in a government school classroom, bright daylight, engaged students." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlAXinmB4aeSTe8tFjQxdsy3SKy1u00ikuVAYhtT7hiP2VpMjjl9bzRuYWdUBzOggj9hcr6lVvYDZhr7a0lK_-wFwN1Oc4I2QOkKYp-y7GOGpEHBgUDQvB6woxf_Mz2oR-iEPulSLLA-6SJ4S5ZFAOt1nM60GFuKnp63KLoTDnAeFEP0ok19hvfQXwHLDKiALgwvtoPFR0xTdeHKl1cCJZ6peo7w3ft1cdiVsvCqLixNt9bvj8K492D5znPPIacg"/>
+</div>
+<div class="p-3.5 pt-4 flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">Government School FinLit</h3>
+<span class="font-label-mono text-[10px] font-semibold text-secondary shrink-0">VARSITY</span>
+</div>
+</article>
+<article class="media-card pk-photo-group md:col-span-4 bg-white/90 rounded-2xl border border-[#E2DDD3] p-2.5 shadow-[0_8px_24px_rgba(27,27,30,0.05)] cursor-pointer" data-category="volunteering videos" data-parallax="-0.018">
+<div class="pk-photo-frame aspect-square bg-surface-container-low relative rounded-xl">
+<img alt="BCU Innovex" class="w-full h-full object-cover" data-alt="A crisp daytime photograph of student developers collaborating at BCU Innovex 22-hour hackathon, laptops and notebooks on a clean table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_31RHJ3Xcfj3RYz4g-DiYuSrKYJF-V_xGp9MKCWkP_veddeka7tf5KV1Av3sj6ufIbIPLEbPT7Fn_x3bDn5tuzkKC7zsHyhAI9a7-iLoDysC5ZvNePSTXBXsPNUYfDy4Pujg_xxFEWE5v0mLjXpq2ZavWwFODIpIiaxv9kuhYA2-jr8gjEY_cR8dqmMSpKZTyf7eDzpCzhpQnIHT9WlMVNRjobHwxgeo0WafQgw4WJ5Qto0wMjAqcGqZIs1I_OQ"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm font-label-mono text-[10px] font-semibold text-error">REEL</span>
+</div>
+<div class="p-3.5 pt-4 flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">BCU Innovex 22h Sprint</h3>
+<span class="font-label-mono text-[10px] font-semibold text-error shrink-0">HACK</span>
+</div>
+</article>
+<article class="media-card pk-photo-group md:col-span-4 bg-white/90 rounded-2xl border border-[#E2DDD3] p-2.5 shadow-[0_8px_24px_rgba(27,27,30,0.05)] cursor-pointer" data-category="education" data-parallax="0.015">
+<div class="pk-photo-frame aspect-square bg-surface-container-low rounded-xl">
+<img alt="PES University" class="w-full h-full object-cover" data-alt="A clean editorial photograph of PES University Bengaluru campus library and study hall in warm morning sunlight, architectural minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2DAQkvaEnVPRsC18cZSCgSxKW6a3W-BrKjeOZoGJUAgxEm5KAtwb5yeLNTcTjSa85tEQ_lLi8pZqFTxDDBqwwN9kKYEP8vuvM4k_L6MJl2Zj7s6H22A-qD3TeG_DNdKqE8Ivi5DNZ89AG0UPtirh3gOezLmIBqPvswzpZhR_NnBcq9u8NUeYF3tnPsUedLfo1zRYCBljMWD12wiN6lUvEHKjJB69PSWHMBCotH7-ik5Sk1VX7FzGl9KiPT0-K5w"/>
+</div>
+<div class="p-3.5 pt-4 flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-[15px] font-semibold text-on-surface">PES University · MCA</h3>
+<span class="font-label-mono text-[10px] font-semibold text-tertiary shrink-0">EDU</span>
+</div>
+</article>
+</div>
+</section>
+<!-- 7B. FIELD NOTES (Asymmetric Magazine Grid) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-20 border-t border-outline-variant" id="notes">
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+    <div class="flex flex-wrap items-center gap-4">
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+        Notes &amp; Reflections
+      </h2>
+      <a href="/notes" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E4E1E6] px-4 py-2 text-xs font-semibold text-[#1b1b1e] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-all">Read all notes →</a>
+    </div>
+    <div class="flex flex-wrap gap-2" id="note-filters">
+      <button type="button" class="pk-note-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D9488] text-white cursor-pointer" data-nf="all">All</button>
+      <button type="button" class="pk-note-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:text-[#141413] cursor-pointer" data-nf="education">Education &amp; Product</button>
+      <button type="button" class="pk-note-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:text-[#141413] cursor-pointer" data-nf="ai">AI &amp; Engineering</button>
+      <button type="button" class="pk-note-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:text-[#141413] cursor-pointer" data-nf="community">Community</button>
+      <button type="button" class="pk-note-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:text-[#141413] cursor-pointer" data-nf="reflections">Reflections</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Featured Lead Note -->
+    <article class="pk-note-card lg:col-span-6 relative rounded-3xl bg-white border border-[#E2DDD3] p-8 pt-10 shadow-[0_8px_24px_rgba(27,27,30,0.05)] hover:-translate-y-1.5 transition-all flex flex-col justify-between" data-note-cat="education">
+      <span class="absolute -top-2.5 left-8 w-20 h-4 rounded-[3px] shadow-sm" style="background:#0D9488;opacity:0.9;"></span>
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <span class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#0D9488]">Education &amp; Product</span>
+          <span class="rounded-full bg-white/85 px-2.5 py-0.5 font-label-mono text-[10px] text-on-surface-variant">5 min read</span>
+        </div>
+        <h3 class="font-headline-sm text-2xl sm:text-[26px] font-bold text-[#141413] leading-snug tracking-tight">Building Geniusphere: What Teaching Students Taught Me About Learning</h3>
+        <p class="font-body-md text-[#57534E] mt-3 leading-relaxed">Why content libraries rarely change outcomes — and how small accountability loops, real projects, and honest mentorship do.</p>
+        <div class="pk-photo-frame mt-5 aspect-[16/9] rounded-2xl overflow-hidden bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHRhraQnHXWjPPluWzPCAWQ_lB6waOtXB9ehhBLFDNsQa2pr08N_emfXsTi9lS5XBLPD9tCXkACYC7a_c828Krb5fVCPHuAfAwIBYSPLgtF6uT8dK5zUjqEn3qSHdCteeWpzxAniWtMBA_TUtY0v5KaFUdJbqgCvYisI2Dt8ab6nlgvTlPkMzVf-DzUR697EGXlBacXpZ-fhaA8mLhqMCz9HBpEXM2OO4kNtAJ_b4tWr7fW0TolwVi5lHAyRHk-g" alt="Geniusphere classroom learning" class="w-full h-full object-cover"/>
+        </div>
+        <p class="mt-4 text-xs italic text-[#0F766E] leading-relaxed border-l-2 border-[#0D9488]/40 pl-3">
+          "The biggest shift happened the moment we closed the slide deck and handed students a real challenge."
+        </p>
+      </div>
+      <div class="mt-8 pt-5 border-t border-dashed border-[#0D9488]/25 flex items-center justify-between">
+        <button type="button" class="pk-like-btn inline-flex items-center gap-1.5 rounded-full border border-[#E2DDD3] bg-white px-3.5 py-1.5 font-label-mono text-xs text-[#57534E] hover:border-[#DB2777] hover:text-[#DB2777] transition-colors cursor-pointer" data-like-id="note-1">
+          <span class="pk-heart">♡</span>
+          <span class="pk-like-count">0</span>
+        </button>
+        <a href="/notes/note-1" class="inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] transition-colors">Read Article →</a>
+      </div>
+    </article>
+
+    <!-- Secondary Stacked Notes -->
+    <div class="lg:col-span-6 flex flex-col gap-5">
+      <article class="pk-note-card relative pk-glass rounded-2xl p-6 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all flex-1 flex flex-col justify-between" data-note-cat="ai">
+        <span class="absolute -top-2 right-8 w-14 h-3.5 rounded-[3px] shadow-sm" style="background:#EA580C;opacity:0.88;"></span>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#EA580C]">AI &amp; Engineering</span>
+            <span class="font-label-mono text-[10px] text-on-surface-variant">4 min</span>
+          </div>
+          <h3 class="font-headline-sm text-[18px] font-semibold text-[#141413] leading-snug">Why Boring Reliability Beats Flashy One-Shot AI Demos</h3>
+          <p class="font-body-sm text-xs text-[#57534E] mt-1.5 leading-relaxed">Deterministic validation in document-to-itinerary workflows matters more than clever prompts.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-[#E2DDD3] flex items-center justify-between">
+          <button type="button" class="pk-like-btn inline-flex items-center gap-1.5 rounded-full border border-[#E2DDD3] bg-[#FAF8F4] px-3 py-1 font-label-mono text-xs text-[#57534E] hover:border-[#DB2777] hover:text-[#DB2777] transition-colors cursor-pointer" data-like-id="note-2">
+            <span class="pk-heart">♡</span>
+            <span class="pk-like-count">0</span>
+          </button>
+          <a href="/notes/note-2" class="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#C2410C] transition-colors">Read Article →</a>
+        </div>
+      </article>
+      <article class="pk-note-card relative pk-glass rounded-2xl p-6 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(219,39,119,0.1)] transition-all flex-1 flex flex-col justify-between" data-note-cat="community">
+        <span class="absolute -top-2 right-8 w-14 h-3.5 rounded-[3px] shadow-sm" style="background:#DB2777;opacity:0.88;"></span>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#DB2777]">Community</span>
+            <span class="font-label-mono text-[10px] text-on-surface-variant">3 min</span>
+          </div>
+          <h3 class="font-headline-sm text-[18px] font-semibold text-[#141413] leading-snug">From Classrooms to Communities: Varsity Tribe &amp; School Outreach</h3>
+          <p class="font-body-sm text-xs text-[#57534E] mt-1.5 leading-relaxed">Interactive pocket-money games turn financial literacy into something students actually remember.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-[#E2DDD3] flex items-center justify-between">
+          <button type="button" class="pk-like-btn inline-flex items-center gap-1.5 rounded-full border border-[#E2DDD3] bg-[#FAF8F4] px-3 py-1 font-label-mono text-xs text-[#57534E] hover:border-[#DB2777] hover:text-[#DB2777] transition-colors cursor-pointer" data-like-id="note-3">
+            <span class="pk-heart">♡</span>
+            <span class="pk-like-count">0</span>
+          </button>
+          <a href="/notes/note-3" class="inline-flex items-center gap-1.5 rounded-full bg-[#DB2777] px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#BE185D] transition-colors">Read Article →</a>
+        </div>
+      </article>
+      <article class="pk-note-card relative pk-glass rounded-2xl p-6 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(217,119,6,0.1)] transition-all flex-1 flex flex-col justify-between" data-note-cat="reflections">
+        <span class="absolute -top-2 right-8 w-14 h-3.5 rounded-[3px] shadow-sm" style="background:#D97706;opacity:0.88;"></span>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#D97706]">Reflections</span>
+            <span class="font-label-mono text-[10px] text-on-surface-variant">4 min</span>
+          </div>
+          <h3 class="font-headline-sm text-[18px] font-semibold text-[#141413] leading-snug">Beyond Code: Why Finance &amp; Photography Make Me a Better Builder</h3>
+          <p class="font-body-sm text-xs text-[#57534E] mt-1.5 leading-relaxed">Mental models from reading balance sheets, compounding curves, and framing candid street moments.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-dashed border-[#E2DDD3] flex items-center justify-between">
+          <button type="button" class="pk-like-btn inline-flex items-center gap-1.5 rounded-full border border-[#E2DDD3] bg-[#FAF8F4] px-3 py-1 font-label-mono text-xs text-[#57534E] hover:border-[#DB2777] hover:text-[#DB2777] transition-colors cursor-pointer" data-like-id="note-4">
+            <span class="pk-heart">♡</span>
+            <span class="pk-like-count">0</span>
+          </button>
+          <a href="/notes/note-4" class="inline-flex items-center gap-1.5 rounded-full bg-[#D97706] px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-[#B45309] transition-colors">Read Article →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-16 border-t border-outline-variant" id="shelf">
+  <div class="space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="font-headline-lg text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1b1b1e]">Bookshelf</h2>
+      <a href="/about" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E4E1E6] px-4 py-2 text-xs font-semibold text-[#1b1b1e] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-all">More about me &amp; GitHub →</a>
+    </div>
+    <div class="pk-glass rounded-3xl p-6 sm:p-9 pb-7">
+      <div class="pk-shelf-row no-scrollbar" id="pk-shelf">
+        <button type="button" class="pk-book-3d" style="height:268px;" data-book-title="Atomic Habits" data-book-author="James Clear" data-book-note="Systems beat goals — small repeatable habits compound faster than willpower.">
+          <img src="/media/spine-atomic-habits.png" alt="Atomic Habits spine" loading="lazy"/>
+        </button>
+        <button type="button" class="pk-book-3d is-open" style="height:260px;" data-book-title="The Psychology of Money" data-book-author="Morgan Housel" data-book-note="Wealth is mostly behavior, patience, and surviving long enough for compounding to work.">
+          <img src="/media/spine-psych-money.png" alt="The Psychology of Money spine" loading="lazy"/>
+        </button>
+        <button type="button" class="pk-book-3d" style="height:274px;" data-book-title="Shoe Dog" data-book-author="Phil Knight" data-book-note="An honest look at how messy, uncertain, and human building a real company actually is.">
+          <img src="/media/spine-shoe-dog.png" alt="Shoe Dog spine" loading="lazy"/>
+        </button>
+        <button type="button" class="pk-book-3d" style="height:254px;" data-book-title="Zero to One" data-book-author="Peter Thiel" data-book-note="Contrarian thinking and building products that create genuinely new value.">
+          <img src="/media/spine-zero-to-one.png" alt="Zero to One spine" loading="lazy"/>
+        </button>
+        <button type="button" class="pk-book-3d" style="height:290px;" data-book-title="Steve Jobs" data-book-author="Walter Isaacson" data-book-note="Taste, craft, and staying obsessive about the tiny details people feel even when they can't name them.">
+          <img src="/media/spine-steve-jobs.png" alt="Steve Jobs spine" loading="lazy"/>
+        </button>
+        <button type="button" class="pk-book-3d" style="height:262px;" data-book-title="Meditations" data-book-author="Marcus Aurelius" data-book-note="Practical calm for noisy days — focus on what you control and keep moving.">
+          <img src="/media/spine-meditations.png" alt="Meditations spine" loading="lazy"/>
+        </button>
+      </div>
+      <div class="pk-shelf-plank w-full"></div>
+      <div id="pk-book-readout" class="mt-6 pt-4 border-t border-dashed border-[#e4e1e6] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <div>
+          <span id="pk-book-name" class="font-bold text-sm text-[#1b1b1e]">The Psychology of Money</span>
+          <span id="pk-book-auth" class="font-mono-ed text-[11px] text-[#0F766E] ml-2">Morgan Housel</span>
+        </div>
+        <p id="pk-book-note" class="text-xs sm:text-sm text-[#4a4455] sm:text-right max-w-md">Wealth is mostly behavior, patience, and surviving long enough for compounding to work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ABOUT & JOURNEY TIMELINE (Elevated Speech-Bubble Timeline) -->
+<section class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-20 border-t border-outline-variant" id="about">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Left Column -->
+    <div class="lg:col-span-3 space-y-4">
+      <h2 class="font-headline-lg text-4xl sm:text-[42px] font-semibold tracking-[-0.025em] leading-[1.06] text-on-surface">
+        A Path of<br/>Curiosity.
+      </h2>
+      <p class="font-body-sm text-sm text-on-surface-variant leading-relaxed">
+        From Bengaluru classrooms to real-world systems.
+      </p>
+      <div class="pt-2">
+        <a href="/about" class="inline-flex items-center gap-2 rounded-full bg-[#0D9488] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] transition-all shadow-sm hover:-translate-y-0.5">
+          <span>Read the Full Story</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Framed Speech-Bubble Timeline -->
+    <div class="lg:col-span-9">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+        <!-- 2019 School Days -->
+        <div class="pk-photo-group flex flex-col items-start">
+          <div class="relative w-full flex-1 rounded-2xl bg-white border border-[#E2DDD3] p-2.5 pb-4 shadow-[0_8px_22px_rgba(24,24,27,0.06)] hover:-translate-y-1.5 transition-all duration-300">
+            <div class="pk-photo-frame w-full h-28 rounded-xl mb-3">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJDfow5GDp-MsPg8fkbceME22Ncv31BpMXk0_jVS22XkvdcDt_gu8cn6dIezudD8MQW2vQlpaLwGGnkDGwHLQvBghJvaoyvT4dKB_XE5oPYfVErM4sy4AQhepp7rvaQtG2sGBFkk1I7RGSV3YvnS_Mg760lNJGgrMnBCArGlHSJVBpXqMHItTLSKdu3J2wTbmvB1ZAbsdTLyh6B70FvBoWHi_NBamnH9Bs6azQTMumtp_FbFHvYxAvCQqhOa4AoQ" alt="School Days" class="w-full h-full object-cover"/>
+            </div>
+            <div class="px-1.5">
+              <h3 class="text-sm font-bold text-[#18181B]">Mount Senoria &amp; KLE</h3>
+              <p class="text-xs text-[#52525B] mt-1 leading-snug">ICSE schooling, PCMB &amp; BCA foundations.</p>
+            </div>
+            <span class="hidden xl:block absolute -bottom-[10px] left-6 w-4 h-4 bg-white border-r border-b border-[#E2DDD3] rotate-45"></span>
+          </div>
+          <div class="hidden xl:flex flex-col items-center ml-5 mt-3">
+            <span class="w-3 h-3 rounded-full bg-[#0D9488] ring-4 ring-[#0D9488]/20"></span>
+            <span class="mt-2 font-mono text-xs font-semibold text-[#0D9488]">2020</span>
+          </div>
+          <span class="xl:hidden mt-2 font-mono text-xs font-semibold text-[#0D9488]">2020</span>
+        </div>
+
+        <!-- 2023 Geniusphere -->
+        <div class="pk-photo-group flex flex-col items-start">
+          <div class="relative w-full flex-1 rounded-2xl bg-white border border-[#E2DDD3] p-2.5 pb-4 shadow-[0_8px_22px_rgba(24,24,27,0.06)] hover:-translate-y-1.5 transition-all duration-300">
+            <div class="pk-photo-frame w-full h-28 rounded-xl mb-3">
+              <img src="/media/stage-session.jpg" alt="Geniusphere" class="w-full h-full object-cover"/>
+            </div>
+            <div class="px-1.5">
+              <h3 class="text-sm font-bold text-[#18181B]">Geniusphere</h3>
+              <p class="text-xs text-[#52525B] mt-1 leading-snug">Founded Jan 2024 — tech, finance &amp; skills.</p>
+            </div>
+            <span class="hidden xl:block absolute -bottom-[10px] left-6 w-4 h-4 bg-white border-r border-b border-[#E2DDD3] rotate-45"></span>
+          </div>
+          <div class="hidden xl:flex flex-col items-center ml-5 mt-3">
+            <span class="w-3 h-3 rounded-full bg-[#16A34A] ring-4 ring-[#16A34A]/20"></span>
+            <span class="mt-2 font-mono text-xs font-semibold text-[#18181B]">2024</span>
+          </div>
+          <span class="xl:hidden mt-2 font-mono text-xs font-semibold text-[#18181B]">2024</span>
+        </div>
+
+        <!-- 2025 Brandex -->
+        <div class="pk-photo-group flex flex-col items-start">
+          <div class="relative w-full flex-1 rounded-2xl bg-white border border-[#E2DDD3] p-2.5 pb-4 shadow-[0_8px_22px_rgba(24,24,27,0.06)] hover:-translate-y-1.5 transition-all duration-300">
+            <div class="pk-photo-frame w-full h-28 rounded-xl mb-3">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJEbss4121SaHEu-di2Z1o5pJMbBh6mybq6uwJc7IpvSSpiTIPJ7ur8hduIocBaU_iLTFeDRNGT--kvWyzYQFrP5qa1Bzk7E0H0An6eO6hEld9P29D9ehYlggB86egxdBM934wtjQJqBIj02bnq9voU7CFiuiwLn4xnxyHELD5J18WOVwazx92CU9Cq34pdENoDGVciROs_XqS7eCTO9nCUx3KxDYPnzi1MDMiJqcPPIjB7vxqDWBjBebuwaedOg" alt="Brandex" class="w-full h-full object-cover"/>
+            </div>
+            <div class="px-1.5">
+              <h3 class="text-sm font-bold text-[#18181B]">Brandex &amp; PESU MCA</h3>
+              <p class="text-xs text-[#52525B] mt-1 leading-snug">Co-Founder &amp; CEO · Varsity Tribe · MCA.</p>
+            </div>
+            <span class="hidden xl:block absolute -bottom-[10px] left-6 w-4 h-4 bg-white border-r border-b border-[#E2DDD3] rotate-45"></span>
+          </div>
+          <div class="hidden xl:flex flex-col items-center ml-5 mt-3">
+            <span class="w-3 h-3 rounded-full bg-[#EA580C] ring-4 ring-[#EA580C]/20"></span>
+            <span class="mt-2 font-mono text-xs font-semibold text-[#18181B]">2026</span>
+          </div>
+          <span class="xl:hidden mt-2 font-mono text-xs font-semibold text-[#18181B]">2026</span>
+        </div>
+
+        <!-- ∞ Beyond -->
+        <div class="pk-photo-group flex flex-col items-start">
+          <div class="relative w-full flex-1 rounded-2xl bg-white border border-[#E2DDD3] p-2.5 pb-4 shadow-[0_8px_22px_rgba(24,24,27,0.06)] hover:-translate-y-1.5 transition-all duration-300">
+            <div class="w-full h-28 rounded-xl bg-[#EAE6DF] flex items-center justify-center mb-3">
+              <span class="text-4xl font-bold text-[#18181B]/75">?</span>
+            </div>
+            <div class="px-1.5">
+              <h3 class="text-sm font-bold text-[#18181B]">Beyond...</h3>
+              <p class="text-xs text-[#52525B] mt-1 leading-snug">More to come.</p>
+            </div>
+            <span class="hidden xl:block absolute -bottom-[10px] left-6 w-4 h-4 bg-white border-r border-b border-[#E2DDD3] rotate-45"></span>
+          </div>
+          <div class="hidden xl:flex items-center gap-3 ml-5 mt-3">
+            <div class="flex flex-col items-center">
+              <span class="w-3 h-3 rounded-full bg-[#D97706] ring-4 ring-[#D97706]/20"></span>
+              <span class="mt-2 font-mono text-sm font-bold text-[#18181B]">∞</span>
+            </div>
+            <span class="ml-4 text-xs italic text-[#52525B]" style="font-family:'Newsreader',serif;">↙ Still in progress...</span>
+          </div>
+          <span class="xl:hidden mt-2 font-mono text-sm font-bold text-[#18181B]">∞ Still in progress...</span>
+        </div>
+      </div>
+      <!-- Horizontal timeline connector line on desktop -->
+      <div class="hidden xl:block -mt-[38px] mb-8 mx-6 h-[2px] rounded-full" style="background:linear-gradient(90deg, #0D9488 0%, #16A34A 33%, #EA580C 66%, #D97706 100%);opacity:0.4;"></div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- 9. CONTACT FOOTER -->
+<footer class="relative z-10 bg-[#F4F0F7] border-t border-[#E4E1E6]" id="contact">
+  <div class="max-w-7xl mx-auto px-6 md:px-8 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left: Topic & Format Pickers -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <h2 class="font-headline-lg text-4xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.03] text-[#141413]">
+          Let&apos;s start a<br/><em class="text-[#0D9488]" style="font-family:'Newsreader',serif;font-weight:500;">conversation.</em>
+        </h2>
+        <p class="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-md">
+          Pick a topic, choose how you&apos;d like to connect, and send your note directly to my desk.
+        </p>
+
+        <!-- Copy Email Pill -->
+        <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-white border border-[#E2DDD3] px-4 py-2 font-label-mono text-xs font-semibold text-[#141413] shadow-sm hover:border-[#0D9488] transition-colors cursor-pointer">
+          <span id="email-text">pavankumar@brandex.co.in</span>
+          <span class="text-[#0D9488]">⧉</span>
+        </button>
+
+        <!-- Topic Chips -->
+        <div class="space-y-2.5">
+          <p class="font-label-mono text-[11px] font-semibold uppercase tracking-widest text-[#57534E]">Topic</p>
+          <div class="flex flex-wrap gap-2" id="pc-topics">
+            <button type="button" class="pc-topic rounded-full px-3.5 py-1.5 text-xs font-semibold bg-[#0D9488] text-white cursor-pointer" data-topic="Build an Idea">Build an Idea</button>
+            <button type="button" class="pc-topic rounded-full px-3.5 py-1.5 text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:border-[#0D9488] cursor-pointer" data-topic="Invite Me to Speak">Invite Me to Speak</button>
+            <button type="button" class="pc-topic rounded-full px-3.5 py-1.5 text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:border-[#0D9488] cursor-pointer" data-topic="AI &amp; EdTech Jam">AI &amp; EdTech Jam</button>
+            <button type="button" class="pc-topic rounded-full px-3.5 py-1.5 text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:border-[#0D9488] cursor-pointer" data-topic="Coffee at PESU">Coffee at PESU</button>
+            <button type="button" class="pc-topic rounded-full px-3.5 py-1.5 text-xs font-semibold bg-white border border-[#E2DDD3] text-[#57534E] hover:border-[#0D9488] cursor-pointer" data-topic="Just Saying Hi">Just Saying Hi</button>
+          </div>
+        </div>
+
+        <!-- Preferred Format -->
+        
+
+        <!-- Social Links -->
+        <div class="pt-4 flex flex-wrap items-center gap-2.5">
+          <a href="https://github.com/PavanKumar-HQ" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" class="pk-social-icon pk-social-gh inline-flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#E2DDD3] text-[#57534E] shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/pavankumarofficialcareers/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn" class="pk-social-icon pk-social-li inline-flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#E2DDD3] text-[#57534E] shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="https://orcid.org/0009-0006-7886-6388" target="_blank" rel="noreferrer" aria-label="ORCID" title="ORCID" class="pk-social-icon pk-social-or inline-flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#E2DDD3] text-[#57534E] shadow-sm font-mono text-[10px] font-bold">
+            iD
+          </a>
+          <a href="https://www.brandex.co.in" target="_blank" rel="noreferrer" aria-label="Brandex Website" title="Brandex" class="pk-social-icon inline-flex h-10 px-4 items-center justify-center rounded-full bg-white border border-[#E2DDD3] text-[#141413] hover:border-[#0D9488] hover:text-[#0D9488] shadow-sm font-label-mono text-[11px] font-semibold">
+            brandex.co.in ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Airmail Postcard Form -->
+      <div class="lg:col-span-7 relative pt-6 lg:pt-0">
+        <img src="/media/mascot-star.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute -top-3 lg:-top-9 right-6 z-20 w-16 sm:w-20 h-auto drop-shadow-md"/>
+        <form id="contact-form" class="relative z-10 rounded-3xl bg-white border border-[#E2DDD3] shadow-[0_14px_38px_rgba(27,27,30,0.06)] overflow-hidden">
+          <!-- Subtle airmail top accent stripe -->
+          <div class="h-1.5 w-full" style="background:repeating-linear-gradient(90deg, #0D9488 0 28px, #ffffff 28px 36px, #EA580C 36px 64px, #ffffff 64px 72px);"></div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Header Row -->
+            <div class="pb-4 border-b border-dashed border-[#E2DDD3]">
+              <p style="font-family:'Newsreader',serif;font-size:2rem;font-weight:500;font-style:italic;color:#141413;line-height:1.1;">Dear Pavan,</p>
+            </div>
+
+            <!-- Message Body -->
+            <textarea required rows="4" placeholder="Tell me what you're sketching — an MVP, an AI workshop, a campus collab, or a quick note..." class="w-full resize-none bg-transparent border-0 border-b border-[#E2DDD3] py-2 text-sm sm:text-base text-[#141413] placeholder:text-[#57534E]/50 focus:outline-none focus:border-[#0D9488] leading-relaxed"></textarea>
+
+            <!-- Signature Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <label class="block">
+                <span class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">Signed by</span>
+                <input required type="text" placeholder="Your Name" class="mt-1 w-full bg-transparent border-0 border-b border-[#E2DDD3] py-1.5 text-sm text-[#141413] placeholder:text-[#57534E]/50 focus:outline-none focus:border-[#0D9488]"/>
+              </label>
+              <label class="block">
+                <span class="font-label-mono text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">Reply to</span>
+                <input type="email" placeholder="you@example.com" class="mt-1 w-full bg-transparent border-0 border-b border-[#E2DDD3] py-1.5 text-sm text-[#141413] placeholder:text-[#57534E]/50 focus:outline-none focus:border-[#0D9488]"/>
+              </label>
+            </div>
+
+            <!-- Submit Row -->
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <span class="text-xs text-[#57534E]">Usually replies within 24 hours</span>
+              <button type="submit" class="group inline-flex items-center gap-2.5 rounded-full bg-[#0D9488] px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#0F766E] transition-all cursor-pointer">
+                <svg class="pk-plane-float w-4 h-4 shrink-0" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M2 18C5 19 8 17 7 15C6 13.5 3.5 14.5 5 16" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2" stroke-linecap="round" opacity="0.65"/>
+                  <path d="M26 3L10 12L14 14L26 3Z" fill="rgba(255,255,255,0.3)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M26 3L17 20L14 14L26 3Z" fill="rgba(255,255,255,0.18)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M14 14L13 19L16 16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span>Send Message</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  <!-- Signature ASCII Matrix Rotating Earth + Orbiting Satellite -->
+  <div class="relative mt-4 h-[180px] sm:h-[210px] w-full flex items-end justify-center overflow-hidden">
+    <canvas id="pk-ascii-earth-home" class="w-full max-w-4xl h-[210px]" aria-hidden="true"></canvas>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-12" style="background:linear-gradient(180deg, rgba(244,240,247,0) 0%, #F4F0F7 95%);"></div>
+  </div>
+
+  <div class="border-t border-[#E4E1E6] py-5 px-6 md:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4a4455]">
+      <span>© 2026 Pavan Kumar S. — Bengaluru, India</span>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <a href="/brandex" class="hover:text-[#0D9488]">Brandex</a>
+        <a href="/geniusphere" class="hover:text-[#EA580C]">Geniusphere</a>
+        <a href="/zerodha" class="hover:text-[#0D9488]">Zerodha</a>
+        <a href="#notes" class="hover:text-[#141413]">Notes</a>
+        <a href="#about" class="hover:text-[#141413]">Journey</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ⌘K Searchable Command Palette -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/25 backdrop-blur-sm flex items-start justify-center pt-20 sm:pt-28 px-4" id="cmd-k-modal">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-2xl overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center gap-3">
+<span class="font-label-mono text-xs text-[#0D9488] font-semibold">⌘K</span>
+<input id="cmd-k-input" type="text" placeholder="Search sections, pages, or actions..." class="w-full bg-transparent border-0 p-0 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-0"/>
+<button class="font-label-mono text-[11px] text-on-surface-variant hover:text-on-surface px-2 py-0.5 rounded border border-outline-variant cursor-pointer" id="cmd-k-close" type="button">ESC</button>
+</div>
+<div class="p-2 max-h-80 overflow-y-auto space-y-1" id="cmd-k-list">
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#initiatives" data-cmd="initiatives brandex geniusphere varsity"><span>01 · Initiatives (Brandex, Geniusphere, Varsity)</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#education" data-cmd="education pes university mca orcid certifications"><span>02 · Education &amp; Certifications</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#volunteering" data-cmd="volunteering code club varsity tribe hackathons"><span>03 · Volunteering &amp; Community</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#media" data-cmd="media photos videos archive reels"><span>04 · Photos &amp; Workshop Reels</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#notes" data-cmd="notes articles reflections writing"><span>05 · Notes &amp; Reflections</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#shelf" data-cmd="books reading shelf desk psychology money zero one"><span>06 · Reading Shelf</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="#about" data-cmd="about journey timeline 2019 2023 2025"><span>07 · Journey Timeline</span><span class="font-label-mono text-[10px] text-on-surface-variant">SECTION</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="/brandex" data-cmd="brandex ceo page software automation"><span>Open Brandex Deep Dive</span><span class="font-label-mono text-[10px] text-[#0D9488]">PAGE ↗</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="/geniusphere" data-cmd="geniusphere founder page unplugged cs"><span>Open Geniusphere Deep Dive</span><span class="font-label-mono text-[10px] text-[#EA580C]">PAGE ↗</span></a>
+<a class="cmd-link pk-cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low" href="/zerodha" data-cmd="zerodha varsity tribe page"><span>Open Zerodha Varsity Page</span><span class="font-label-mono text-[10px] text-[#0F766E]">PAGE ↗</span></a>
+<button id="cmd-copy-email" type="button" class="pk-cmd-item w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl font-body-sm text-sm text-on-surface hover:bg-surface-container-low cursor-pointer" data-cmd="copy email contact pavankumar@brandex.co.in"><span>Copy Email (pavankumar@brandex.co.in)</span><span class="font-label-mono text-[10px] text-[#0D9488]">ACTION</span></button>
+</div>
+<div class="px-4 py-2 border-t border-outline-variant bg-surface-container-low/60 flex items-center justify-between text-[10px] font-label-mono text-on-surface-variant">
+<span>↑↓ Navigate · ↵ Select</span>
+<span>J / K Chapter Jump</span>
+</div>
+</div>
+</div>
+<script is:inline>
+    // Live Bengaluru Time (IST)
+    function updateBLRClock() {
+      const el = document.getElementById('blr-clock');
+      if (!el) return;
+      const now = new Date();
+      const ist = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(now);
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>BLR · ${ist} IST`;
+    }
+    updateBLRClock();
+    setInterval(updateBLRClock, 30000);
+
+    // Media Filter Pills
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const mediaCards = document.querySelectorAll('.media-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-on-surface', 'text-surface');
+          b.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-on-surface', 'text-surface');
+        btn.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant', 'text-on-surface-variant');
+
+        mediaCards.forEach(card => {
+          const cats = card.dataset.category || '';
+          card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+        });
+      });
+    });
+
+    // Accordion
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+      });
+    });
+
+    // Copy Email
+    const copyBtn = document.getElementById('copy-email-btn');
+    const emailText = document.getElementById('email-text');
+    if (copyBtn && emailText) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('pavankumar@brandex.co.in');
+        const original = emailText.textContent;
+        emailText.textContent = 'Copied to clipboard!';
+        setTimeout(() => { emailText.textContent = original; }, 2000);
+      });
+    }
+
+    (function () {
+      const books = document.querySelectorAll('#pk-shelf .pk-book-3d');
+      const nameEl = document.getElementById('pk-book-name');
+      const authEl = document.getElementById('pk-book-auth');
+      const noteEl = document.getElementById('pk-book-note');
+      const activateBook = (btn) => {
+        books.forEach(b => b.classList.remove('is-open'));
+        btn.classList.add('is-open');
+        if (nameEl) nameEl.textContent = btn.dataset.bookTitle || '';
+        if (authEl) authEl.textContent = btn.dataset.bookAuthor || '';
+        if (noteEl) noteEl.textContent = btn.dataset.bookNote || '';
+      };
+      books.forEach(btn => {
+        btn.addEventListener('click', () => activateBook(btn));
+        btn.addEventListener('mouseenter', () => activateBook(btn));
+      });
+    })();
+
+    // Searchable Keyboard ⌘K Modal
+    const modal = document.getElementById('cmd-k-modal');
+    const cmdBtn = document.getElementById('cmd-k-btn');
+    const cmdClose = document.getElementById('cmd-k-close');
+    const cmdInput = document.getElementById('cmd-k-input');
+    const cmdItems = Array.from(document.querySelectorAll('#cmd-k-list .pk-cmd-item'));
+    let cmdIndex = 0;
+
+    const visibleCmdItems = () => cmdItems.filter(el => el.style.display !== 'none');
+    const highlightCmd = (idx) => {
+      const vis = visibleCmdItems();
+      cmdItems.forEach(el => el.classList.remove('is-active'));
+      if (!vis.length) return;
+      cmdIndex = (idx + vis.length) % vis.length;
+      vis[cmdIndex].classList.add('is-active');
+      vis[cmdIndex].scrollIntoView({ block: 'nearest' });
+    };
+
+    const toggleModal = (show) => {
+      modal.classList.toggle('hidden', !show);
+      if (show && cmdInput) {
+        cmdInput.value = '';
+        cmdItems.forEach(el => { el.style.display = ''; });
+        highlightCmd(0);
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+    };
+
+    cmdInput?.addEventListener('input', () => {
+      const q = cmdInput.value.trim().toLowerCase();
+      cmdItems.forEach(el => {
+        const hay = (el.textContent + ' ' + (el.dataset.cmd || '')).toLowerCase();
+        el.style.display = (!q || hay.includes(q)) ? '' : 'none';
+      });
+      highlightCmd(0);
+    });
+
+    cmdInput?.addEventListener('keydown', (e) => {
+      const vis = visibleCmdItems();
+      if (e.key === 'ArrowDown') { e.preventDefault(); highlightCmd(cmdIndex + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); highlightCmd(cmdIndex - 1); }
+      else if (e.key === 'Enter' && vis[cmdIndex]) {
+        e.preventDefault();
+        vis[cmdIndex].click();
+      }
+    });
+
+    document.getElementById('cmd-copy-email')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText('pavankumar@brandex.co.in');
+      toggleModal(false);
+    });
+
+    cmdBtn?.addEventListener('click', () => toggleModal(true));
+    cmdClose?.addEventListener('click', () => toggleModal(false));
+    modal?.addEventListener('click', (e) => { if (e.target === modal) toggleModal(false); });
+    document.querySelectorAll('.cmd-link').forEach(l => l.addEventListener('click', () => toggleModal(false)));
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleModal(modal.classList.contains('hidden'));
+      } else if (e.key === 'Escape') {
+        toggleModal(false);
+        closeLightbox();
+      }
+    });
+
+    // 2. Live Scroll-Spy on Chapter Rail
+    (function () {
+      const railDots = Array.from(document.querySelectorAll('#chapter-rail .rail-dot'));
+      const sectionIds = railDots.map(d => d.dataset.section).filter(Boolean);
+      const setActiveRail = (id) => {
+        railDots.forEach(dot => {
+          const indicator = dot.querySelector('span:last-child');
+          if (!indicator) return;
+          if (dot.dataset.section === id) {
+            indicator.classList.remove('bg-outline-variant', 'w-2');
+            indicator.classList.add('bg-[#0D9488]', 'w-5');
+          } else {
+            indicator.classList.add('bg-outline-variant', 'w-2');
+            indicator.classList.remove('bg-[#0D9488]', 'w-5');
+          }
+        });
+      };
+      const obs = new IntersectionObserver((entries) => {
+        const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (vis[0]?.target?.id) setActiveRail(vis[0].target.id);
+      }, { rootMargin: '-28% 0px -48% 0px', threshold: [0.1, 0.35, 0.6] });
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) obs.observe(el);
+      });
+    })();
+
+    // 3. Fullscreen Photo Lightbox
+    const galleryImgs = Array.from(document.querySelectorAll('main img, section img')).filter(img => img.src && !img.closest('#shelf, #education, #contact, #initiatives'));
+    let lbIndex = 0;
+    const lb = document.createElement('div');
+    lb.id = 'pk-lightbox';
+    lb.style.cssText = 'position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;background:rgba(24,24,27,0.82);backdrop-filter:blur(8px);padding:20px;';
+    lb.innerHTML = `
+      <div style="position:relative;max-width:980px;width:100%;background:#FAF8F4;border-radius:24px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+        <div style="background:#141413;display:flex;align-items:center;justify-content:center;min-height:280px;">
+          <img id="pk-lb-img" src="" alt="" style="width:100%;height:100%;max-height:74vh;object-fit:cover;display:block;"/>
+        </div>
+        <div style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;max-height:74vh;overflow-y:auto;">
+          <div style="space-y:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid #E2DDD3;">
+              <span id="pk-lb-title" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#0D9488;text-transform:uppercase;letter-spacing:0.08em;">Session</span>
+              <button id="pk-lb-close" type="button" style="border:none;background:#141413;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;">ESC</button>
+            </div>
+            <h3 id="pk-lb-topic" style="font-family:'Newsreader',serif;font-size:1.7rem;font-weight:500;color:#141413;margin:16px 0 8px;line-height:1.15;"></h3>
+            <p style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#57534E;margin:14px 0 4px;">What was done</p>
+            <p id="pk-lb-done" style="font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;color:#57534E;margin:0;"></p>
+            <p style="font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#EA580C;margin:14px 0 4px;">Impact &amp; Outcome</p>
+            <p id="pk-lb-react" style="font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6;color:#141413;background:#FFF8DB;border-radius:12px;padding:12px 14px;margin:0;"></p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid #E2DDD3;">
+            <button id="pk-lb-prev" type="button" style="border:1px solid #E2DDD3;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:#141413;">← Previous</button>
+            <button id="pk-lb-next" type="button" style="border:none;background:#0D9488;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;color:#fff;">Next →</button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(lb);
+    const lbImg = document.getElementById('pk-lb-img');
+    const lbTitle = document.getElementById('pk-lb-title');
+    
+    const SESSION_META = {
+      'Classroom workshop': {
+        done: 'Ran unplugged binary logic and sorting activities using paper cards — zero laptops required so every student participated.',
+        react: 'Students crowded around after the bell asking for harder puzzles and wanting to run the next round themselves.'
+      },
+      'Varsity Tribe session': {
+        done: 'Walked through pocket-money budgeting, compounding curves, and real-world UPI scam safety scenarios on the board.',
+        react: 'Lively Q&A — students immediately shared examples of spam messages they had seen and asked how SIPs work.'
+      },
+      'Brandex Studio': {
+        done: 'Product strategy, architecture reviews, and building workflow automation pipelines for real teams in Bengaluru.',
+        react: 'Clients appreciated clear, reliable tools that removed manual document prep right away.'
+      },
+      'Brandex Demo': {
+        done: 'Walked through live Document-to-Itinerary automation and Travel CRM dashboards with operations teams.',
+        react: 'Cut manual itinerary assembly time significantly with deterministic validation gates.'
+      },
+      'Brandex Strategy': {
+        done: 'Mapped end-to-end FinTech & operational workflows, separating deterministic validation from LLM extraction.',
+        react: 'Delivered a cleaner, audit-friendly pipeline ready for daily production use.'
+      },
+      'Geniusphere Workshop': {
+        done: 'Facilitated peer-led AI literacy and future-skills flashcards for school and early-college learners.',
+        react: 'Students built their own prompt-evaluation rubrics and shared live mini-projects.'
+      },
+      'Unplugged CS': {
+        done: 'Taught binary encoding, parity checks, and algorithmic thinking without needing a computer lab.',
+        react: 'Every student in the room could debug each other’s logic cards within 20 minutes.'
+      },
+      'Varsity Tribe': {
+        done: 'Introduced compounding curves and everyday money habits using visual whiteboard timelines.',
+        react: 'Students immediately connected small daily savings to long-term goals.'
+      },
+      'Varsity Tribe Classroom': {
+        done: 'Hosted interactive pocket-money budgeting games and UPI safety drills in government school classrooms.',
+        react: 'High engagement with students role-playing real-world digital payment scenarios.'
+      },
+      'PES University': {
+        done: 'MCA coursework and systems research in FinTech, distributed computing, and applied AI in Bengaluru.',
+        react: 'Bridging academic computer science foundations directly with production software.'
+      },
+      'Hackathon': {
+        done: '24-hour rapid prototyping sprint at JSS Navotthana — architecture, build, and live pitch.',
+        react: 'Shipped a working end-to-end prototype with teammates under a 24h clock.'
+      },
+      'BCU Innovex': {
+        done: '22-hour sprint at BCU Innovex building and mentoring student-led software prototypes.',
+        react: 'Focused on shipping a reliable live demo rather than static pitch slides.'
+      },
+      'School Days': {
+        done: 'Early curiosity in computers, problem-solving, and teaching peers in Bengaluru.',
+        react: 'Laid the foundation for Geniusphere and community-first education.'
+      },
+      'Geniusphere': {
+        done: 'On-stage and classroom sessions demystifying AI and computer science for students.',
+        react: 'Expanded from a single workshop into a repeatable student-led learning format.'
+      },
+      'Brandex': {
+        done: 'Scaling Brandex across custom software, workflow automation, and campus bootcamps.',
+        react: 'Connecting student builders directly with real-world product execution.'
+      },
+      'default': {
+        done: 'Hands-on session focused on practical understanding, real demos, and open discussion.',
+        react: 'High energy in the room with thoughtful questions and follow-up project ideas.'
+      }
+    };
+
+    const showLb = (i) => {
+      if (!galleryImgs.length) return;
+      lbIndex = (i + galleryImgs.length) % galleryImgs.length;
+      lbImg.src = galleryImgs[lbIndex].src;
+      const _alt = galleryImgs[lbIndex].alt || ('Frame ' + (lbIndex + 1));
+      const _meta = SESSION_META[_alt] || SESSION_META.default;
+      lbTitle.textContent = 'Session Detail · Frame ' + String(lbIndex + 1).padStart(2, '0');
+      const _t = document.getElementById('pk-lb-topic');
+      const _d = document.getElementById('pk-lb-done');
+      const _r = document.getElementById('pk-lb-react');
+      if (_t) _t.textContent = _alt;
+      if (_d) _d.textContent = _meta.done;
+      if (_r) _r.textContent = _meta.react;
+      lb.style.display = 'flex';
+    };
+    function closeLightbox() { lb.style.display = 'none'; }
+    galleryImgs.forEach((img, idx) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', (e) => { e.stopPropagation(); showLb(idx); });
+    });
+    document.getElementById('pk-lb-prev')?.addEventListener('click', () => showLb(lbIndex - 1));
+    document.getElementById('pk-lb-next')?.addEventListener('click', () => showLb(lbIndex + 1));
+    document.getElementById('pk-lb-close')?.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (lb.style.display !== 'flex') return;
+      if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+      if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+    });
+
+    // 4. Working Contact Form (opens pre-filled mailto draft + copies fallback)
+    const cForm = document.getElementById('contact-form');
+    cForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inputs = cForm.querySelectorAll('input, textarea');
+      const msgVal = (inputs[0]?.value || '').trim();
+      const nameVal = (inputs[1]?.value || '').trim();
+      const emailVal = (inputs[2]?.value || '').trim();
+      if (!msgVal && !nameVal) return;
+      const activeTopic = document.querySelector('.pc-topic[style*="rgb(13, 148, 136)"], .pc-topic.bg-\\[\\#0D9488\\]')?.getAttribute('data-topic') || 'Portfolio';
+      const subject = encodeURIComponent(`[${activeTopic}] Note from ${nameVal || 'Visitor'}`);
+      const bodyText = `Hi Pavan,\n\n${msgVal}\n\n— ${nameVal}${emailVal ? ' (' + emailVal + ')' : ''}`;
+      const body = encodeURIComponent(bodyText);
+      navigator.clipboard?.writeText(`To: pavankumar@brandex.co.in\nTopic: ${activeTopic}\n\n${bodyText}`).catch(() => {});
+      window.location.href = `mailto:pavankumar@brandex.co.in?subject=${subject}&body=${body}`;
+      const btn = cForm.querySelector('button[type="submit"] span');
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Opening mail app (note copied!)';
+        setTimeout(() => { btn.textContent = orig; }, 3200);
+      }
+    });
+  </script>
+
+<script is:inline>
+  (function () {
+    const sections = ['hero', 'gallery-strip', 'initiatives', 'education', 'volunteering', 'media', 'builds', 'about', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    const railDots = Array.from(document.querySelectorAll('#chapter-rail .rail-dot'));
+    const topLinks = Array.from(document.querySelectorAll('header nav a'));
+    const dockLinks = Array.from(document.querySelectorAll('nav.md\\:hidden a'));
+
+    function updateActiveSection() {
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let current = sections[0]?.id || 'hero';
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) current = sec.id;
+      }
+
+      railDots.forEach(dot => {
+        dot.classList.toggle('is-active', dot.dataset.section === current);
+      });
+
+      topLinks.forEach(link => {
+        const target = (link.getAttribute('href') || '').replace('#', '');
+        link.classList.toggle('is-active', target === current);
+      });
+
+      dockLinks.forEach(link => {
+        link.classList.add('pk-dock-link');
+        const target = (link.getAttribute('href') || '').replace('#', '');
+        link.classList.toggle('is-active', target === current);
+      });
+    }
+
+    // Smooth click scroll for rail dots & nav links
+    [...railDots, ...topLinks].forEach(el => {
+      el.addEventListener('click', (e) => {
+        const href = el.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    updateActiveSection();
+
+    // J / K keyboard navigation between chapters
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes((e.target?.tagName || '').toUpperCase())) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key !== 'j' && key !== 'k') return;
+      const marker = window.scrollY + window.innerHeight * 0.34;
+      let idx = 0;
+      sections.forEach((sec, i) => { if (sec.offsetTop <= marker) idx = i; });
+      const nextIdx = key === 'j' ? Math.min(sections.length - 1, idx + 1) : Math.max(0, idx - 1);
+      sections[nextIdx]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Staggered scroll reveals (fast, reliable trigger so no card stays stuck invisible)
+    const revealTargets = document.querySelectorAll(
+      'main section > div > h2, #education .pk-glass, #education .rounded-3xl, #vol-panel, main section .media-card, #builds .accordion-item, #initiatives .pk-tilt, #notes .pk-note-card, #about .pk-photo-group'
+    );
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('pk-reveal');
+      const localDelay = (idx % 3) * 45;
+      el.style.transitionDelay = localDelay + 'ms';
+    });
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          entry.target.classList.add('is-visible');
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
+    revealTargets.forEach(el => revObs.observe(el));
+
+    // Mobile Menu Drawer Toggle
+    (function () {
+      const btn = document.getElementById('pk-mobile-menu-btn');
+      const menu = document.getElementById('pk-mobile-menu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+      menu.querySelectorAll('.pk-mob-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // Continuous 60fps scroll progress bar + multi-layer parallax
+    const progressBar = document.getElementById('pk-scroll-progress');
+    const bgCurves = document.getElementById('pk-bg-curves');
+    const heroFrames = Array.from(document.querySelectorAll('.pk-hero-frame'));
+    const parallaxCards = Array.from(document.querySelectorAll('[data-parallax]'));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let mouseOffsetX = 0;
+    let mouseOffsetY = 0;
+    const heroStack = document.getElementById('pk-hero-stack');
+    if (heroStack && !prefersReduced) {
+      heroStack.addEventListener('mousemove', (e) => {
+        const r = heroStack.getBoundingClientRect();
+        mouseOffsetX = ((e.clientX - r.left) / r.width - 0.5) * 18;
+        mouseOffsetY = ((e.clientY - r.top) / r.height - 0.5) * 14;
+        scheduleMotionFrame();
+      });
+      heroStack.addEventListener('mouseleave', () => {
+        mouseOffsetX = 0;
+        mouseOffsetY = 0;
+        scheduleMotionFrame();
+      });
+    }
+
+    let rafPending = false;
+    function applyMotionFrame() {
+      rafPending = false;
+      const y = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+      if (progressBar) {
+        progressBar.style.width = ((y / maxScroll) * 100).toFixed(2) + '%';
+      }
+      if (prefersReduced) return;
+
+      if (bgCurves) {
+        bgCurves.style.transform = `translate3d(0, ${(y * -0.06).toFixed(1)}px, 0)`;
+      }
+
+      const heroY = Math.min(y, 900);
+      heroFrames.forEach((frame, i) => {
+        const bx = Number(frame.dataset.baseX || 0);
+        const by = Number(frame.dataset.baseY || 0);
+        const br = Number(frame.dataset.baseRotate || 0);
+        const speed = Number(frame.dataset.speed || 0.08);
+        const depth = (i + 1) * 0.45;
+        const tx = bx + mouseOffsetX * depth;
+        const ty = by + heroY * speed + mouseOffsetY * depth;
+        const rot = br + (heroY * 0.008 * (i === 1 ? 1 : -1));
+        frame.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      });
+
+      const vh = window.innerHeight;
+      parallaxCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) return;
+        const factor = Number(card.dataset.parallax || 0);
+        const delta = (rect.top + rect.height / 2 - vh / 2) * factor;
+        const frame = card.querySelector('.pk-photo-frame');
+        if (frame) {
+          frame.style.setProperty('--py', delta.toFixed(1) + 'px');
+        }
+      });
+    }
+
+    function scheduleMotionFrame() {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(applyMotionFrame);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleMotionFrame, { passive: true });
+    window.addEventListener('resize', scheduleMotionFrame, { passive: true });
+    applyMotionFrame();
+
+    // 21st.dev-style Cursor-Tracking Spotlight on interactive cards
+    if (!prefersReduced) {
+      document.querySelectorAll('#education .pk-glass, #education .rounded-3xl, #vol-story, #notes .pk-note-card, #shelf .pk-glass').forEach((card) => {
+        card.classList.add('pk-spotlight');
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--sx', (e.clientX - r.left).toFixed(1) + 'px');
+          card.style.setProperty('--sy', (e.clientY - r.top).toFixed(1) + 'px');
+        });
+      });
+
+      // Magnetic pull on Hero CTA buttons
+      document.querySelectorAll('.pk-magnetic').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+          const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    // Pointer-reactive 3D tilt + specular sheen on Initiative portals
+    if (!prefersReduced) {
+      document.querySelectorAll('.pk-tilt').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (0.5 - py) * 9;
+          const ry = (px - 0.5) * 9;
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+  })();
+</script>
+
+
+<!-- Seamless In-Page Liquid-Glass Venture Detail Sheet -->
+<div id="pk-venture-modal" style="position:fixed;inset:0;z-index:115;display:none;align-items:center;justify-content:center;background:rgba(24,24,27,0.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px;">
+  <div style="width:100%;max-width:860px;max-height:90vh;overflow-y:auto;border-radius:28px;background:rgba(251,247,240,0.92);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,0.9);box-shadow:0 24px 64px rgba(24,24,27,0.22);padding:24px 26px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #E2DDD3;">
+      <div>
+        <span id="vm-badge" style="display:inline-flex;padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;"></span>
+        <h2 id="vm-title" style="font-family:'Newsreader',serif;font-size:clamp(2rem,4vw,2.75rem);font-weight:500;color:#18181B;margin:8px 0 0;line-height:1.05;"></h2>
+      </div>
+      <button id="vm-close" type="button" style="border:1px solid #E2DDD3;background:rgba(255,255,255,0.85);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:#18181B;">ESC ✕</button>
+    </div>
+    <p id="vm-summary" style="font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;color:#3F3F46;margin:18px 0;"></p>
+    <ul id="vm-points" style="list-style:none;padding:16px 18px;margin:0 0 22px;border-radius:18px;border:1px solid #E2DDD3;display:grid;gap:10px;"></ul>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#52525B;margin:0 0 12px;">Photos &amp; Moments</p>
+    <div id="vm-gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;"></div>
+    <div id="vm-footer" style="margin-top:22px;padding-top:16px;border-top:1px solid #E2DDD3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"></div>
+  </div>
+</div>
+<script is:inline>
+  (function() {
+    const DATA = {"brandex": {"name": "Brandex", "role": "CEO \u00b7 Software & Education", "accent": "#0D9488", "soft": "#F3EFFF", "url": "https://www.brandex.co.in", "urlLabel": "brandex.co.in", "summary": "Leading product strategy, workflow automation, document-to-itinerary engines, and Brandex Education in Bengaluru \u2014 connecting student builders with real software execution.", "points": ["Custom software delivery & Travel CRM workflow automation", "On-campus technical bootcamps in AI, cybersecurity, full-stack & cloud", "Campus Ambassador leadership network across colleges"], "images": [{"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCJEbss4121SaHEu-di2Z1o5pJMbBh6mybq6uwJc7IpvSSpiTIPJ7ur8hduIocBaU_iLTFeDRNGT--kvWyzYQFrP5qa1Bzk7E0H0An6eO6hEld9P29D9ehYlggB86egxdBM934wtjQJqBIj02bnq9voU7CFiuiwLn4xnxyHELD5J18WOVwazx92CU9Cq34pdENoDGVciROs_XqS7eCTO9nCUx3KxDYPnzi1MDMiJqcPPIjB7vxqDWBjBebuwaedOg", "title": "Brandex Studio", "caption": "Product engineering & strategy in Bengaluru."}, {"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuA13oTB5eloRTsixbbfTh2DLE9sYpuyAyZuRlpIqEKtnj5rlpBP_yh3aMtuctuQjHrdaTQas7gH-6c-qx5Yn18U8J02Dsie9vLrnCb1FQZ4a3G4XBYFrtxkmp9tGtQYA-jaMUyUYIAcAyrkhMlHOeZvGuZ8Ry_97xUSynh1uA_sgB_5T8WxrsGz9xs1nakIOdElp_LDZB0jJHTwgXxkNvc0h3L8j5CJ2ZUU2Da9T-rzXl37YwXZUPUasgMDF9w3BA", "title": "Product Demo Session", "caption": "Clean UI workflows and client automation."}, {"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuC9tRkRlI84HrbRQuwW05CMqASWuROO_1yFwZ7fYas_yPFwf3T7KR_iOdGsQZI8oJiDI1OHdyxIwt7_d85rKzXfs8c-UCYVnVRJ6WNuL_LmdjvF0Rk7exUJtJLGGrRXff5rg3N0hEQ2FiOvqxB8jLdISZ3m6HdXiYsFUJfMA9QK6wl5fS_jG0XWkVX7pJmymcMg5oGD6mVRjItLfF9tLZpchwcjTttQtVTdJXrsGM6poYwk2EOfaO7v-Af_3iWglA", "title": "Architecture Session", "caption": "FinTech & operational workflow design."}]}, "geniusphere": {"name": "Geniusphere", "role": "Founder \u00b7 AI & Community", "accent": "#EA580C", "soft": "#FFF1E8", "url": "", "urlLabel": "", "summary": "An educational initiative helping school and college students build real-world skills \u2014 AI workflows, coding fundamentals, unplugged computing, communication, and startup thinking.", "points": ["Hands-on workshops at Vignan Public High School & St. Mary's School", "Unplugged computing sessions designed for classrooms without laptops", "Mentored soft skills, problem-solving & early founder ideation"], "images": [{"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDHRhraQnHXWjPPluWzPCAWQ_lB6waOtXB9ehhBLFDNsQa2pr08N_emfXsTi9lS5XBLPD9tCXkACYC7a_c828Krb5fVCPHuAfAwIBYSPLgtF6uT8dK5zUjqEn3qSHdCteeWpzxAniWtMBA_TUtY0v5KaFUdJbqgCvYisI2Dt8ab6nlgvTlPkMzVf-DzUR697EGXlBacXpZ-fhaA8mLhqMCz9HBpEXM2OO4kNtAJ_b4tWr7fW0TolwVi5lHAyRHk-g", "title": "Geniusphere Workshop", "caption": "Students collaborating on AI literacy sessions."}, {"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCeBo6gpUMpdDovFnifJHf0dixd5fFMJ19QlVbrLFOw3IS5qiAfBAC-G22XiP44rXENjBDXeWYEp4Ly4MBD6ql2q_2mcTmBcf20n6Z-VQsAIid_A-FfMWFu7TpQnNwkutKcORBoJLKcnGNm8wb-Z0Xi61aPQbL448MvvIMHzNPY48JN5aHo5Rd9wihamcfCwYwGb7HRlNmOMn7JvLASQcn0g2aVidYE4y8AcMmp_TBjnokmrNKhugPg5u_xuNWxPA", "title": "Unplugged CS Lab", "caption": "Physical logic and binary card exercises."}, {"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuBPtF2G7Ga9MJ797pX2G5oFN4Ae0MPctasqulMwNJ72YPK6_HqN_6hcF2GRULx4ondJhu55JjxvEWKTtgWt9GehPbap5x0G_haVglRYArSIqnxY0WxvjduYZ9jlP9qjWcaQW8PgcwfDXjhXazvTe9bG6rrbISlMak1JOT7P6429HP580EcoMD49iG4BjwdWSiBc79NrrOe7bSKXFGFiEPnLG5yKUyYbNLin4n_s4mbGzQxdH5Q9hW5KoJCAt0GF_g", "title": "Classroom Outreach", "caption": "Interactive student workshops across Bengaluru."}]}, "zerodha": {"name": "Zerodha Varsity Tribe", "role": "Member \u00b7 Financial Literacy", "accent": "#0D9488", "soft": "#E6F7F5", "url": "https://zerodha.com/varsity/", "urlLabel": "zerodha.com/varsity", "summary": "Part of Zerodha and QShala's student-only financial literacy initiative \u2014 stepping into schools (including government classrooms) to make pocket money, compounding, and UPI safety click early.", "points": ["Interactive pocket-money & budgeting games for students", "Compounding & everyday economics explained without jargon", "Real-world UPI & digital payment safety awareness"], "images": [{"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuC32L-fJxQmekn-4GkEEAc19aDcp1bFirof3sEPWQZxySas9AyMEYLItIgXsIZWmlg1kcmnwZYgvggcAsEH6YStilpdpA350EQy1DemM0LrN5jMAqMhWdpRPhkBBiE_h3wh28UhiYGeW_nKk2kUgnpRRY9P6PTYPuPLo-MbR1f_1CIs2Wz31Yd10Wy9dBy86STn2Hp-uSWKX19jGHKycEMJwTmmw2tcDCSZdsx03nERplaFjCsOWXAtn_mD_Guz_w", "title": "Varsity Tribe Session", "caption": "Teaching compounding and money habits on the board."}, {"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDlAXinmB4aeSTe8tFjQxdsy3SKy1u00ikuVAYhtT7hiP2VpMjjl9bzRuYWdUBzOggj9hcr6lVvYDZhr7a0lK_-wFwN1Oc4I2QOkKYp-y7GOGpEHBgUDQvB6woxf_Mz2oR-iEPulSLLA-6SJ4S5ZFAOt1nM60GFuKnp63KLoTDnAeFEP0ok19hvfQXwHLDKiALgwvtoPFR0xTdeHKl1cCJZ6peo7w3ft1cdiVsvCqLixNt9bvj8K492D5znPPIacg", "title": "Government School Session", "caption": "Engaged classroom learning around budgeting & UPI."}, {"src": "https://lh3.googleusercontent.com/aida-public/AB6AXuDJDfow5GDp-MsPg8fkbceME22Ncv31BpMXk0_jVS22XkvdcDt_gu8cn6dIezudD8MQW2vQlpaLwGGnkDGwHLQvBghJvaoyvT4dKB_XE5oPYfVErM4sy4AQhepp7rvaQtG2sGBFkk1I7RGSV3YvnS_Mg760lNJGgrMnBCArGlHSJVBpXqMHItTLSKdu3J2wTbmvB1ZAbsdTLyh6B70FvBoWHi_NBamnH9Bs6azQTMumtp_FbFHvYxAvCQqhOa4AoQ", "title": "Campus & Community", "caption": "Collaborating with students & educators in Bengaluru."}]}};
+    const modal = document.getElementById('pk-venture-modal');
+    const openVenture = (key) => {
+      const d = DATA[key];
+      if (!d || !modal) return;
+      const badge = document.getElementById('vm-badge');
+      badge.textContent = d.role;
+      badge.style.background = d.soft;
+      badge.style.color = d.accent;
+      document.getElementById('vm-title').textContent = d.name;
+      document.getElementById('vm-summary').textContent = d.summary;
+      const ul = document.getElementById('vm-points');
+      ul.style.background = d.soft;
+      ul.innerHTML = d.points.map(p => `<li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#18181B;"><span style="width:7px;height:7px;border-radius:999px;background:${d.accent};margin-top:7px;flex-shrink:0;"></span><span>${p}</span></li>`).join('');
+      const gal = document.getElementById('vm-gallery');
+      gal.innerHTML = d.images.map(im => `<figure style="margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid #E2DDD3;"><img src="${im.src}" alt="${im.title}" style="width:100%;height:155px;object-fit:cover;display:block;"/><figcaption style="padding:10px 12px;"><strong style="font-size:13px;color:#18181B;display:block;">${im.title}</strong><span style="font-size:11px;color:#52525B;">${im.caption}</span></figcaption></figure>`).join('');
+      const foot = document.getElementById('vm-footer');
+      foot.innerHTML = (d.url ? `<a href="${d.url}" target="_blank" rel="noreferrer" style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:${d.accent};text-decoration:underline;">Visit ${d.urlLabel} ↗</a>` : '<span></span>') + `<a href="#contact" id="vm-collab" style="padding:9px 18px;border-radius:999px;background:${d.accent};color:#fff;font-size:13px;font-weight:600;text-decoration:none;">Collaborate on ${d.name} →</a>`;
+      foot.querySelector('#vm-collab')?.addEventListener('click', () => { modal.style.display = 'none'; });
+      modal.style.display = 'flex';
+    };
+    // Cards navigate directly to real Astro pages (/brandex, /geniusphere, /zerodha)
+    document.getElementById('vm-close')?.addEventListener('click', () => modal.style.display = 'none');
+    modal?.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') modal.style.display = 'none'; });
+  })();
+</script>
+
+
+<!-- Field Note Reader Modal -->
+<div id="pk-note-modal" style="position:fixed;inset:0;z-index:116;display:none;align-items:center;justify-content:center;background:rgba(27,27,30,0.42);backdrop-filter:blur(8px);padding:18px;">
+  <div style="width:100%;max-width:620px;border-radius:24px;background:#FAF8F4;border:1px solid #E2DDD3;box-shadow:0 24px 64px rgba(27,27,30,0.22);padding:28px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+      <span id="nm-meta" style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#0D9488;">Note</span>
+      <button id="nm-close" type="button" style="border:1px solid #E2DDD3;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;">ESC ✕</button>
+    </div>
+    <h3 id="nm-title" style="font-family:'Newsreader',serif;font-size:1.85rem;font-weight:500;line-height:1.15;color:#141413;margin:0 0 14px;"></h3>
+    <p id="nm-body" style="font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.72;color:#57534E;margin:0;"></p>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    // Field Notes filter, localStorage likes & reader sheet
+    const NOTES_DATA = [{"id": "note-1", "num": "Note #01", "cat": "Education & Product", "key": "education", "time": "5 min read", "tape": "#0D9488", "likes": 86, "title": "Building Geniusphere: What Teaching Students Taught Me About Learning", "summary": "Why content libraries rarely change outcomes \u2014 and how small accountability loops, real projects, and honest mentorship do.", "body": "Most students don't lack access to videos or PDFs. What actually moves someone from passive watching to real confidence is a room where they try something with their own hands, get immediate feedback, and ship a tiny working result. That principle shapes every Geniusphere workshop and classroom session."}, {"id": "note-2", "num": "Note #02", "cat": "AI & Engineering", "key": "ai", "time": "4 min read", "tape": "#EA580C", "likes": 64, "title": "Why Boring Reliability Beats Flashy One-Shot AI Demos", "summary": "Notes from building document-to-itinerary workflows at Brandex \u2014 deterministic validation matters more than clever prompts.", "body": "A demo only has to work once on stage. Production software has to handle messy scans, weird date formats, and tired teams at 9 PM. Combining structured parsing, explicit validation gates, and simple human review steps makes automation genuinely trustworthy."}, {"id": "note-3", "num": "Note #03", "cat": "Community", "key": "community", "time": "3 min read", "tape": "#DB2777", "likes": 52, "title": "From Classrooms to Communities: Varsity Tribe & School Outreach", "summary": "How interactive pocket-money games and honest conversations turn financial literacy into something students actually remember.", "body": "When we walk into a school classroom with Zerodha Varsity Tribe or Code Club, the goal isn't to finish a slide deck. Starting from everyday UPI safety, pocket money, and physical group games turns intimidating concepts into practical habits students carry home."}, {"id": "note-4", "num": "Note #04", "cat": "Reflections", "key": "reflections", "time": "4 min read", "tape": "#D97706", "likes": 71, "title": "Beyond Code: Why Finance & Photography Make Me a Better Builder", "summary": "Mental models from reading balance sheets, compounding curves, and framing candid street moments in Bengaluru.", "body": "Engineering teaches you how systems work. Finance teaches you why incentives, risk, and compounding decide whether those systems last. Photography trains you to notice composition, light, and restraint. Putting all three together changes how you design products."}];
+    const noteModal = document.getElementById('pk-note-modal');
+    const noteFilters = document.querySelectorAll('.pk-note-filter');
+    const noteCards = document.querySelectorAll('.pk-note-card');
+
+    noteFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nf;
+        noteFilters.forEach(b => {
+          b.style.background = '#FFFFFF';
+          b.style.color = '#57534E';
+        });
+        btn.style.background = '#0D9488';
+        btn.style.color = '#FFFFFF';
+        noteCards.forEach(c => {
+          c.style.display = (target === 'all' || c.dataset.noteCat === target) ? '' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.pk-like-btn').forEach(btn => {
+      const id = btn.dataset.likeId;
+      const countEl = btn.querySelector('.pk-like-count');
+      const heartEl = btn.querySelector('.pk-heart');
+      let liked = localStorage.getItem('pk_real_like_' + id) === '1';
+      let count = 0;
+      const sync = () => {
+        if (countEl) countEl.textContent = String(count);
+        if (heartEl) heartEl.textContent = liked ? '♥' : '♡';
+        btn.style.color = liked ? '#DB2777' : '#57534E';
+        btn.style.borderColor = liked ? '#DB2777' : '#E2DDD3';
+      };
+      sync();
+      fetch('https://abacus.jasoncameron.dev/get/pavankumars-imagine/' + encodeURIComponent(id))
+        .then(r => r.ok ? r.json() : { value: 0 })
+        .then(d => { if (typeof d?.value === 'number') { count = d.value; sync(); } })
+        .catch(() => {});
+      btn.addEventListener('click', () => {
+        if (liked) return;
+        liked = true;
+        count += 1;
+        localStorage.setItem('pk_real_like_' + id, '1');
+        sync();
+        fetch('https://abacus.jasoncameron.dev/hit/pavankumars-imagine/' + encodeURIComponent(id))
+          .then(r => r.ok ? r.json() : null)
+          .then(d => { if (typeof d?.value === 'number') { count = d.value; sync(); } })
+          .catch(() => {});
+      });
+    });
+
+    document.querySelectorAll('.pk-open-note').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = NOTES_DATA.find(x => x.id === btn.dataset.noteId);
+        if (!n || !noteModal) return;
+        const meta = document.getElementById('nm-meta');
+        meta.textContent = n.num + ' · ' + n.cat + ' (' + n.time + ')';
+        meta.style.color = n.tape;
+        document.getElementById('nm-title').textContent = n.title;
+        document.getElementById('nm-body').textContent = n.body;
+        noteModal.style.display = 'flex';
+      });
+    });
+    document.getElementById('nm-close')?.addEventListener('click', () => noteModal.style.display = 'none');
+    noteModal?.addEventListener('click', (e) => { if (e.target === noteModal) noteModal.style.display = 'none'; });
+
+    // Postcard Topic & Format selector state
+    let pcTopic = 'Build an Idea';
+    let pcFormat = 'Async Email';
+    const topicBadge = document.getElementById('pc-topic-badge');
+    const formatBadge = document.getElementById('pc-format-badge');
+
+    document.querySelectorAll('.pc-topic').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pcTopic = btn.dataset.topic || 'Build an Idea';
+        document.querySelectorAll('.pc-topic').forEach(b => {
+          b.style.background = '#FFFFFF';
+          b.style.color = '#57534E';
+          b.style.border = '1px solid #E2DDD3';
+        });
+        btn.style.background = '#0D9488';
+        btn.style.color = '#FFFFFF';
+        btn.style.border = '1px solid #0D9488';
+        if (topicBadge) topicBadge.textContent = pcTopic.toUpperCase();
+      });
+    });
+
+    document.querySelectorAll('.pc-format').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pcFormat = btn.dataset.format || 'Async Email';
+        document.querySelectorAll('.pc-format').forEach(b => {
+          b.style.background = '#FFFFFF';
+          b.style.borderColor = '#E2DDD3';
+          b.style.color = '#57534E';
+        });
+        btn.style.background = '#FEF3D6';
+        btn.style.borderColor = 'rgba(217,119,6,0.4)';
+        btn.style.color = '#141413';
+        if (formatBadge) formatBadge.textContent = 'via ' + pcFormat;
+      });
+    });
+  })();
+</script>
+
+
+<script is:inline>
+  (function () {
+    const track = document.querySelector('.pk-strip-track');
+    if (track && !track.dataset.cloned) {
+      track.innerHTML = track.innerHTML + track.innerHTML;
+      track.dataset.cloned = '1';
+    }
+  })();
+</script>
+
+
+<script is:inline>
+  (function () {
+    const MAP = {
+      tech: { label: 'Technology', color: '#0D9488', text: 'Code is only half the story. The real craft is turning complex systems into simple, dependable tools people use every day.' },
+      screen: { label: 'Leaves the Screen', color: '#EA580C', text: 'Stepping out of the editor into school classrooms, college auditoriums, and real client operations keeps every build grounded.' },
+      useful: { label: 'Something Useful', color: '#D97706', text: 'Whether it is automating a workflow at Brandex or explaining UPI safety in a classroom, usefulness beats hype every time.' },
+    };
+    const label = document.getElementById('pk-phil-label');
+    const text = document.getElementById('pk-phil-text');
+    const dot = document.getElementById('pk-phil-dot');
+    document.querySelectorAll('[data-phil]').forEach(el => {
+      const activate = () => {
+        const d = MAP[el.dataset.phil];
+        if (!d) return;
+        if (label) { label.textContent = d.label; label.style.color = d.color; }
+        if (dot) dot.style.background = d.color;
+        if (text) text.textContent = d.text;
+      };
+      el.addEventListener('click', activate);
+      el.addEventListener('mouseenter', activate);
+    });
+  })();
+</script>
+
+<script is:inline>
+  (function () {
+    const VOL_DATA = {
+      varsity: {
+        badge: 'Zerodha Varsity Tribe',
+        title: 'Schools & Govt Classrooms',
+        desc: 'Teaching saving habits, compounding, and real-world financial decision-making (including UPI scam safety) to students across Bengaluru classrooms.',
+        tags: ['Pocket-Money Games', 'Compounding Basics', 'UPI Safety'],
+        bg: '#FFFFFF',
+        border: '#E2DDD3',
+        accent: '#0D9488',
+        badgeBg: 'rgba(13,148,136,0.12)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDlAXinmB4aeSTe8tFjQxdsy3SKy1u00ikuVAYhtT7hiP2VpMjjl9bzRuYWdUBzOggj9hcr6lVvYDZhr7a0lK_-wFwN1Oc4I2QOkKYp-y7GOGpEHBgUDQvB6woxf_Mz2oR-iEPulSLLA-6SJ4S5ZFAOt1nM60GFuKnp63KLoTDnAeFEP0ok19hvfQXwHLDKiALgwvtoPFR0xTdeHKl1cCJZ6peo7w3ft1cdiVsvCqLixNt9bvj8K492D5znPPIacg'
+      },
+      codeclub: {
+        badge: 'Code Club Outreach',
+        title: "Vignan Public & St. Mary's",
+        desc: "Hands-on coding, logic puzzles, and curiosity-first problem solving workshops delivered directly to students at Vignan Public High School and St. Mary's School.",
+        tags: ['Vignan Public', "St. Mary's School", 'Hands-on Logic'],
+        bg: '#FFFFFF',
+        border: '#E2DDD3',
+        accent: '#DB2777',
+        badgeBg: 'rgba(219,39,119,0.12)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBPtF2G7Ga9MJ797pX2G5oFN4Ae0MPctasqulMwNJ72YPK6_HqN_6hcF2GRULx4ondJhu55JjxvEWKTtgWt9GehPbap5x0G_haVglRYArSIqnxY0WxvjduYZ9jlP9qjWcaQW8PgcwfDXjhXazvTe9bG6rrbISlMak1JOT7P6429HP580EcoMD49iG4BjwdWSiBc79NrrOe7bSKXFGFiEPnLG5yKUyYbNLin4n_s4mbGzQxdH5Q9hW5KoJCAt0GF_g'
+      },
+      geniusphere: {
+        badge: 'Geniusphere Community',
+        title: 'Peer-Led AI Workshops',
+        desc: 'Community-driven sessions demystifying AI tools, unplugged computer science, and future skills for young learners — even in classrooms without laptops.',
+        tags: ['Unplugged CS', 'AI Literacy', 'Peer Mentorship'],
+        bg: '#FFFFFF',
+        border: '#E2DDD3',
+        accent: '#EA580C',
+        badgeBg: 'rgba(234,88,12,0.12)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCeBo6gpUMpdDovFnifJHf0dixd5fFMJ19QlVbrLFOw3IS5qiAfBAC-G22XiP44rXENjBDXeWYEp4Ly4MBD6ql2q_2mcTmBcf20n6Z-VQsAIid_A-FfMWFu7TpQnNwkutKcORBoJLKcnGNm8wb-Z0Xi61aPQbL448MvvIMHzNPY48JN5aHo5Rd9wihamcfCwYwGb7HRlNmOMn7JvLASQcn0g2aVidYE4y8AcMmp_TBjnokmrNKhugPg5u_xuNWxPA'
+      },
+      hackathons: {
+        badge: 'Hackathons & Sprints',
+        title: 'BCU Innovex & JSS Navotthana',
+        desc: 'High-energy build marathons — mentoring and shipping working prototypes during the 22-hour sprint at BCU Innovex and the 24-hour marathon at JSS Navotthana.',
+        tags: ['BCU Innovex (22h)', 'JSS Navotthana (24h)', 'Rapid Prototyping'],
+        bg: '#FFFFFF',
+        border: '#E2DDD3',
+        accent: '#D97706',
+        badgeBg: 'rgba(217,119,6,0.14)',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC8SBmkfZA56A3xqGQ0knLA227Bb_e_dQYM7xch8C8a6uCkm8YaGeZqe4ogHDgjN4zpyVgME8TaRW-Q0DGYvkSwQ_0wad1ZubIlhxJQlNVWcqNl885XB9fO7bVsgS4EqGOpmLnBMirIs_lK1XRYFsXQUMUhg7jWjxbAms-W2x2-4svdQkGkzTysGJioDacb5ps8que7gGYN8LHJ_8CmfY6809pdc_MKE6Q3uSDAJJyF65fq_gAaG0usOZG_tlpVoQ'
+      }
+    };
+    const story = document.getElementById('vol-story');
+    const badge = document.getElementById('vol-badge');
+    const title = document.getElementById('vol-title');
+    const desc = document.getElementById('vol-desc');
+    const tags = document.getElementById('vol-highlights');
+    const img = document.getElementById('vol-img');
+    const tabs = document.querySelectorAll('.vol-tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const d = VOL_DATA[tab.dataset.vol];
+        if (!d || !story) return;
+        tabs.forEach(t => {
+          t.style.background = 'rgba(255,255,255,0.8)';
+          t.style.color = '#57534E';
+          t.style.border = '1px solid #E2DDD3';
+        });
+        tab.style.background = d.accent;
+        tab.style.color = '#FFFFFF';
+        tab.style.border = '1px solid ' + d.accent;
+        story.style.background = d.bg;
+        story.style.borderColor = d.border;
+        if (badge) { badge.textContent = d.badge; badge.style.color = d.accent; badge.style.background = d.badgeBg; }
+        if (title) title.textContent = d.title;
+        if (desc) desc.textContent = d.desc;
+        if (tags) tags.innerHTML = d.tags.map(t => `<span class="rounded-full bg-white/85 border border-[#E2DDD3] px-3 py-1 font-label-mono text-[11px] text-[#141413]">${t}</span>`).join('');
+        if (img) { img.src = d.img; img.alt = d.title; }
+      });
+    });
+  })();
+</script>
+
+<script is:inline>
+  // Smooth Hero Typewriter Effect
+  (function () {
+    const el = document.getElementById('pk-typewriter');
+    if (!el) return;
+    const phrases = [
+      'CEO at Brandex — building software & automation.',
+      'Founder of Geniusphere — unplugged CS & AI literacy.',
+      'Founding Member — Zerodha Varsity Tribe.',
+      'MCA student at PES University, Bengaluru.'
+    ];
+    let pIdx = 0;
+    let cIdx = 0;
+    let deleting = false;
+    function tick() {
+      const current = phrases[pIdx];
+      if (!deleting) {
+        cIdx++;
+        el.textContent = current.slice(0, cIdx);
+        if (cIdx === current.length) {
+          deleting = true;
+          return setTimeout(tick, 1800);
+        }
+        return setTimeout(tick, 42);
+      } else {
+        cIdx--;
+        el.textContent = current.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+          return setTimeout(tick, 320);
+        }
+        return setTimeout(tick, 22);
+      }
+    }
+    tick();
+  })();
+</script>
+
+<script is:inline>
+  // Dynamic IST time-of-day greeting in About section
+  (function () {
+    const el = document.getElementById('pk-greeting');
+    if (!el) return;
+    try {
+      const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(new Date()));
+      el.textContent = hour < 12 ? 'Good morning!' : hour < 17 ? 'Good afternoon!' : 'Good evening!';
+    } catch {
+      el.textContent = 'Hello!';
+    }
+  })();
+</script>
+
+<script is:inline>
+    // Pixel-Matrix Rotating Earth + Orbiting Satellite in Home Footer
+    (function () {
+      const canvas = document.getElementById('pk-ascii-earth-home');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = 900, H = 210;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+      const land = [
+        [24, 78, 16, 16], [10, 78, 10, 8], [38, 100, 18, 28], [56, 92, 14, 42],
+        [48, 18, 14, 24], [62, 20, 9, 14], [12, 20, 22, 22], [-12, 26, 18, 16],
+        [-24, 134, 13, 18], [46, -100, 18, 26], [22, -102, 10, 12], [-16, -58, 24, 16],
+        [36, 138, 7, 5], [14, 104, 10, 10], [28, 46, 10, 12]
+      ];
+      const isLand = (lat, lon) => {
+        for (const [la, lo, rla, rlo] of land) {
+          const dl = Math.abs((((lon - lo) + 540) % 360) - 180);
+          if (Math.pow((lat - la) / rla, 2) + Math.pow(dl / rlo, 2) < 1.0 + 0.18 * Math.sin(lat * 0.35 + lon * 0.25)) return true;
+        }
+        return false;
+      };
+      const R = 335, cx = W / 2, cy = R + 32, step = 6;
+      let rot = 68, satAngle = 0;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function render() {
+        ctx.clearRect(0, 0, W, H);
+        for (let y = 24; y < H; y += step) {
+          for (let x = 20; x < W - 20; x += step) {
+            const dx = x - cx, dy = y - cy, d2 = dx * dx + dy * dy;
+            if (d2 > R * R) continue;
+            const dz = Math.sqrt(R * R - d2);
+            const nx = dx / R, ny = dy / R, nz = dz / R;
+            const lat = Math.asin(-ny) * (180 / Math.PI);
+            const lon = Math.atan2(nx, nz) * (180 / Math.PI) + rot;
+            const light = Math.max(0.2, Math.min(1, 0.35 + nz * 0.55 - ny * 0.32));
+            if (isLand(lat, lon)) {
+              ctx.fillStyle = light > 0.72 ? '#1D4ED8' : light > 0.5 ? '#0D9488' : '#0F766E';
+              ctx.fillRect(x - 2, y - 2, 4, 4);
+            } else {
+              ctx.fillStyle = light > 0.72 ? 'rgba(147, 197, 253, 0.78)' : 'rgba(186, 230, 253, 0.45)';
+              ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+            }
+          }
+        }
+        const sx = cx + Math.sin(satAngle) * 210, sy = 38 + Math.cos(satAngle * 2) * 7;
+        ctx.save(); ctx.translate(sx, sy); ctx.rotate(-0.2 + Math.sin(satAngle) * 0.12);
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(26, 0); ctx.stroke();
+        for (const px of [-28, 10]) {
+          ctx.fillStyle = '#1E3A8A'; ctx.fillRect(px, -7, 18, 14);
+          ctx.strokeStyle = '#60A5FA'; ctx.lineWidth = 0.8; ctx.strokeRect(px, -7, 18, 14);
+        }
+        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(-6, -6, 12, 12);
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1; ctx.strokeRect(-6, -6, 12, 12);
+        ctx.fillStyle = '#F59E0B'; ctx.fillRect(-3, -3, 6, 4);
+        ctx.restore();
+        if (!reduced) { rot += 0.08; satAngle += 0.008; requestAnimationFrame(render); }
+      }
+      render();
+    })();
+</script>
+
+<script>
+  import * as THREE from 'three';
+
+  const canvas = document.getElementById('pk-three-bg');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canvas && !reduced) {
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.2, 6.5);
+
+      const cols = 38;
+      const rows = 22;
+      const count = cols * rows;
+      const positions = new Float32Array(count * 3);
+      let idx = 0;
+      for (let i = 0; i < cols; i++) {
+        for (let j = 0; j < rows; j++) {
+          positions[idx++] = (i - cols / 2) * 0.42;
+          positions[idx++] = 0;
+          positions[idx++] = (j - rows / 2) * 0.42;
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({
+        color: 0x0d9488,
+        size: 0.048,
+        transparent: true,
+        opacity: 0.35
+      });
+      const points = new THREE.Points(geo, mat);
+      points.rotation.x = -0.22;
+      scene.add(points);
+
+      let mx = 0;
+      let my = 0;
+      window.addEventListener('mousemove', (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 0.6;
+        my = (e.clientY / window.innerHeight - 0.5) * 0.4;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+      }, { passive: true });
+
+      let t = 0;
+      const animate = () => {
+        requestAnimationFrame(animate);
+        t += 0.014;
+        const pos = geo.attributes.position.array;
+        let k = 0;
+        for (let i = 0; i < cols; i++) {
+          for (let j = 0; j < rows; j++) {
+            pos[k + 1] = Math.sin(i * 0.28 + t) * 0.26 + Math.cos(j * 0.32 + t * 0.8) * 0.22;
+            k += 3;
+          }
+        }
+        geo.attributes.position.needsUpdate = true;
+        points.rotation.y += (mx * 0.35 - points.rotation.y) * 0.04;
+        points.rotation.x += (-0.22 + my * 0.18 - points.rotation.x) * 0.04;
+        renderer.render(scene, camera);
+      };
+      animate();
+    } catch {
+      // Gracefully skip WebGL if unavailable
+    }
+  }
+</script>
+</body></html>

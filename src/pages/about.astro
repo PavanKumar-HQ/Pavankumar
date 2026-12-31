@@ -1,0 +1,1093 @@
+---
+// About — Pavan Kumar S. (Astro)
+---
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Pavan Kumar S.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com" is:inline></script>
+  <style is:inline>
+    body {
+      background-color: #fbf8fc;
+      background-image:
+        linear-gradient(to right, rgba(123, 116, 135, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 116, 135, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: #1b1b1e;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-ed { font-family: 'Newsreader', serif; }
+    .font-mono-ed { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    .font-mono { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    .pk-glass {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 34px rgba(24, 24, 27, 0.07), inset 0 1px 1px rgba(255,255,255,1);
+    }
+    header.pk-liquid-nav, header {
+      background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.44) 48%, rgba(255,255,255,0.64) 100%) !important;
+      backdrop-filter: url(#pk-liquid-filter) blur(10px) saturate(210%) brightness(1.05) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.05) !important;
+      border: 1.5px solid rgba(255,255,255,0.92) !important;
+      box-shadow: 0 18px 42px -10px rgba(24,24,27,0.16), 0 2px 10px rgba(13,148,136,0.08), inset 0 2px 3px rgba(255,255,255,1), inset 0 -2px 5px rgba(24,24,27,0.09), inset 3px 0 8px rgba(255,255,255,0.65), inset -3px 0 8px rgba(255,255,255,0.65) !important;
+      overflow: hidden;
+    }
+    header::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.06) 44%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.28) 100%); z-index:0; }
+    header > * { position:relative; z-index:1; }
+
+    /* Handcrafted illustrated mascots with smooth peeking + real blinking overlays */
+    @keyframes peekStar {
+      0%, 18%, 100% { transform: translateY(0px) rotate(0deg); }
+      40%, 54% { transform: translateY(38%) rotate(3deg); }
+      70% { transform: translateY(-7px) rotate(-2deg); }
+      84% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes peekExplorer {
+      0%, 26%, 100% { transform: translateY(0px) rotate(0deg); }
+      48%, 60% { transform: translateY(36%) rotate(-3deg); }
+      76% { transform: translateY(-7px) rotate(2deg); }
+      88% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes pkLidBlink {
+      0%, 44%, 49%, 91%, 96%, 100% { transform: scaleY(0); }
+      46.5%, 93.5% { transform: scaleY(1); }
+    }
+    .pk-mascot-wrap {
+      position: absolute;
+      bottom: calc(100% - 10px);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pk-mascot-star {
+      transform-origin: center bottom;
+      animation: peekStar 7.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      filter: drop-shadow(0 8px 14px rgba(217, 119, 6, 0.16));
+      position: relative;
+    }
+    .pk-mascot-explorer {
+      transform-origin: center bottom;
+      animation: peekExplorer 9.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      filter: drop-shadow(0 8px 14px rgba(92, 64, 51, 0.2));
+      position: relative;
+    }
+    .pk-mascot-star:hover {
+      animation-play-state: paused;
+      transform: translateY(-10px) rotate(-3deg) scale(1.06) !important;
+    }
+    .pk-mascot-explorer:hover {
+      animation-play-state: paused;
+      transform: translateY(-10px) rotate(3deg) scale(1.06) !important;
+    }
+    .pk-mascot-star.is-hiding,
+    .pk-mascot-explorer.is-hiding {
+      animation-play-state: paused;
+      transform: translateY(72%) !important;
+    }
+    .pk-lid {
+      position: absolute;
+      border-radius: 50%;
+      transform-origin: top center;
+      transform: scaleY(0);
+      pointer-events: none;
+    }
+    .pk-lid-det {
+      background: #c87b4b;
+      animation: pkLidBlink 4.2s ease-in-out infinite;
+    }
+    .pk-lid-star {
+      background: #f6cf73;
+      animation: pkLidBlink 4.8s ease-in-out 1.4s infinite;
+    }
+    /* Realistic Matte Physical Book Spines (hinge creases + real typography + publisher mark) */
+    .pk-shelf-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      padding: 28px 12px 0;
+      overflow-x: auto;
+    }
+    .pk-book-3d {
+      position: relative;
+      height: 270px;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      background: transparent;
+      border-radius: 2px 2px 0 0;
+      overflow: hidden;
+      box-shadow: 2px 0 6px rgba(27, 27, 30, 0.16), -1px 0 2px rgba(0, 0, 0, 0.08);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transform-origin: bottom center;
+      display: block;
+    }
+    .pk-book-3d img {
+      display: block;
+      height: 100%;
+      width: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+    .pk-book-3d.is-open {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 20px -8px rgba(27, 27, 30, 0.28);
+      z-index: 8;
+    }
+    .pk-book-3d:hover {
+      transform: translateY(-16px) rotate(-1deg);
+      box-shadow: 0 22px 30px -8px rgba(27, 27, 30, 0.34);
+      z-index: 12;
+    }
+    .pk-book-pub {
+      font-family: 'Newsreader', serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      opacity: 0.72;
+    }
+    /* Live GitHub Bubble Calendar (weekdays + distinct months + current month highlight) */
+    .pk-gh-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .pk-gh-weekdays {
+      display: grid;
+      grid-template-rows: repeat(7, 22px);
+      gap: 4px;
+      padding-top: 30px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: #7b7487;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .pk-gh-weekdays span {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
+    }
+    .pk-gh-grid {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      flex: 1;
+    }
+    .pk-gh-month {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      padding: 0 12px 0 0;
+      border-right: 1px dashed #e4e1e6;
+    }
+    .pk-gh-month:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+    .pk-gh-month-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4a4455;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 22px;
+      width: fit-content;
+    }
+    .pk-gh-month.is-current .pk-gh-month-label {
+      background: #CCFBF1;
+      color: #0F766E;
+      padding: 0 8px;
+      border-radius: 999px;
+    }
+    .pk-gh-cols {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 22px);
+      gap: 4px;
+    }
+    .pk-gh-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 600;
+      transition: transform 0.16s ease;
+    }
+    .pk-gh-dot:hover {
+      transform: scale(1.22);
+      z-index: 5;
+    }
+    .pk-gh-dot.is-pad {
+      background: transparent !important;
+      pointer-events: none;
+    }
+    .pk-gh-l0 { background: #F0EDF1; color: transparent; }
+    .pk-gh-l1 { background: #CCFBF1; color: #0F766E; }
+    .pk-gh-l2 { background: #0D9488; color: #FFFFFF; }
+    .pk-gh-l3 { background: #0F766E; color: #FFFFFF; }
+    .pk-gh-l4 { background: #EA580C; color: #FFFFFF; }
+    .pk-shelf-plank {
+      position: relative;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #E8DFD1 0%, #D4C5AE 45%, #BFA98B 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 12px 24px -8px rgba(68, 49, 28, 0.32),
+        0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+    .pk-bubble {
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .pk-bubble.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* Interactive Bookshelf */
+    .pk-book {
+      transform-origin: bottom center;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .pk-book:hover,
+    .pk-book.is-active {
+      transform: translateY(-18px) rotate(-2deg) scale(1.04);
+      box-shadow: 0 18px 28px -10px rgba(27, 27, 30, 0.32);
+      z-index: 15;
+    }
+    .pk-book-spine-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pk-mascot-star, .pk-mascot-explorer, .pk-eye-blink, .pk-eye-blink-alt, .pk-mag-group, .pk-ear-l, .pk-ear-r { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+<svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true"><defs><filter id="pk-liquid-filter" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="7" result="noise"/><feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise"/><feDisplacementMap in="SourceGraphic" in2="softNoise" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+
+  <!-- Exact Floating Liquid Glass Navbar -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-6 py-2 max-w-5xl w-11/12 rounded-full">
+    <a class="font-serif-ed text-2xl text-[#1b1b1e] font-bold tracking-tight whitespace-nowrap" href="/">Pavan Kumar S.</a>
+    <nav class="hidden md:flex items-center gap-2 text-sm font-medium">
+      <a class="rounded-full px-3 py-1.5 text-[#4a4455] hover:text-[#1b1b1e] transition-all" href="/#initiatives">Initiatives</a>
+      <a class="rounded-full px-3 py-1.5 text-[#4a4455] hover:text-[#1b1b1e] transition-all" href="/#education">Education</a>
+      <a class="rounded-full px-3 py-1.5 text-[#4a4455] hover:text-[#1b1b1e] transition-all" href="/#volunteering">Volunteering</a>
+      <a class="rounded-full px-3 py-1.5 text-[#4a4455] hover:text-[#1b1b1e] transition-all" href="/#media">Media</a>
+      <a class="rounded-full px-3.5 py-1.5 bg-[#0D9488] text-white transition-all" href="/about">About</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <a class="px-4 py-1.5 rounded-full text-white text-sm font-medium shadow-sm hover:opacity-90 transition-all whitespace-nowrap" style="background:#0D9488;" href="/#contact">Connect</a>
+      <button id="about-mob-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 border border-[#e4e1e6] text-[#1b1b1e] cursor-pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="about-mob-menu" class="hidden md:hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm rounded-2xl bg-white/95 backdrop-blur-xl border border-[#e4e1e6] shadow-xl p-3 space-y-1">
+    <a class="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="/">Home</a>
+    <a class="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="/#initiatives">Initiatives</a>
+    <a class="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="/moments">Moments Archive</a>
+    <a class="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#1b1b1e] hover:bg-[#F3EFF6]" href="/notes">Notes &amp; Reflections</a>
+    <a class="block px-4 py-2.5 rounded-xl text-sm font-medium text-[#0D9488] hover:bg-[#F3EFF6]" href="/about">About</a>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-6 md:px-8 pt-28 pb-24 space-y-14">
+    <!-- Peeking Interactive Animated Mascots Greeting Card -->
+    <section class="relative pt-24 sm:pt-28">
+      <div class="relative">
+        <!-- Peeking Illustrated Detective Mascot (Left, behind card top edge, live blinking lids) -->
+        <div class="pk-mascot-wrap left-6 sm:left-12">
+          <div id="pk-bubble-left" class="pk-bubble mb-1.5 rounded-full bg-[#1b1b1e] text-white px-3 py-1 font-mono-ed text-[10px] font-semibold whitespace-nowrap shadow-md">Curious always!</div>
+          <button type="button" id="pk-mascot-left" class="pk-mascot-explorer bg-transparent border-0 p-0 focus:outline-none block" aria-label="Interactive peeking detective">
+            <img src="/media/mascot-detective.png" alt="Peeking detective mascot" class="w-[92px] sm:w-[104px] h-auto block select-none" draggable="false"/>
+            <span class="pk-lid pk-lid-det" style="left:29%;top:47%;width:15%;height:14%;"></span>
+            <span class="pk-lid pk-lid-det" style="left:63%;top:47%;width:12%;height:12%;"></span>
+          </button>
+        </div>
+
+        <!-- Peeking Illustrated Golden Star Mascot (Right, behind card top edge) -->
+        <div class="pk-mascot-wrap right-6 sm:right-12">
+          <div id="pk-bubble-right" class="pk-bubble mb-1.5 rounded-full bg-[#0D9488] text-white px-3 py-1 font-mono-ed text-[10px] font-semibold whitespace-nowrap shadow-md">Hey there!</div>
+          <button type="button" id="pk-mascot-right" class="pk-mascot-star bg-transparent border-0 p-0 focus:outline-none block" aria-label="Interactive peeking star">
+            <img src="/media/mascot-star.png" alt="Peeking golden star mascot" class="w-[92px] sm:w-[106px] h-auto block select-none" draggable="false"/>
+          </button>
+        </div>
+
+        <!-- Main Greeting Card (z-10 naturally masks mascots as they duck down!) -->
+        <div class="relative z-10 rounded-3xl bg-white border border-[#e4e1e6] shadow-[0_14px_40px_rgba(24,24,27,0.07)] p-7 sm:p-10 space-y-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-dashed border-[#e4e1e6] pb-4">
+            <h1 id="pk-greeting" class="font-serif-ed italic text-4xl sm:text-5xl text-[#1b1b1e]">Good afternoon!</h1>
+            <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[#4a4455]">Pavan Kumar S. · Bengaluru</span>
+          </div>
+
+          <ul class="space-y-4 text-base text-[#4a4455] leading-relaxed">
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#CCFBF1] text-[#0F766E]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+              </span>
+              <span><strong class="text-[#1b1b1e]">I'm Pavan.</strong> As CEO at Brandex, I build practical software and workflow automation — from rough sketch to real teams relying on it daily.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFEDD5] text-[#EA580C]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span>Through <strong class="text-[#1b1b1e]">Geniusphere</strong> and <strong class="text-[#1b1b1e]">Zerodha Varsity Tribe</strong> (Founding Member), I step into school classrooms to make AI, coding, and money habits click early.</span>
+            </li>
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FCE7F3] text-[#DB2777]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+              </span>
+              <span>Right now, I'm pursuing my <strong class="text-[#1b1b1e]">MCA at PES University</strong>, documenting lessons openly, and shipping useful tools with every release.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education with Legitimate PES University Logo -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-[#1b1b1e]">Education</h2>
+        <a class="inline-flex items-center gap-2.5 rounded-full bg-[#1b1b1e] text-white px-4 py-1.5 font-mono-ed text-[11px] font-semibold hover:bg-[#0D9488] transition-colors" href="https://orcid.org/0009-0006-7886-6388" target="_blank" rel="noopener noreferrer">
+          <span class="opacity-70">ORCID</span>
+          <span>0009-0006-7886-6388</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <!-- Education: Clean 2-Column Academic Timeline -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="pk-glass rounded-2xl p-5 flex items-center justify-between gap-4 border-l-4 border-l-[#0D9488]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="/media/pesu-logo.png" alt="PES University" class="h-9 w-12 object-contain shrink-0"/>
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[#1b1b1e] truncate">PES University</h3>
+              <p class="text-xs text-[#4a4455] truncate">MCA · Computer Applications</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-[#0F766E] shrink-0">Oct 2026 – Now</span>
+        </div>
+
+        <div class="pk-glass rounded-2xl p-5 flex items-center justify-between gap-4 border-l-4 border-l-[#D97706]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="/media/kle-logo.png" alt="KLE Degree College" class="h-9 w-12 object-contain shrink-0"/>
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-[#1b1b1e] truncate">KLE Society&apos;s Degree College</h3>
+              <p class="text-xs text-[#4a4455] truncate">BCA · Nagarbhavi, Bengaluru</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-[#B45309] shrink-0">2023 – 2026</span>
+        </div>
+
+        <div class="pk-glass rounded-2xl p-5 flex items-center justify-between gap-4 border-l-4 border-l-[#EA580C]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="/media/kle-logo.png" alt="KLE PU College" class="h-8 w-12 object-contain shrink-0"/>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-[#1b1b1e] truncate">KLE Independent PU College</h3>
+              <p class="text-xs text-[#4a4455] truncate">PUC in PCMB · Science</p>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-[#4a4455] shrink-0">2021 – 2023</span>
+        </div>
+
+        <div class="pk-glass rounded-2xl p-5 flex items-center justify-between gap-4 border-l-4 border-l-[#78716C]">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="/media/mount-senoria-logo.jpg" alt="Mount Senoria School" class="h-9 w-12 object-contain rounded-md shrink-0"/>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-[#1b1b1e] truncate">Mount Senoria School</h3>
+              <p class="text-xs text-[#4a4455] truncate">High School · ICSE</p>
+            </div>
+          </div>
+          <span class="text-xs font-medium text-[#4a4455] shrink-0">2011 – 2020</span>
+        </div>
+      </div>
+
+      <!-- Compact 2-Column Certificates Index + Click-to-Zoom Lightbox -->
+      <div id="certificates" class="pt-4 space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-ed text-2xl font-medium text-[#1b1b1e]">Certificates</h3>
+            <span class="text-xs font-medium text-[#4a4455]">Tap any certificate to inspect</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="pk-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+              <button type="button" class="pk-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc="/media/cert-cybersecurity.jpg" data-ctitle="Generative AI Productivity" data-curl="https://www.linkedin.com/learning/certificates/488485fc38ef76fca03c9d3eab26e7260b1aa2de317709e1c1422542bdefab76">
+                <img src="/media/cert-cybersecurity.jpg" alt="Generative AI Productivity" loading="lazy" class="w-14 h-10 rounded-lg object-cover border border-[#e4e1e6] shrink-0"/>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#1b1b1e] truncate group-hover:text-[#0D9488]">Generative AI Productivity</p>
+                  <p class="text-[11px] text-[#4a4455] truncate">Microsoft &amp; LinkedIn</p>
+                </div>
+              </button>
+              <a href="https://www.linkedin.com/learning/certificates/488485fc38ef76fca03c9d3eab26e7260b1aa2de317709e1c1422542bdefab76" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-[#e4e1e6] px-3 py-1.5 text-[11px] font-semibold text-[#1b1b1e] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-all shrink-0">Verify ↗</a>
+            </div>
+
+            <div class="pk-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+              <button type="button" class="pk-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc="/media/cert-genai-productivity.jpg" data-ctitle="Career Essentials in Cybersecurity" data-curl="https://www.linkedin.com/learning/certificates/84ac74d95c815dda8a24162901ff7bad1e5a41de60234da782b019c0d3389b4b">
+                <img src="/media/cert-genai-productivity.jpg" alt="Cybersecurity Essentials" loading="lazy" class="w-14 h-10 rounded-lg object-cover border border-[#e4e1e6] shrink-0"/>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#1b1b1e] truncate group-hover:text-[#0D9488]">Cybersecurity Essentials</p>
+                  <p class="text-[11px] text-[#4a4455] truncate">Microsoft &amp; LinkedIn · Jun 2024</p>
+                </div>
+              </button>
+              <a href="https://www.linkedin.com/learning/certificates/84ac74d95c815dda8a24162901ff7bad1e5a41de60234da782b019c0d3389b4b" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-[#e4e1e6] px-3 py-1.5 text-[11px] font-semibold text-[#1b1b1e] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-all shrink-0">Verify ↗</a>
+            </div>
+
+            <div class="pk-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+              <button type="button" class="pk-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc="/media/cert-google-genai-educators-full.jpg" data-ctitle="Generative AI for Educators" data-curl="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480">
+                <img src="/media/cert-google-genai-educators-full.jpg" alt="Generative AI for Educators" loading="lazy" class="w-14 h-10 rounded-lg object-cover object-top border border-[#e4e1e6] shrink-0"/>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#1b1b1e] truncate group-hover:text-[#0D9488]">Generative AI for Educators</p>
+                  <p class="text-[11px] text-[#4a4455] truncate">Google · Jun 2025 · Score 83</p>
+                </div>
+              </button>
+              <a href="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-[#e4e1e6] px-3 py-1.5 text-[11px] font-semibold text-[#1b1b1e] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-all shrink-0">Verify ↗</a>
+            </div>
+
+            <div class="pk-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+              <button type="button" class="pk-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc="/media/cert-google-k12-full.jpg" data-ctitle="Google AI for K12 Educators" data-curl="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480">
+                <img src="/media/cert-google-k12-full.jpg" alt="Google AI for K12 Educators" loading="lazy" class="w-14 h-10 rounded-lg object-cover object-top border border-[#e4e1e6] shrink-0"/>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#1b1b1e] truncate group-hover:text-[#0D9488]">Google AI for K12 Educators</p>
+                  <p class="text-[11px] text-[#4a4455] truncate">Google · Jun 2025 · Score 89</p>
+                </div>
+              </button>
+              <a href="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-[#e4e1e6] px-3 py-1.5 text-[11px] font-semibold text-[#1b1b1e] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-all shrink-0">Verify ↗</a>
+            </div>
+
+            <div class="pk-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+              <button type="button" class="pk-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc="/media/cert-google-higher-ed-full.jpg" data-ctitle="Google AI for Higher Education" data-curl="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480">
+                <img src="/media/cert-google-higher-ed-full.jpg" alt="Google AI for Higher Education" loading="lazy" class="w-14 h-10 rounded-lg object-cover object-top border border-[#e4e1e6] shrink-0"/>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#1b1b1e] truncate group-hover:text-[#0D9488]">Google AI for Higher Ed</p>
+                  <p class="text-[11px] text-[#4a4455] truncate">Google · Jun 2025 · Score 75</p>
+                </div>
+              </button>
+              <a href="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-[#e4e1e6] px-3 py-1.5 text-[11px] font-semibold text-[#1b1b1e] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-all shrink-0">Verify ↗</a>
+            </div>
+
+            <div class="pk-glass rounded-2xl p-3 flex items-center justify-between gap-3">
+              <button type="button" class="pk-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc="/media/cert-google-responsible-ai-full.png" data-ctitle="I Teach AI Responsibly" data-curl="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480">
+                <img src="/media/cert-google-responsible-ai-full.png" alt="I Teach AI Responsibly" loading="lazy" class="w-14 h-10 rounded-lg object-cover object-top border border-[#e4e1e6] shrink-0"/>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold text-[#1b1b1e] truncate group-hover:text-[#0D9488]">I Teach AI Responsibly</p>
+                  <p class="text-[11px] text-[#4a4455] truncate">Google · Jun 2025 · ID 391512276</p>
+                </div>
+              </button>
+              <a href="https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480" target="_blank" rel="noopener noreferrer" class="rounded-full bg-white border border-[#e4e1e6] px-3 py-1.5 text-[11px] font-semibold text-[#1b1b1e] hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-all shrink-0">Verify ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-serif-ed text-2xl font-medium text-[#1b1b1e]">Internships</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="pk-glass rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="bg-white border border-[#e4e1e6] rounded-xl px-2.5 py-1.5 shadow-xs shrink-0">
+                  <img src="/media/epicminds-logo.png" alt="Epicminds IT Logo" class="h-6 w-auto object-contain"/>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-[#1b1b1e]">AIML Intern · Epicminds IT</p>
+                  <p class="text-xs text-[#4a4455] mt-0.5">Design docs, technical flows &amp; testing</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium text-[#4a4455] shrink-0">Nov 2025</span>
+            </div>
+            <div class="pk-glass rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="bg-white border border-[#e4e1e6] rounded-xl px-2.5 py-1.5 shadow-xs shrink-0">
+                  <img src="/media/sanna-logo.png" alt="Sanna Innovations Logo" class="h-6 w-auto object-contain"/>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-[#1b1b1e]">AI Research Intern · Sanna</p>
+                  <p class="text-xs text-[#4a4455] mt-0.5">AI tools for outreach &amp; research</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium text-[#4a4455] shrink-0">Jul–Oct 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Realistic Vertical Spine Bookshelf -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-[#1b1b1e]">Bookshelf</h2>
+      </div>
+      <div class="pk-glass rounded-3xl p-6 sm:p-9 pb-7">
+        <div class="pk-shelf-row" id="pk-shelf" style="gap:6px;">
+          <button type="button" class="pk-book-3d" style="height:268px;" data-book-title="Atomic Habits" data-book-author="James Clear" data-book-note="Systems beat goals — small repeatable habits compound faster than willpower.">
+            <img src="/media/spine-atomic-habits.png" alt="Atomic Habits spine" loading="lazy"/>
+          </button>
+
+          <button type="button" class="pk-book-3d is-open" style="height:260px;" data-book-title="The Psychology of Money" data-book-author="Morgan Housel" data-book-note="Wealth is mostly behavior, patience, and surviving long enough for compounding to work.">
+            <img src="/media/spine-psych-money.png" alt="The Psychology of Money spine" loading="lazy"/>
+          </button>
+
+          <button type="button" class="pk-book-3d" style="height:274px;" data-book-title="Shoe Dog" data-book-author="Phil Knight" data-book-note="An honest look at how messy, uncertain, and human building a real company actually is.">
+            <img src="/media/spine-shoe-dog.png" alt="Shoe Dog spine" loading="lazy"/>
+          </button>
+
+          <button type="button" class="pk-book-3d" style="height:254px;" data-book-title="Zero to One" data-book-author="Peter Thiel" data-book-note="Contrarian thinking and building products that create genuinely new value.">
+            <img src="/media/spine-zero-to-one.png" alt="Zero to One spine" loading="lazy"/>
+          </button>
+
+          <button type="button" class="pk-book-3d" style="height:290px;" data-book-title="Steve Jobs" data-book-author="Walter Isaacson" data-book-note="Taste, craft, and staying obsessive about the tiny details people feel even when they can't name them.">
+            <img src="/media/spine-steve-jobs.png" alt="Steve Jobs spine" loading="lazy"/>
+          </button>
+
+          <button type="button" class="pk-book-3d" style="height:262px;" data-book-title="Meditations" data-book-author="Marcus Aurelius" data-book-note="Practical calm for noisy days — focus on what you control and keep moving.">
+            <img src="/media/spine-meditations.png" alt="Meditations spine" loading="lazy"/>
+          </button>
+        </div>
+        <!-- Wooden Shelf Plank -->
+        <div class="pk-shelf-plank w-full"></div>
+        <!-- Active book note readout -->
+        <div id="pk-book-readout" class="mt-6 pt-4 border-t border-dashed border-[#e4e1e6] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div>
+            <span id="pk-book-name" class="font-bold text-sm text-[#1b1b1e]">The Psychology of Money</span>
+            <span id="pk-book-auth" class="font-mono-ed text-[11px] text-[#0F766E] ml-2">Morgan Housel</span>
+          </div>
+          <p id="pk-book-note" class="text-xs sm:text-sm text-[#4a4455] sm:text-right max-w-md">Wealth is mostly behavior, patience, and surviving long enough for compounding to work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE GitHub Activity (Real Data from PavanKumar-HQ) -->
+    <section class="space-y-5" id="github-activity">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-6 h-6 fill-[#1b1b1e]" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <h2 class="font-serif-ed text-3xl sm:text-4xl font-medium text-[#1b1b1e]">GitHub Activity</h2>
+        </div>
+        <a href="https://github.com/PavanKumar-HQ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#e4e1e6] px-4 py-1.5 font-mono-ed text-[11px] font-semibold text-[#1b1b1e] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-colors">
+          @PavanKumar-HQ ↗
+        </a>
+      </div>
+
+      <div class="pk-glass rounded-3xl p-6 sm:p-8 space-y-6">
+        <!-- Live Stats Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 pb-6 border-b border-dashed border-[#e4e1e6]">
+          <div>
+            <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#4a4455]">Contributions</p>
+            <p id="gh-total" class="font-mono-ed text-2xl font-bold text-[#1b1b1e] mt-1 tabular-nums">—</p>
+          </div>
+          <div>
+            <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#4a4455]">Current streak</p>
+            <p id="gh-streak" class="font-mono-ed text-2xl font-bold text-[#0D9488] mt-1 tabular-nums">—</p>
+          </div>
+          <div>
+            <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#4a4455]">Longest streak</p>
+            <p id="gh-longest" class="font-mono-ed text-2xl font-bold text-[#1b1b1e] mt-1 tabular-nums">—</p>
+          </div>
+          <div>
+            <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#4a4455]">Public repos</p>
+            <p id="gh-repos" class="font-mono-ed text-2xl font-bold text-[#1b1b1e] mt-1 tabular-nums">—</p>
+          </div>
+          <div>
+            <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#4a4455]">Stars</p>
+            <p id="gh-stars" class="font-mono-ed text-2xl font-bold text-[#EA580C] mt-1 tabular-nums">—</p>
+          </div>
+        </div>
+
+        <!-- Contribution Calendar (Weekdays + distinct months + current month highlight) -->
+        <div>
+          <div class="pk-gh-wrap">
+            <div class="pk-gh-weekdays" aria-hidden="true">
+              <span>Sun</span>
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+            </div>
+            <div id="gh-calendar" class="pk-gh-grid"></div>
+          </div>
+          <div class="mt-3 flex items-center justify-end gap-1.5 text-[11px] font-mono-ed text-[#4a4455]">
+            <span>Less</span>
+            <span class="w-3 h-3 rounded-full pk-gh-l0 inline-block"></span>
+            <span class="w-3 h-3 rounded-full pk-gh-l1 inline-block"></span>
+            <span class="w-3 h-3 rounded-full pk-gh-l2 inline-block"></span>
+            <span class="w-3 h-3 rounded-full pk-gh-l3 inline-block"></span>
+            <span class="w-3 h-3 rounded-full pk-gh-l4 inline-block"></span>
+            <span>More</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Signature Statement + Pixel-Matrix Earth & Orbiting Satellite Footer -->
+  <footer class="relative overflow-hidden border-t border-[#e4e1e6] bg-[#fbf8fc] pt-16">
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 space-y-4">
+      <p class="font-serif-ed italic text-3xl sm:text-4xl text-[#1b1b1e] leading-snug">
+        Talk is cheap. Show me the code.
+      </p>
+      <p class="font-mono-ed text-[11px] uppercase tracking-[0.18em] text-[#4a4455]">Linus Torvalds</p>
+      <p class="font-mono-ed text-xs text-[#4a4455]/80 pt-1">Made with curiosity, late nights, and strong filter coffee.</p>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+        <div class="inline-flex items-center gap-1 rounded-full bg-white border border-[#e4e1e6] px-2 py-1.5 shadow-sm">
+          <a href="https://github.com/PavanKumar-HQ" target="_blank" rel="noreferrer" aria-label="GitHub" class="p-1.5 rounded-full text-[#4a4455] hover:text-[#1b1b1e] hover:bg-[#f0edf1] transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="p-1.5 rounded-full text-[#4a4455] hover:text-[#0A66C2] hover:bg-[#EFF6FF] transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X" class="p-1.5 rounded-full text-[#4a4455] hover:text-[#000000] hover:bg-[#f0edf1] transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+        <a href="/#contact" class="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#e4e1e6] px-4 py-2 text-xs font-semibold text-[#1b1b1e] shadow-sm hover:border-[#0D9488] hover:text-[#0D9488] transition-colors">Say Hi →</a>
+      </div>
+    </div>
+
+    <!-- Pixel/ASCII Matrix Rotating Earth + Orbiting Satellite -->
+    <div class="relative mt-6 h-[195px] sm:h-[225px] w-full flex items-end justify-center overflow-hidden">
+      <canvas id="pk-ascii-earth" class="w-full max-w-4xl h-[225px]" aria-hidden="true"></canvas>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14" style="background:linear-gradient(180deg, rgba(251,248,252,0) 0%, #fbf8fc 95%);"></div>
+    </div>
+
+    <div class="relative z-10 border-t border-[#e4e1e6] py-5 px-6 bg-[#f6f2f7]">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono-ed text-[#4a4455]">
+        <span>© 2026 Pavan Kumar S. — Bengaluru, India</span>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="/" class="hover:text-[#0D9488]">Home</a>
+          <a href="/brandex" class="hover:text-[#0D9488]">Brandex</a>
+          <a href="/geniusphere" class="hover:text-[#EA580C]">Geniusphere</a>
+          <a href="/zerodha" class="hover:text-[#0D9488]">Zerodha</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    // IST Time-of-Day Greeting
+    (function () {
+      const el = document.getElementById('pk-greeting');
+      if (!el) return;
+      try {
+        const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(new Date()));
+        el.textContent = h < 12 ? 'Good morning!' : h < 17 ? 'Good afternoon!' : 'Good evening!';
+      } catch {
+        el.textContent = 'Hello!';
+      }
+    })();
+
+    // Interactive Peeking Mascots (click to hide/peek + speech bubble)
+    (function () {
+      const leftLines = ['Curious always!', 'Check out the code!', 'Building daily!'];
+      const rightLines = ['Hey there!', 'Keep shipping!', 'Say hi below!'];
+      let li = 0, ri = 0;
+
+      function bindMascot(btnId, bubbleId, lines, nextIdx) {
+        const btn = document.getElementById(btnId);
+        const bubble = document.getElementById(bubbleId);
+        if (!btn || !bubble) return;
+        let hideTimer;
+        btn.addEventListener('mouseenter', () => {
+          bubble.textContent = lines[nextIdx()];
+          bubble.classList.add('is-shown');
+        });
+        btn.addEventListener('mouseleave', () => {
+          bubble.classList.remove('is-shown');
+        });
+        btn.addEventListener('click', () => {
+          btn.classList.add('is-hiding');
+          bubble.classList.remove('is-shown');
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            btn.classList.remove('is-hiding');
+            bubble.textContent = lines[nextIdx()];
+            bubble.classList.add('is-shown');
+            setTimeout(() => bubble.classList.remove('is-shown'), 1600);
+          }, 950);
+        });
+      }
+
+      bindMascot('pk-mascot-left', 'pk-bubble-left', leftLines, () => (li++) % leftLines.length);
+      bindMascot('pk-mascot-right', 'pk-bubble-right', rightLines, () => (ri++) % rightLines.length);
+
+      // Live eye-tracking following mouse cursor
+      const pupils = Array.from(document.querySelectorAll('.pk-pupil'));
+      document.addEventListener('mousemove', (e) => {
+        const dx = (e.clientX / window.innerWidth - 0.5) * 3.4;
+        const dy = (e.clientY / window.innerHeight - 0.5) * 2.8;
+        pupils.forEach(p => {
+          p.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+      }, { passive: true });
+    })();
+
+    // Cached + Live GitHub Activity Fetcher (contributions only, instant load)
+    (async function () {
+      const USER = 'PavanKumar-HQ';
+      const CACHE_KEY = 'pk_gh_cache_v2_' + USER;
+      const CACHE_TTL = 30 * 60 * 1000; // 30 min cache for instant repeat loads
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+      function renderStats(data) {
+        if (data.repos !== undefined) setText('gh-repos', String(data.repos));
+        if (data.stars !== undefined) setText('gh-stars', String(data.stars));
+        const days = data.days || [];
+        if (!days.length) return;
+        const total = data.total ?? days.reduce((s, d) => s + (d.count || 0), 0);
+        setText('gh-total', Number(total).toLocaleString());
+
+        let longest = 0, run = 0;
+        for (const d of days) {
+          if (d.count > 0) { run++; if (run > longest) longest = run; } else run = 0;
+        }
+        let cur = 0;
+        for (let i = days.length - 1; i >= 0; i--) {
+          if (days[i].count > 0) cur++;
+          else if (i < days.length - 1) break;
+        }
+        setText('gh-streak', String(cur));
+        setText('gh-longest', String(longest));
+
+        const cal = document.getElementById('gh-calendar');
+        if (!cal) return;
+        const byMonth = new Map();
+        const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const currentYM = new Date().toISOString().slice(0, 7);
+
+        // Include trailing 6 months + ensure current month is shown
+        const recent = days.slice(-195);
+        recent.forEach(d => {
+          const ym = d.date.slice(0, 7);
+          if (!byMonth.has(ym)) byMonth.set(ym, []);
+          byMonth.get(ym).push(d);
+        });
+
+        cal.innerHTML = Array.from(byMonth.entries()).map(([ym, list]) => {
+          const mLabel = monthNames[Number(ym.slice(5, 7)) - 1];
+          const isCur = ym === currentYM;
+          const firstDayOfWeek = new Date(list[0].date + 'T00:00:00').getDay(); // 0=Sun
+          const pads = Array.from({ length: firstDayOfWeek }).map(() => `<span class="pk-gh-dot is-pad"></span>`).join('');
+          const dots = list.map(d => {
+            const lvl = d.count === 0 ? 0 : d.count < 3 ? 1 : d.count < 7 ? 2 : d.count < 14 ? 3 : 4;
+            return `<span class="pk-gh-dot pk-gh-l${lvl}" title="${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}">${d.count > 0 ? d.count : ''}</span>`;
+          }).join('');
+          return `<div class="pk-gh-month ${isCur ? 'is-current' : ''}"><span class="pk-gh-month-label">${mLabel}</span><div class="pk-gh-cols">${pads}${dots}</div></div>`;
+        }).join('');
+        // Keep scrolled to the right so the current month is immediately visible
+        cal.scrollLeft = cal.scrollWidth;
+      }
+
+      // 1. Render cached snapshot immediately (zero loading flicker)
+      let cached = null;
+      try {
+        cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && cached.data) renderStats(cached.data);
+      } catch {}
+
+      if (cached && Date.now() - cached.ts < CACHE_TTL) return;
+
+      // 2. Fetch fresh data silently in background & cache it
+      try {
+        const [uRes, rRes, cRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${USER}`),
+          fetch(`https://api.github.com/users/${USER}/repos?per_page=100`),
+          fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
+        ]);
+        const next = { ...(cached?.data || {}) };
+        if (uRes.ok) { const u = await uRes.json(); next.repos = u.public_repos; }
+        if (rRes.ok) { const rs = await rRes.json(); next.stars = rs.reduce((s, r) => s + (r.stargazers_count || 0), 0); }
+        if (cRes.ok) {
+          const cd = await cRes.json();
+          next.days = cd.contributions || [];
+          next.total = cd.total?.lastYear;
+        }
+        renderStats(next);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: next })); } catch {}
+      } catch {}
+    })();
+
+    // Pixel-Matrix Rotating Earth + Orbiting Satellite (inspired by classic ASCII globe art)
+    (function () {
+      const canvas = document.getElementById('pk-ascii-earth');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = 900, H = 225;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      // Simplified continent lobes (lat, lon, rLat, rLon) for recognizable Earth pixels
+      const land = [
+        [24, 78, 16, 16], [10, 78, 10, 8], [38, 100, 18, 28], [56, 92, 14, 42],
+        [48, 18, 14, 24], [62, 20, 9, 14], [12, 20, 22, 22], [-12, 26, 18, 16],
+        [-24, 134, 13, 18], [46, -100, 18, 26], [22, -102, 10, 12], [-16, -58, 24, 16],
+        [36, 138, 7, 5], [14, 104, 10, 10], [28, 46, 10, 12]
+      ];
+      const isLand = (lat, lon) => {
+        for (const [la, lo, rla, rlo] of land) {
+          let dl = Math.abs((((lon - lo) + 540) % 360) - 180);
+          const v = Math.pow((lat - la) / rla, 2) + Math.pow(dl / rlo, 2);
+          if (v < 1.0 + 0.18 * Math.sin(lat * 0.35 + lon * 0.25)) return true;
+        }
+        return false;
+      };
+
+      const R = 345;
+      const cx = W / 2;
+      const cy = R + 34;
+      const step = 6;
+      let rot = 68; // Centered over India initially
+      let satAngle = 0;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function render() {
+        ctx.clearRect(0, 0, W, H);
+        // Draw crisp pixel-square sphere
+        for (let y = 26; y < H; y += step) {
+          for (let x = 20; x < W - 20; x += step) {
+            const dx = x - cx;
+            const dy = y - cy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 > R * R) continue;
+            const dz = Math.sqrt(R * R - d2);
+            const nx = dx / R, ny = dy / R, nz = dz / R;
+            const lat = Math.asin(-ny) * (180 / Math.PI);
+            const lon = Math.atan2(nx, nz) * (180 / Math.PI) + rot;
+            const onLand = isLand(lat, lon);
+            // Soft top-left directional rim lighting
+            const light = Math.max(0.2, Math.min(1, 0.35 + nz * 0.55 - ny * 0.32));
+            if (onLand) {
+              ctx.fillStyle = light > 0.72 ? '#1D4ED8' : light > 0.5 ? '#0D9488' : '#0F766E';
+              ctx.fillRect(x - 2, y - 2, 4, 4);
+            } else {
+              ctx.fillStyle = light > 0.72 ? 'rgba(147, 197, 253, 0.78)' : 'rgba(186, 230, 253, 0.45)';
+              ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+            }
+          }
+        }
+        // Detailed crisp orbiting space satellite gliding over the horizon
+        const sx = cx + Math.sin(satAngle) * 210;
+        const sy = 40 + Math.cos(satAngle * 2) * 7;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(-0.2 + Math.sin(satAngle) * 0.12);
+        // Connecting truss struts
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-26, 0);
+        ctx.lineTo(26, 0);
+        ctx.stroke();
+        // Left & right gridded solar panel wings
+        for (const px of [-28, 10]) {
+          ctx.fillStyle = '#1E3A8A';
+          ctx.fillRect(px, -7, 18, 14);
+          ctx.strokeStyle = '#60A5FA';
+          ctx.lineWidth = 0.8;
+          ctx.strokeRect(px, -7, 18, 14);
+          ctx.beginPath();
+          ctx.moveTo(px + 6, -7); ctx.lineTo(px + 6, 7);
+          ctx.moveTo(px + 12, -7); ctx.lineTo(px + 12, 7);
+          ctx.moveTo(px, 0); ctx.lineTo(px + 18, 0);
+          ctx.stroke();
+        }
+        // Central metallic satellite bus
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillRect(-6, -6, 12, 12);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-6, -6, 12, 12);
+        // Foil accent panel
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(-3, -3, 6, 4);
+        // Tiny parabolic antenna dish pointing toward Earth
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 6);
+        ctx.lineTo(0, 10);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 12, 4, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        // Blinking telemetry beacon LED
+        if (Math.floor(satAngle * 14) % 2 === 0) {
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath();
+          ctx.arc(0, -8.5, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        if (!reduced) {
+          rot += 0.08;
+          satAngle += 0.008;
+          requestAnimationFrame(render);
+        }
+      }
+      render();
+    })();
+
+    // Interactive 3D Accordion Bookshelf readout
+    (function () {
+      const books = document.querySelectorAll('.pk-book-3d');
+      const nameEl = document.getElementById('pk-book-name');
+      const authEl = document.getElementById('pk-book-auth');
+      const noteEl = document.getElementById('pk-book-note');
+      books.forEach(b => {
+        const show = () => {
+          books.forEach(x => x.classList.remove('is-open'));
+          b.classList.add('is-open');
+          if (nameEl) nameEl.textContent = b.dataset.bookTitle || '';
+          if (authEl) authEl.textContent = b.dataset.bookAuthor || '';
+          if (noteEl) noteEl.textContent = b.dataset.bookNote || '';
+        };
+        b.addEventListener('mouseenter', show);
+        b.addEventListener('click', show);
+      });
+    })();
+
+    // Rotating Dot-Matrix Globe (Canvas)
+    (function () {
+      const canvas = document.getElementById('pk-dot-globe');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = 760, H = 220;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+
+      const R = 215;
+      const cx = W / 2;
+      const cy = R + 22;
+      const dots = [];
+      for (let lat = -75; lat <= 75; lat += 6.5) {
+        const phi = (lat * Math.PI) / 180;
+        const ringCount = Math.max(8, Math.round(Math.cos(phi) * 76));
+        for (let i = 0; i < ringCount; i++) {
+          const theta = (i / ringCount) * Math.PI * 2;
+          // Highlight a subtle cluster near Bengaluru coordinates for charm
+          const isBLR = Math.abs(lat - 13) < 6 && Math.abs(((theta * 180) / Math.PI) % 360 - 77) < 8;
+          dots.push({ phi, theta, isBLR });
+        }
+      }
+
+      let angle = 0.8;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        for (const d of dots) {
+          const t = d.theta + angle;
+          const x = R * Math.cos(d.phi) * Math.sin(t);
+          const z = R * Math.cos(d.phi) * Math.cos(t);
+          const y = -R * Math.sin(d.phi);
+          if (z < -40) continue;
+          const depth = (z + R) / (2 * R);
+          const sx = cx + x;
+          const sy = cy + y;
+          if (sy > H + 10) continue;
+          ctx.beginPath();
+          ctx.arc(sx, sy, d.isBLR ? 3.2 : 1.15 + depth * 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = d.isBLR
+            ? `rgba(234, 88, 12, ${0.45 + depth * 0.55})`
+            : `rgba(13, 148, 136, ${(0.08 + depth * 0.52).toFixed(2)})`;
+          ctx.fill();
+        }
+        if (!reduced) {
+          angle += 0.0045;
+          requestAnimationFrame(draw);
+        }
+      }
+      draw();
+    })();
+  </script>
+  <script is:inline>
+    (function () {
+      const EDU = {
+        school: { logo: '/media/mount-senoria-logo.jpg', inst: 'Mount Senoria School', deg: 'High School (ICSE) · Bengaluru', loc: '2011 – Feb 2020' },
+        pu: { logo: '/media/kle-logo.png', inst: 'KLE Independent PU College', deg: 'PUC in PCMB · Science', loc: 'Jun 2021 – Feb 2023' },
+        bca: { logo: '/media/kle-logo.png', inst: "KLE Society's Degree College", deg: 'Bachelor of Computer Applications (BCA) · Nagarbhavi, Bengaluru', loc: 'Aug 2023 – Sep 2026' },
+        mca: { logo: '/media/pesu-logo.png', inst: 'PES University', deg: 'Master of Computer Applications (MCA) · Computer Programming & Specific Applications', loc: 'Bengaluru · Current' }
+      };
+      const eduBtns = document.querySelectorAll('.edu-step-btn');
+      eduBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = EDU[btn.dataset.edu];
+          if (!d) return;
+          eduBtns.forEach(b => {
+            b.classList.remove('bg-[#0D9488]', 'text-white', 'border-[#0D9488]', 'shadow-sm');
+            b.classList.add('bg-white/70', 'border-[#e4e1e6]');
+            const sp = b.querySelector('span:first-child');
+            if (sp) sp.className = 'block text-[11px] font-medium text-[#4a4455]';
+          });
+          btn.classList.remove('bg-white/70', 'border-[#e4e1e6]');
+          btn.classList.add('bg-[#0D9488]', 'text-white', 'border-[#0D9488]', 'shadow-sm');
+          const sp = btn.querySelector('span:first-child');
+          if (sp) sp.className = 'block text-[11px] font-medium text-white/80';
+          document.getElementById('edu-logo').src = d.logo;
+          document.getElementById('edu-inst').textContent = d.inst;
+          document.getElementById('edu-deg').textContent = d.deg;
+          document.getElementById('edu-loc').textContent = d.loc;
+        });
+      });
+
+      // Mobile menu toggle on About page
+      const mobBtn = document.getElementById('about-mob-btn');
+      const mobMenu = document.getElementById('about-mob-menu');
+      mobBtn?.addEventListener('click', () => {
+        const closed = mobMenu?.classList.toggle('hidden');
+        mobBtn.setAttribute('aria-expanded', String(!closed));
+      });
+
+      // Certificate Lightbox Modal
+      const cModal = document.createElement('div');
+      cModal.style.cssText = 'position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:rgba(24,24,27,0.78);backdrop-filter:blur(8px);padding:16px;';
+      cModal.innerHTML = `<div style="max-width:740px;width:100%;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.35);"><div style="padding:14px 18px;border-bottom:1px solid #e4e1e6;display:flex;align-items:center;justify-content:space-between;gap:12px;"><p id="cl-title" style="font-weight:700;font-size:14px;color:#1b1b1e;margin:0;"></p><div style="display:flex;gap:8px;"><a id="cl-link" href="#" target="_blank" rel="noopener noreferrer" style="border-radius:999px;background:#0D9488;color:#fff;padding:6px 14px;font-size:12px;font-weight:600;text-decoration:none;">Verify ↗</a><button id="cl-close" type="button" style="border:none;background:#1b1b1e;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;">ESC</button></div></div><div style="background:#fbf8fc;padding:14px;display:flex;justify-content:center;"><img id="cl-img" src="" alt="" style="max-height:74vh;width:auto;object-fit:contain;border-radius:10px;"/></div></div>`;
+      document.body.appendChild(cModal);
+      document.querySelectorAll('.pk-cert-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('cl-img').src = btn.dataset.csrc || '';
+          document.getElementById('cl-title').textContent = btn.dataset.ctitle || '';
+          document.getElementById('cl-link').href = btn.dataset.curl || '#';
+          cModal.style.display = 'flex';
+        });
+      });
+      document.getElementById('cl-close')?.addEventListener('click', () => cModal.style.display = 'none');
+      cModal.addEventListener('click', (e) => { if (e.target === cModal) cModal.style.display = 'none'; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cModal.style.display = 'none'; });
+    })();
+  </script>
+</body>
+</html>
