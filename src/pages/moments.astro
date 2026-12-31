@@ -34,11 +34,11 @@ const filters = [
       </div>
     </section>
 
-    <!-- Image-6 Format: 2-Column Taped Editorial Session Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-8" id="nb-moments-grid">
+    <!-- Aligned 2-Column Editorial Session Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="nb-moments-grid">
       {MOMENTS.map((m) => (
         <article
-          class="nb-mom-card nb-card nb-card-hover relative rounded-3xl p-6 sm:p-7 pt-8 cursor-pointer flex flex-col justify-between gap-4"
+          class="nb-mom-card nb-card nb-card-hover group relative rounded-3xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 h-full"
           data-cat={m.cat}
           data-title={m.title}
           data-tag={m.tag}
@@ -46,21 +46,19 @@ const filters = [
           data-done={m.done}
           data-outcome={m.outcome}
         >
-          <span class="nb-tape -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"></span>
           <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-[#141413]">
-              <span class={`rounded-full border border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413]`}>{m.tag}</span>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-[#4A4455]">Bengaluru</span>
-            </div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#141413] leading-[1.08]">{m.title}</h2>
             <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
-              <img src={m.src} alt={m.title} class="w-full h-full object-cover" loading="lazy" />
-              <div class="absolute inset-x-3 bottom-3 rounded-full bg-white/95 border border-[#141413] px-3 py-1 flex items-center justify-between text-[10px] font-bold text-[#141413]">
-                <span>{m.tag} • BENGALURU</span>
-                <span>FIELD RECORD</span>
-              </div>
+              <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+              <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{m.tag}</span>
             </div>
-            <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
+            <div class="px-1 space-y-1.5">
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h2>
+              <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
+            </div>
+          </div>
+          <div class="px-1 pt-3 border-t border-[#141413]/15 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
+            <span class="text-[#4A4455]">Bengaluru • Field Record</span>
+            <span>Open Story →</span>
           </div>
         </article>
       ))}
