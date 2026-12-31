@@ -1,185 +1,103 @@
 ---
-// Notes & Reflections Archive — Pavan Kumar S.
-const notes = [
-  {
-    id: 'note-1',
-    href: '/notes/note-1',
-    cat: 'education',
-    catLabel: 'Education & Product',
-    color: '#0D9488',
-    time: '5 min read',
-    likes: 86,
-    title: 'Building Geniusphere: What Teaching Students Taught Me About Learning',
-    summary: 'Why content libraries rarely change outcomes — and how small accountability loops, real projects, and honest mentorship do.',
-    quote: 'The biggest shift happened the moment we closed the slide deck and handed students a real challenge.'
-  },
-  {
-    id: 'note-2',
-    href: '/notes/note-2',
-    cat: 'ai',
-    catLabel: 'AI & Engineering',
-    color: '#EA580C',
-    time: '4 min read',
-    likes: 64,
-    title: 'Why Boring Reliability Beats Flashy One-Shot AI Demos',
-    summary: 'Deterministic validation in document-to-itinerary workflows matters more than clever prompts.',
-    quote: 'A demo only has to work once on stage. Production software has to handle messy scans at 9 PM.'
-  },
-  {
-    id: 'note-3',
-    href: '/notes/note-3',
-    cat: 'community',
-    catLabel: 'Community',
-    color: '#DB2777',
-    time: '3 min read',
-    likes: 52,
-    title: 'From Classrooms to Communities: Varsity Tribe & School Outreach',
-    summary: 'Interactive pocket-money games turn financial literacy into something students actually remember.',
-    quote: 'Starting from everyday UPI safety and physical group games turns finance into a real habit.'
-  },
-  {
-    id: 'note-4',
-    href: '/notes/note-4',
-    cat: 'reflections',
-    catLabel: 'Reflections',
-    color: '#D97706',
-    time: '4 min read',
-    likes: 71,
-    title: 'Beyond Code: Why Finance & Photography Make Me a Better Builder',
-    summary: 'Mental models from reading balance sheets, compounding curves, and framing candid street moments.',
-    quote: 'Engineering teaches systems; finance teaches incentives; photography teaches restraint.'
-  }
-];
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { NOTES } from '../../data/site';
 ---
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Notes &amp; Reflections — Pavan Kumar S.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com" is:inline></script>
-  <style is:inline>
-    body {
-      background-color: #fbf8fc;
-      background-image:
-        radial-gradient(ellipse 75% 45% at 78% 8%, rgba(13, 148, 136, 0.065), transparent 65%),
-        linear-gradient(to right, rgba(123, 116, 135, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(123, 116, 135, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
-      color: #1b1b1e;
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    }
-    .font-serif-ed { font-family: 'Newsreader', serif; }
-    .font-mono-ed { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
-    header {
-      background: linear-gradient(135deg, rgba(250, 248, 252, 0.92) 0%, rgba(255, 255, 255, 0.88) 50%, rgba(250, 248, 252, 0.92) 100%) !important;
-      backdrop-filter: blur(22px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-      border: 1px solid rgba(20, 20, 19, 0.10) !important;
-      box-shadow: 0 14px 36px -12px rgba(24, 24, 27, 0.16) !important;
-    }
-  </style>
-</head>
-<body class="antialiased">
-  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-4 px-5 py-2 max-w-5xl w-11/12 rounded-full">
-    <a class="font-serif-ed text-base sm:text-xl text-[#1b1b1e] font-bold tracking-tight whitespace-nowrap" href="/">Pavan Kumar S.</a>
-    <nav class="hidden md:flex items-center gap-5 text-sm text-[#4a4455]">
-      <a class="hover:text-[#0D9488] transition-colors" href="/">Home</a>
-      <a class="hover:text-[#0D9488] transition-colors" href="/brandex">Brandex</a>
-      <a class="hover:text-[#EA580C] transition-colors" href="/geniusphere">Geniusphere</a>
-      <a class="hover:text-[#0D9488] transition-colors" href="/moments">Moments</a>
-      <a class="hover:text-[#0D9488] transition-colors" href="/about">About</a>
-    </nav>
-    <a class="px-4 py-1.5 rounded-full text-white text-xs sm:text-sm font-medium shadow-sm hover:opacity-90 transition-all whitespace-nowrap" style="background:#0D9488;" href="/#contact">Connect</a>
-  </header>
-
-  <main class="max-w-5xl mx-auto px-6 md:px-8 pt-28 pb-24">
-    <div class="space-y-4 pb-10 border-b border-[#E4E1E6]">
-      <a href="/#notes" class="inline-flex items-center gap-1.5 font-mono-ed text-xs text-[#0D9488] hover:underline">← Back to home</a>
-      <h1 class="font-serif-ed text-4xl sm:text-5xl font-medium tracking-tight text-[#1b1b1e]">
+<BaseLayout title="Notes & Reflections — Pavan Kumar S." active="notes">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-24 space-y-10">
+    <section class="pb-8 border-b-2 border-[#141413] space-y-3">
+      <a href="/" class="nb-pill nb-pill-hover bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#141413] w-fit">← Back to Home</a>
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-[#141413] pt-2">
         Notes &amp; Reflections
       </h1>
-      <p class="text-sm sm:text-base text-[#4a4455] max-w-xl">
-        Field notes on building dependable software, unplugged computer science education, and financial literacy in classrooms.
+      <p class="text-base sm:text-lg text-[#4A4455] max-w-2xl">
+        Select any essay on the left to preview its key ideas, or open the full reading view.
       </p>
-      <div class="flex flex-wrap gap-2 pt-2" id="notes-arch-filters">
-        <button type="button" class="na-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D9488] text-white cursor-pointer" data-cat="all">All ({notes.length})</button>
-        <button type="button" class="na-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] cursor-pointer" data-cat="education">Education &amp; Product</button>
-        <button type="button" class="na-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] cursor-pointer" data-cat="ai">AI &amp; Engineering</button>
-        <button type="button" class="na-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] cursor-pointer" data-cat="community">Community</button>
-        <button type="button" class="na-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] cursor-pointer" data-cat="reflections">Reflections</button>
+    </section>
+
+    <!-- Image-1 Split Interactive Reader -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 space-y-3" id="nb-notes-list">
+        {NOTES.map((n, idx) => (
+          <button
+            type="button"
+            class={`nb-np-tab w-full text-left rounded-2xl border-2 border-[#141413] shadow-[4px_4px_0px_#141413] p-4 flex items-center justify-between gap-3 transition-all cursor-pointer ${idx === 0 ? 'bg-[#DDD6FE]' : 'bg-white hover:bg-[#FFF8EA]'}`}
+            data-slug={n.slug}
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="rounded-lg bg-[#141413] text-[#FAF6ED] px-2.5 py-1 text-[11px] font-extrabold shrink-0">N-{n.num}</span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-[#141413] truncate">{n.title}</p>
+                <p class="text-xs text-[#4A4455] truncate">{n.readTime}</p>
+              </div>
+            </div>
+            <span class="rounded-full border border-[#141413] bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shrink-0 hidden sm:inline-block">{n.catLabel}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="lg:col-span-7 nb-card nb-card-lg relative rounded-3xl p-6 sm:p-8 pt-9 space-y-5">
+        <span class="nb-tape -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"></span>
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#141413]/15">
+          <span id="nb-np-cat" class="rounded-full border-2 border-[#141413] bg-[#BBF7D0] px-3 py-0.5 text-[11px] font-extrabold uppercase text-[#141413]">{NOTES[0].catLabel}</span>
+          <span id="nb-np-vol" class="text-xs font-bold text-[#4A4455] uppercase">Note {NOTES[0].num} · {NOTES[0].readTime}</span>
+        </div>
+
+        <h2 id="nb-np-title" class="font-serif text-2xl sm:text-4xl font-bold uppercase tracking-tight text-[#141413] leading-[1.08]">
+          {NOTES[0].title}
+        </h2>
+
+        <div class="rounded-2xl border-2 border-[#141413] bg-[#EDE9FE] p-4 sm:p-5 space-y-1.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#5B21B6]">Summary</p>
+          <p id="nb-np-summary" class="text-sm sm:text-base text-[#141413] leading-relaxed">{NOTES[0].summary}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Key Ideas &amp; Takeaways:</p>
+          <div id="nb-np-points" class="space-y-2">
+            {NOTES[0].paragraphs.map((p) => (
+              <div class="rounded-xl border border-[#141413]/30 bg-[#FFF8EA] px-4 py-3 text-xs sm:text-sm text-[#141413] leading-relaxed">
+                • {p}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end">
+          <a id="nb-np-link" href={`/notes/${NOTES[0].slug}`} class="nb-btn bg-[#FBBF24] text-[#141413]">Read Full Essay →</a>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-10" id="notes-arch-grid">
-      {notes.map((n) => (
-        <article class="na-card bg-white rounded-3xl border border-[#E4E1E6] p-7 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between" data-cat={n.cat}>
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="font-mono-ed text-[11px] font-semibold uppercase tracking-wider" style={`color:${n.color}`}>{n.catLabel}</span>
-              <span class="font-mono-ed text-[11px] text-[#4a4455]">{n.time}</span>
-            </div>
-            <h2 class="font-serif-ed text-2xl font-medium text-[#1b1b1e] leading-snug">{n.title}</h2>
-            <p class="text-sm text-[#4a4455] mt-3 leading-relaxed">{n.summary}</p>
-            <p class="mt-4 text-xs italic text-[#4a4455] border-l-2 pl-3" style={`border-color:${n.color}`}>"{n.quote}"</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-dashed border-[#E4E1E6] flex items-center justify-between">
-            <button type="button" class="pk-like-btn inline-flex items-center gap-1.5 rounded-full border border-[#E4E1E6] bg-[#fbf8fc] px-3 py-1 font-mono-ed text-xs text-[#4a4455] cursor-pointer" data-like-id={n.id}>
-              <span class="pk-heart">♡</span>
-              <span class="pk-like-count">0</span>
-            </button>
-            <a href={n.href} class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90" style={`background:${n.color}`}>Read Article →</a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </main>
+  <script is:inline define:vars={{ NOTES }}>
+    (function () {
+      const tabs = document.querySelectorAll('.nb-np-tab');
+      const cat = document.getElementById('nb-np-cat');
+      const vol = document.getElementById('nb-np-vol');
+      const title = document.getElementById('nb-np-title');
+      const summary = document.getElementById('nb-np-summary');
+      const points = document.getElementById('nb-np-points');
+      const link = document.getElementById('nb-np-link');
 
-  <script is:inline>
-    const filters = document.querySelectorAll('.na-filter');
-    const cards = document.querySelectorAll('.na-card');
-    filters.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        filters.forEach(b => { b.style.background = '#FFFFFF'; b.style.color = '#4a4455'; });
-        btn.style.background = '#0D9488';
-        btn.style.color = '#FFFFFF';
-        cards.forEach(c => { c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none'; });
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const slug = tab.getAttribute('data-slug');
+          const n = NOTES.find((x) => x.slug === slug);
+          if (!n) return;
+          tabs.forEach((t) => { t.classList.remove('bg-[#DDD6FE]'); t.classList.add('bg-white'); });
+          tab.classList.remove('bg-white'); tab.classList.add('bg-[#DDD6FE]');
+          if (cat) cat.textContent = n.catLabel;
+          if (vol) vol.textContent = `Note ${n.num} · ${n.readTime}`;
+          if (title) title.textContent = n.title;
+          if (summary) summary.textContent = n.summary;
+          if (points) {
+            points.innerHTML = n.paragraphs
+              .map((p) => `<div class="rounded-xl border border-[#141413]/30 bg-[#FFF8EA] px-4 py-3 text-xs sm:text-sm text-[#141413] leading-relaxed">• ${p}</div>`)
+              .join('');
+          }
+          if (link) link.href = `/notes/${n.slug}`;
+        });
       });
-    });
-
-    document.querySelectorAll('.pk-like-btn').forEach(btn => {
-      const id = btn.dataset.likeId;
-      const countEl = btn.querySelector('.pk-like-count');
-      const heartEl = btn.querySelector('.pk-heart');
-      let liked = localStorage.getItem('pk_real_like_' + id) === '1';
-      let count = 0;
-      const sync = () => {
-        if (countEl) countEl.textContent = String(count);
-        if (heartEl) heartEl.textContent = liked ? '♥' : '♡';
-        btn.style.color = liked ? '#DB2777' : '#4a4455';
-        btn.style.borderColor = liked ? '#DB2777' : '#E4E1E6';
-      };
-      sync();
-      fetch('https://abacus.jasoncameron.dev/get/pavankumars-imagine/' + encodeURIComponent(id))
-        .then(r => r.ok ? r.json() : { value: 0 })
-        .then(d => { if (typeof d?.value === 'number') { count = d.value; sync(); } })
-        .catch(() => {});
-      btn.addEventListener('click', () => {
-        if (liked) return;
-        liked = true;
-        count += 1;
-        localStorage.setItem('pk_real_like_' + id, '1');
-        sync();
-        fetch('https://abacus.jasoncameron.dev/hit/pavankumars-imagine/' + encodeURIComponent(id))
-          .then(r => r.ok ? r.json() : null)
-          .then(d => { if (typeof d?.value === 'number') { count = d.value; sync(); } })
-          .catch(() => {});
-      });
-    });
+    })();
   </script>
-</body>
-</html>
+</BaseLayout>

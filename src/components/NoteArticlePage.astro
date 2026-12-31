@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NOTES } from '../data/site';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const note = NOTES.find((n) => n.slug === slug) || NOTES[0];
+const others = NOTES.filter((n) => n.slug !== note.slug);
+---
+<BaseLayout title={`${note.title} — Pavan Kumar S.`} active="notes">
+  <div class="max-w-4xl mx-auto px-4 sm:px-8 pt-28 pb-24 space-y-10">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/notes" class="nb-pill nb-pill-hover bg-white px-4 py-1.5 text-xs font-extrabold text-[#141413]">← Back to Notes</a>
+      <span class="text-xs font-bold text-[#4A4455]">{note.readTime}</span>
+    </div>
+
+    <!-- Image-5 Format: Pastel Neo-Brutalist Taped Essay Container -->
+    <article class={`nb-card nb-card-lg rounded-3xl ${note.bg} p-6 sm:p-10 space-y-6`}>
+      <div class="space-y-4">
+        <span class="inline-block rounded-full bg-white border-2 border-[#141413] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
+          {note.num} · {note.catLabel}
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-[#141413]">
+          {note.title}
+        </h1>
+      </div>
+
+      <!-- Intro Summary Card -->
+      <div class="nb-card rounded-2xl bg-white p-5 sm:p-6">
+        <p class="text-base sm:text-lg text-[#141413] leading-relaxed">{note.summary}</p>
+      </div>
+
+      <!-- Taped Field Observations & Principles Card -->
+      <div class="nb-card relative rounded-2xl bg-white p-6 sm:p-7 pt-8 space-y-4">
+        <span class="nb-tape -top-3 left-8" aria-hidden="true"></span>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#141413] pb-2 border-b border-[#141413]/15">
+          Field Observations &amp; Principles:
+        </p>
+        <ul class="space-y-3.5 text-sm sm:text-base text-[#141413]/90 leading-relaxed">
+          {note.paragraphs.map((p) => (
+            <li class="flex items-start gap-2.5">
+              <span class="font-extrabold text-[#D97706] mt-0.5">&gt;</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Taped Key Takeaway Card -->
+      <div class="nb-card relative rounded-2xl bg-white p-6 sm:p-7 pt-8 space-y-2">
+        <span class="nb-tape -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"></span>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#4A4455]">Key Takeaway:</p>
+        <blockquote class="font-serif text-xl sm:text-2xl font-bold text-[#141413] leading-snug">
+          &ldquo;{note.quote}&rdquo;
+        </blockquote>
+      </div>
+    </article>
+
+    <!-- More Field Notes -->
+    <section class="space-y-4 pt-2">
+      <h2 class="font-serif text-2xl font-semibold text-[#141413]">More Field Notes</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {others.map((o) => (
+          <a href={`/notes/${o.slug}`} class="nb-card nb-card-hover rounded-2xl p-4 space-y-2 block">
+            <span class={`inline-block rounded-full border border-[#141413] ${o.bg} px-2.5 py-0.5 text-[10px] font-extrabold text-[#141413]`}>{o.catLabel}</span>
+            <h3 class="font-serif text-base font-bold text-[#141413] leading-snug">{o.title}</h3>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,285 +1,134 @@
 ---
-// Full Media & Moments Archive — Pavan Kumar S.
-const moments = [
-  {
-    id: 'brandex-strategy',
-    title: 'Brandex Product & Automation',
-    cat: 'brandex',
-    tag: 'BRANDEX',
-    accent: '#0D9488',
-    src: '/media/brandex-strategy.jpg',
-    done: 'Mapped end-to-end FinTech & operational workflows, separating deterministic validation from LLM extraction.',
-    outcome: 'Delivered a cleaner, audit-friendly pipeline ready for daily production use.'
-  },
-  {
-    id: 'brandex-demo',
-    title: 'Workflow Automation Sprint',
-    cat: 'brandex',
-    tag: 'BRANDEX',
-    accent: '#0D9488',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA13oTB5eloRTsixbbfTh2DLE9sYpuyAyZuRlpIqEKtnj5rlpBP_yh3aMtuctuQjHrdaTQas7gH-6c-qx5Yn18U8J02Dsie9vLrnCb1FQZ4a3G4XBYFrtxkmp9tGtQYA-jaMUyUYIAcAyrkhMlHOeZvGuZ8Ry_97xUSynh1uA_sgB_5T8WxrsGz9xs1nakIOdElp_LDZB0jJHTwgXxkNvc0h3L8j5CJ2ZUU2Da9T-rzXl37YwXZUPUasgMDF9w3BA',
-    done: 'Walked through live Document-to-Itinerary automation and Travel CRM dashboards with operations teams.',
-    outcome: 'Cut manual itinerary assembly time significantly with deterministic validation gates.'
-  },
-  {
-    id: 'brandex-studio',
-    title: 'Brandex Studio Desk',
-    cat: 'brandex',
-    tag: 'BRANDEX',
-    accent: '#0D9488',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCJEbss4121SaHEu-di2Z1o5pJMbBh6mybq6uwJc7IpvSSpiTIPJ7ur8hduIocBaU_iLTFeDRNGT--kvWyzYQFrP5qa1Bzk7E0H0An6eO6hEld9P29D9ehYlggB86egxdBM934wtjQJqBIj02bnq9voU7CFiuiwLn4xnxyHELD5J18WOVwazx92CU9Cq34pdENoDGVciROs_XqS7eCTO9nCUx3KxDYPnzi1MDMiJqcPPIjB7vxqDWBjBebuwaedOg',
-    done: 'Product strategy, architecture reviews, and building workflow automation pipelines in Bengaluru.',
-    outcome: 'Clients appreciated clear, reliable tools that removed manual document prep right away.'
-  },
-  {
-    id: 'genius-unplugged',
-    title: 'Teaching Without Laptops',
-    cat: 'geniusphere',
-    tag: 'GENIUSPHERE',
-    accent: '#EA580C',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCeBo6gpUMpdDovFnifJHf0dixd5fFMJ19QlVbrLFOw3IS5qiAfBAC-G22XiP44rXENjBDXeWYEp4Ly4MBD6ql2q_2mcTmBcf20n6Z-VQsAIid_A-FfMWFu7TpQnNwkutKcORBoJLKcnGNm8wb-Z0Xi61aPQbL448MvvIMHzNPY48JN5aHo5Rd9wihamcfCwYwGb7HRlNmOMn7JvLASQcn0g2aVidYE4y8AcMmp_TBjnokmrNKhugPg5u_xuNWxPA',
-    done: 'Taught binary encoding, parity checks, and algorithmic thinking using paper cards — zero laptops required.',
-    outcome: 'Every student in the room could debug each other’s logic cards within 20 minutes.'
-  },
-  {
-    id: 'genius-workshop',
-    title: 'AI Literacy & Future Skills',
-    cat: 'geniusphere',
-    tag: 'GENIUSPHERE',
-    accent: '#EA580C',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHRhraQnHXWjPPluWzPCAWQ_lB6waOtXB9ehhBLFDNsQa2pr08N_emfXsTi9lS5XBLPD9tCXkACYC7a_c828Krb5fVCPHuAfAwIBYSPLgtF6uT8dK5zUjqEn3qSHdCteeWpzxAniWtMBA_TUtY0v5KaFUdJbqgCvYisI2Dt8ab6nlgvTlPkMzVf-DzUR697EGXlBacXpZ-fhaA8mLhqMCz9HBpEXM2OO4kNtAJ_b4tWr7fW0TolwVi5lHAyRHk-g',
-    done: 'Facilitated peer-led AI literacy and future-skills flashcards for school and early-college learners.',
-    outcome: 'Students built their own prompt-evaluation rubrics and shared live mini-projects.'
-  },
-  {
-    id: 'stage-session',
-    title: 'Campus & Auditorium Session',
-    cat: 'geniusphere',
-    tag: 'GENIUSPHERE',
-    accent: '#EA580C',
-    src: '/media/stage-session.jpg',
-    done: 'On-stage and classroom sessions demystifying AI and computer science for students.',
-    outcome: 'Expanded from a single workshop into a repeatable student-led learning format.'
-  },
-  {
-    id: 'varsity-govt',
-    title: 'Government School FinLit',
-    cat: 'varsity volunteering',
-    tag: 'VARSITY',
-    accent: '#0F766E',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDlAXinmB4aeSTe8tFjQxdsy3SKy1u00ikuVAYhtT7hiP2VpMjjl9bzRuYWdUBzOggj9hcr6lVvYDZhr7a0lK_-wFwN1Oc4I2QOkKYp-y7GOGpEHBgUDQvB6woxf_Mz2oR-iEPulSLLA-6SJ4S5ZFAOt1nM60GFuKnp63KLoTDnAeFEP0ok19hvfQXwHLDKiALgwvtoPFR0xTdeHKl1cCJZ6peo7w3ft1cdiVsvCqLixNt9bvj8K492D5znPPIacg',
-    done: 'Hosted interactive pocket-money budgeting games and UPI safety drills in government school classrooms.',
-    outcome: 'High engagement with students role-playing real-world digital payment scenarios.'
-  },
-  {
-    id: 'varsity-compounding',
-    title: 'Compounding in Classrooms',
-    cat: 'varsity',
-    tag: 'VARSITY',
-    accent: '#0F766E',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBewRhg_DJ3sv-uvSvSv6VIgo6ED6J5rum640EGafPo9s_xBNdoK9satcogJ6Ei9K6BxWMYhCENg0YD0K5bKS0nHItluO6kdWln-1scy4B9mNG6CmE1fCtqZ3UkM-0GbSMlwZ6RBvomXDTcXrNV0BnRphiihFzmTC4HyeAI7BPX-a0Ba-mwNDk_ELugf0DZVmYxrzsI0teaZGf5CsFZdZUk0zrZxuFTI1MIGxj3Ze1nJ13QUKFl3lNN0eRDIySCiQ',
-    done: 'Introduced compounding curves and everyday money habits using visual whiteboard timelines.',
-    outcome: 'Students immediately connected small daily savings to long-term goals.'
-  },
-  {
-    id: 'bcu-innovex',
-    title: 'BCU Innovex 22h Sprint',
-    cat: 'volunteering',
-    tag: 'HACKATHON',
-    accent: '#DB2777',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB_31RHJ3Xcfj3RYz4g-DiYuSrKYJF-V_xGp9MKCWkP_veddeka7tf5KV1Av3sj6ufIbIPLEbPT7Fn_x3bDn5tuzkKC7zsHyhAI9a7-iLoDysC5ZvNePSTXBXsPNUYfDy4Pujg_xxFEWE5v0mLjXpq2ZavWwFODIpIiaxv9kuhYA2-jr8gjEY_cR8dqmMSpKZTyf7eDzpCzhpQnIHT9WlMVNRjobHwxgeo0WafQgw4WJ5Qto0wMjAqcGqZIs1I_OQ',
-    done: '22-hour sprint at BCU Innovex building and mentoring student-led software prototypes.',
-    outcome: 'Focused on shipping a reliable live demo rather than static pitch slides.'
-  },
-  {
-    id: 'jss-navotthana',
-    title: 'JSS Navotthana 24h',
-    cat: 'volunteering',
-    tag: 'HACKATHON',
-    accent: '#DB2777',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC8SBmkfZA56A3xqGQ0knLA227Bb_e_dQYM7xch8C8a6uCkm8YaGeZqe4ogHDgjN4zpyVgME8TaRW-Q0DGYvkSwQ_0wad1ZubIlhxJQlNVWcqNl885XB9fO7bVsgS4EqGOpmLnBMirIs_lK1XRYFsXQUMUhg7jWjxbAms-W2x2-4svdQkGkzTysGJioDacb5ps8que7gGYN8LHJ_8CmfY6809pdc_MKE6Q3uSDAJJyF65fq_gAaG0usOZG_tlpVoQ',
-    done: '24-hour rapid prototyping sprint at JSS Navotthana — architecture, build, and live pitch.',
-    outcome: 'Shipped a working end-to-end prototype with teammates under a 24h clock.'
-  },
-  {
-    id: 'pesu-mca',
-    title: 'PES University · MCA',
-    cat: 'education',
-    tag: 'EDUCATION',
-    accent: '#D97706',
-    src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuD2DAQkvaEnVPRsC18cZSCgSxKW6a3W-BrKjeOZoGJUAgxEm5KAtwb5yeLNTcTjSa85tEQ_lLi8pZqFTxDDBqwwN9kKYEP8vuvM4k_L6MJl2Zj7s6H22A-qD3TeG_DNdKqE8Ivi5DNZ89AG0UPtirh3gOezLmIBqPvswzpZhR_NnBcq9u8NUeYF3tnPsUedLfo1zRYCBljMWD12wiN6lUvEHKjJB69PSWHMBCotH7-ik5Sk1VX7FzGl9KiPT0-K5w',
-    done: 'MCA coursework and systems research in FinTech, distributed computing, and applied AI in Bengaluru.',
-    outcome: 'Bridging academic computer science foundations directly with production software.'
-  }
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MOMENTS } from '../data/site';
+
+const filters = [
+  { key: 'all', label: `All (${MOMENTS.length})` },
+  { key: 'brandex', label: 'Brandex' },
+  { key: 'geniusphere', label: 'Geniusphere' },
+  { key: 'varsity', label: 'Varsity Tribe' },
+  { key: 'volunteering', label: 'Hackathons' },
+  { key: 'education', label: 'Education' },
 ];
 ---
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Moments &amp; Media Archive — Pavan Kumar S.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com" is:inline></script>
-  <style is:inline>
-    body {
-      background-color: #fbf8fc;
-      background-image:
-        radial-gradient(ellipse 75% 45% at 78% 8%, rgba(13, 148, 136, 0.065), transparent 65%),
-        linear-gradient(to right, rgba(123, 116, 135, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(123, 116, 135, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
-      color: #1b1b1e;
-      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-    }
-    .font-serif-ed { font-family: 'Newsreader', serif; }
-    .font-mono-ed { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
-    header {
-      background: linear-gradient(135deg, rgba(250, 248, 252, 0.92) 0%, rgba(255, 255, 255, 0.88) 50%, rgba(250, 248, 252, 0.92) 100%) !important;
-      backdrop-filter: blur(22px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-      border: 1px solid rgba(20, 20, 19, 0.10) !important;
-      box-shadow: 0 14px 36px -12px rgba(24, 24, 27, 0.16) !important;
-    }
-    .pk-moment-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-    .pk-moment-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px -15px rgba(27, 27, 30, 0.16);
-    }
-    .pk-moment-card img {
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .pk-moment-card:hover img {
-      transform: scale(1.05);
-    }
-  </style>
-</head>
-<body class="antialiased">
-  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-4 px-5 py-2 max-w-5xl w-11/12 rounded-full">
-    <a class="font-serif-ed text-base sm:text-xl text-[#1b1b1e] font-bold tracking-tight whitespace-nowrap" href="/">Pavan Kumar S.</a>
-    <nav class="hidden md:flex items-center gap-5 text-sm text-[#4a4455]">
-      <a class="hover:text-[#0D9488] transition-colors" href="/">Home</a>
-      <a class="hover:text-[#0D9488] transition-colors" href="/brandex">Brandex</a>
-      <a class="hover:text-[#EA580C] transition-colors" href="/geniusphere">Geniusphere</a>
-      <a class="hover:text-[#0D9488] transition-colors" href="/notes">Notes</a>
-      <a class="hover:text-[#0D9488] transition-colors" href="/about">About</a>
-    </nav>
-    <a class="px-4 py-1.5 rounded-full text-white text-xs sm:text-sm font-medium shadow-sm hover:opacity-90 transition-all whitespace-nowrap" style="background:#0D9488;" href="/#contact">Connect</a>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-6 md:px-8 pt-28 pb-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E4E1E6]">
-      <div class="space-y-3">
-        <a href="/#media" class="inline-flex items-center gap-1.5 font-mono-ed text-xs text-[#0D9488] hover:underline">← Back to home</a>
-        <h1 class="font-serif-ed text-4xl sm:text-5xl font-medium tracking-tight text-[#1b1b1e]">
-          Photos &amp; Workshop Archive
-        </h1>
-        <p class="text-sm sm:text-base text-[#4a4455] max-w-xl">
-          Every classroom session, product sprint, hackathon, and campus meetup across Bengaluru — click any frame for the full story.
-        </p>
+<BaseLayout title="Photos & Workshop Archive — Pavan Kumar S." active="media">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-24 space-y-10">
+    <section class="pb-8 border-b-2 border-[#141413] space-y-4">
+      <a href="/" class="nb-pill nb-pill-hover bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#141413] w-fit">← Back to Home</a>
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-[#141413] pt-2">
+        Photos &amp; Workshop Archive
+      </h1>
+      <p class="text-base sm:text-lg text-[#4A4455] max-w-2xl">
+        Every classroom session, product sprint, hackathon, and campus meetup across Bengaluru — click any frame for the full story.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2" id="nb-moments-filters">
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            class={`nb-mom-filter nb-pill nb-pill-hover px-4 py-1.5 text-xs font-extrabold cursor-pointer ${idx === 0 ? 'bg-[#FBBF24] text-[#141413]' : 'bg-white text-[#141413]'}`}
+            data-filter={f.key}
+          >
+            {f.label}
+          </button>
+        ))}
       </div>
-      <div class="flex flex-wrap gap-2" id="archive-filters">
-        <button type="button" class="arch-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0D9488] text-white cursor-pointer" data-cat="all">All ({moments.length})</button>
-        <button type="button" class="arch-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] hover:text-[#1b1b1e] cursor-pointer" data-cat="brandex">Brandex</button>
-        <button type="button" class="arch-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] hover:text-[#1b1b1e] cursor-pointer" data-cat="geniusphere">Geniusphere</button>
-        <button type="button" class="arch-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] hover:text-[#1b1b1e] cursor-pointer" data-cat="varsity">Varsity Tribe</button>
-        <button type="button" class="arch-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] hover:text-[#1b1b1e] cursor-pointer" data-cat="volunteering">Hackathons</button>
-        <button type="button" class="arch-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E4E1E6] text-[#4a4455] hover:text-[#1b1b1e] cursor-pointer" data-cat="education">Education</button>
-      </div>
-    </div>
+    </section>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-10" id="archive-grid">
-      {moments.map((m, i) => (
+    <!-- Image-6 Format: 2-Column Taped Editorial Session Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8" id="nb-moments-grid">
+      {MOMENTS.map((m) => (
         <article
-          class="pk-moment-card arch-item bg-white rounded-2xl border border-[#E4E1E6] p-2.5 shadow-sm cursor-pointer flex flex-col"
+          class="nb-mom-card nb-card nb-card-hover relative rounded-3xl p-6 sm:p-7 pt-8 cursor-pointer flex flex-col justify-between gap-4"
           data-cat={m.cat}
-          data-idx={i}
+          data-title={m.title}
+          data-tag={m.tag}
+          data-src={m.src}
+          data-done={m.done}
+          data-outcome={m.outcome}
         >
-          <div class="aspect-[4/3] rounded-xl overflow-hidden bg-[#F3EFF6]">
-            <img src={m.src} alt={m.title} loading="lazy" class="w-full h-full object-cover"/>
-          </div>
-          <div class="p-3.5 pt-4 flex items-start justify-between gap-3 flex-1">
-            <div>
-              <h2 class="text-base font-semibold text-[#1b1b1e] leading-snug">{m.title}</h2>
-              <p class="text-xs text-[#4a4455] mt-1 line-clamp-2">{m.done}</p>
+          <span class="nb-tape -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"></span>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-[#141413]">
+              <span class={`rounded-full border border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413]`}>{m.tag}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#4A4455]">Bengaluru</span>
             </div>
-            <span class="font-mono-ed text-[10px] font-semibold shrink-0 pt-0.5" style={`color:${m.accent}`}>{m.tag}</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#141413] leading-[1.08]">{m.title}</h2>
+            <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
+              <img src={m.src} alt={m.title} class="w-full h-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-3 bottom-3 rounded-full bg-white/95 border border-[#141413] px-3 py-1 flex items-center justify-between text-[10px] font-bold text-[#141413]">
+                <span>{m.tag} • BENGALURU</span>
+                <span>FIELD RECORD</span>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
           </div>
         </article>
       ))}
-    </div>
-  </main>
+    </section>
+  </div>
 
-  <div id="arch-lightbox" style="position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;background:rgba(24,24,27,0.82);backdrop-filter:blur(8px);padding:20px;">
-    <div style="max-width:940px;width:100%;background:#fbf8fc;border-radius:24px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));">
-      <div style="background:#141413;display:flex;align-items:center;justify-content:center;min-height:280px;">
-        <img id="alb-img" src="" alt="" style="width:100%;height:100%;max-height:74vh;object-fit:cover;display:block;"/>
+  <!-- Moment Lightbox -->
+  <div id="nb-mom-modal" class="hidden fixed inset-0 z-[120] bg-[#141413]/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="nb-card nb-card-lg max-w-3xl w-full rounded-3xl overflow-hidden bg-white grid grid-cols-1 md:grid-cols-2">
+      <div class="bg-[#141413] min-h-[240px]">
+        <img id="nb-mm-img" src="" alt="" class="w-full h-full object-cover" />
       </div>
-      <div style="padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #E4E1E6;">
-            <span id="alb-tag" class="font-mono-ed text-xs font-semibold uppercase tracking-wider text-[#0D9488]"></span>
-            <button id="alb-close" type="button" class="font-mono-ed text-xs bg-[#1b1b1e] text-white px-3 py-1 rounded-full cursor-pointer">ESC</button>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="nb-mm-tag" class="nb-pill bg-[#FEF08A] px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413]">TAG</span>
+            <button id="nb-mm-close" type="button" class="nb-pill bg-[#141413] text-[#FAF6ED] px-3 py-0.5 text-xs font-extrabold cursor-pointer">ESC</button>
           </div>
-          <h3 id="alb-title" class="font-serif-ed text-2xl font-medium text-[#1b1b1e] mt-4"></h3>
-          <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#4a4455] mt-4">What was done</p>
-          <p id="alb-done" class="text-sm text-[#4a4455] mt-1 leading-relaxed"></p>
-          <p class="font-mono-ed text-[10px] uppercase tracking-wider text-[#EA580C] mt-4">Impact &amp; Outcome</p>
-          <p id="alb-outcome" class="text-sm text-[#1b1b1e] bg-[#FFF8DB] rounded-xl p-3 mt-1 leading-relaxed"></p>
-        </div>
-        <div class="flex justify-between items-center pt-3 border-t border-[#E4E1E6]">
-          <button id="alb-prev" type="button" class="px-4 py-1.5 rounded-full border border-[#E4E1E6] bg-white text-xs font-semibold cursor-pointer">← Previous</button>
-          <button id="alb-next" type="button" class="px-4 py-1.5 rounded-full bg-[#0D9488] text-white text-xs font-semibold cursor-pointer">Next →</button>
+          <h3 id="nb-mm-title" class="font-serif text-2xl font-bold text-[#141413]">Title</h3>
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">What was done</p>
+            <p id="nb-mm-done" class="text-sm text-[#141413] mt-1 leading-relaxed"></p>
+          </div>
+          <div class="rounded-xl border-2 border-[#141413] bg-[#FFF8EA] p-3">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#0F766E]">Outcome</p>
+            <p id="nb-mm-out" class="text-sm text-[#141413] mt-1 leading-relaxed"></p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script define:vars={{ moments }}>
-    const filters = document.querySelectorAll('.arch-filter');
-    const items = document.querySelectorAll('.arch-item');
-    filters.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        filters.forEach(b => {
-          b.style.background = '#FFFFFF';
-          b.style.color = '#4a4455';
-        });
-        btn.style.background = '#0D9488';
-        btn.style.color = '#FFFFFF';
-        items.forEach(card => {
-          card.style.display = (cat === 'all' || (card.dataset.cat || '').includes(cat)) ? '' : 'none';
+  <script is:inline>
+    (function () {
+      const filters = document.querySelectorAll('.nb-mom-filter');
+      const cards = document.querySelectorAll('.nb-mom-card');
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-filter');
+          filters.forEach((b) => { b.classList.remove('bg-[#FBBF24]'); b.classList.add('bg-white'); });
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-[#FBBF24]');
+          cards.forEach((c) => {
+            const cat = c.getAttribute('data-cat') || '';
+            c.style.display = f === 'all' || cat.includes(f || '') ? '' : 'none';
+          });
         });
       });
-    });
 
-    const lb = document.getElementById('arch-lightbox');
-    let cur = 0;
-    const show = (i) => {
-      cur = (i + moments.length) % moments.length;
-      const m = moments[cur];
-      document.getElementById('alb-img').src = m.src;
-      document.getElementById('alb-tag').textContent = m.tag;
-      document.getElementById('alb-title').textContent = m.title;
-      document.getElementById('alb-done').textContent = m.done;
-      document.getElementById('alb-outcome').textContent = m.outcome;
-      lb.style.display = 'flex';
-    };
-    items.forEach(card => card.addEventListener('click', () => show(Number(card.dataset.idx))));
-    document.getElementById('alb-prev')?.addEventListener('click', () => show(cur - 1));
-    document.getElementById('alb-next')?.addEventListener('click', () => show(cur + 1));
-    document.getElementById('alb-close')?.addEventListener('click', () => lb.style.display = 'none');
-    lb?.addEventListener('click', (e) => { if (e.target === lb) lb.style.display = 'none'; });
-    document.addEventListener('keydown', (e) => {
-      if (lb.style.display !== 'flex') return;
-      if (e.key === 'Escape') lb.style.display = 'none';
-      if (e.key === 'ArrowLeft') show(cur - 1);
-      if (e.key === 'ArrowRight') show(cur + 1);
-    });
+      const modal = document.getElementById('nb-mom-modal');
+      const mImg = document.getElementById('nb-mm-img');
+      const mTag = document.getElementById('nb-mm-tag');
+      const mTitle = document.getElementById('nb-mm-title');
+      const mDone = document.getElementById('nb-mm-done');
+      const mOut = document.getElementById('nb-mm-out');
+
+      cards.forEach((c) => {
+        c.addEventListener('click', () => {
+          if (mImg) mImg.src = c.getAttribute('data-src') || '';
+          if (mTag) mTag.textContent = c.getAttribute('data-tag') || '';
+          if (mTitle) mTitle.textContent = c.getAttribute('data-title') || '';
+          if (mDone) mDone.textContent = c.getAttribute('data-done') || '';
+          if (mOut) mOut.textContent = c.getAttribute('data-outcome') || '';
+          modal?.classList.remove('hidden');
+        });
+      });
+      document.getElementById('nb-mm-close')?.addEventListener('click', () => modal?.classList.add('hidden'));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+    })();
   </script>
-</body>
-</html>
+</BaseLayout>

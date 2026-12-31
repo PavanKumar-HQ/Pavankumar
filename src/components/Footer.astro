@@ -1,0 +1,126 @@
+---
+// Signature Statement + Rotating Pixel-Matrix Earth & Orbiting Satellite Footer
+---
+<footer class="relative overflow-hidden border-t-2 border-[#141413] bg-[#FAF6ED] pt-16">
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10 space-y-4">
+    <p class="font-serif italic text-3xl sm:text-4xl text-[#141413] leading-snug">
+      Talk is cheap. Show me the code.
+    </p>
+    <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#4A4455]">Linus Torvalds</p>
+    <p class="text-xs font-medium text-[#4A4455] pt-1">Made with curiosity, late nights, and strong filter coffee.</p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+      <div class="nb-pill bg-white px-2 py-1.5 gap-1">
+        <a href="https://github.com/PavanKumar-HQ" target="_blank" rel="noreferrer" aria-label="GitHub" class="p-1.5 rounded-full text-[#141413] hover:bg-[#FEF08A] transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/pavankumarofficialcareers/" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="p-1.5 rounded-full text-[#141413] hover:bg-[#BAE6FD] transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <a href="https://orcid.org/0009-0006-7886-6388" target="_blank" rel="noreferrer" aria-label="ORCID" class="px-2 py-1 rounded-full text-[11px] font-extrabold text-[#141413] hover:bg-[#BBF7D0] transition-colors">
+          iD
+        </a>
+      </div>
+      <a href="/#contact" class="nb-btn bg-[#FBBF24] text-[#141413] py-2 px-4">Say Hi →</a>
+    </div>
+  </div>
+
+  <!-- Pixel-Matrix Rotating Earth + Orbiting Satellite -->
+  <div class="relative mt-6 h-[195px] sm:h-[220px] w-full flex items-end justify-center overflow-hidden">
+    <canvas id="nb-pixel-earth" class="w-full max-w-4xl h-[220px]" aria-hidden="true"></canvas>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14" style="background:linear-gradient(180deg, rgba(250,246,237,0) 0%, #FAF6ED 95%);"></div>
+  </div>
+
+  <div class="relative z-10 border-t-2 border-[#141413] py-5 px-6 pb-16 sm:pb-5 bg-[#FFF8EA]">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#4A4455] sm:pr-56">
+      <span class="font-bold text-[#141413]">© 2026 Pavan Kumar S. — Bengaluru, India</span>
+      <div class="flex flex-wrap items-center gap-5 font-bold text-[#141413]">
+        <a href="/" class="hover:underline">Home</a>
+        <a href="/work" class="hover:underline">Work</a>
+        <a href="/notes" class="hover:underline">Notes</a>
+        <a href="/moments" class="hover:underline">Media</a>
+        <a href="/about" class="hover:underline">About</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    const canvas = document.getElementById('nb-pixel-earth');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 900, H = 220;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+
+    const land = [
+      [24, 78, 16, 16], [10, 78, 10, 8], [38, 100, 18, 28], [56, 92, 14, 42],
+      [48, 18, 14, 24], [62, 20, 9, 14], [12, 20, 22, 22], [-12, 26, 18, 16],
+      [-24, 134, 13, 18], [46, -100, 18, 26], [22, -102, 10, 12], [-16, -58, 24, 16],
+      [36, 138, 7, 5], [14, 104, 10, 10], [28, 46, 10, 12]
+    ];
+    const isLand = (lat, lon) => {
+      for (const [la, lo, rla, rlo] of land) {
+        const dl = Math.abs((((lon - lo) + 540) % 360) - 180);
+        const v = Math.pow((lat - la) / rla, 2) + Math.pow(dl / rlo, 2);
+        if (v < 1.0 + 0.18 * Math.sin(lat * 0.35 + lon * 0.25)) return true;
+      }
+      return false;
+    };
+
+    const R = 345, cx = W / 2, cy = R + 34, step = 6;
+    let rot = 68, satAngle = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function render() {
+      ctx.clearRect(0, 0, W, H);
+      for (let y = 26; y < H; y += step) {
+        for (let x = 20; x < W - 20; x += step) {
+          const dx = x - cx, dy = y - cy, d2 = dx * dx + dy * dy;
+          if (d2 > R * R) continue;
+          const dz = Math.sqrt(R * R - d2);
+          const nx = dx / R, ny = dy / R, nz = dz / R;
+          const lat = Math.asin(-ny) * (180 / Math.PI);
+          const lon = Math.atan2(nx, nz) * (180 / Math.PI) + rot;
+          const light = Math.max(0.2, Math.min(1, 0.35 + nz * 0.55 - ny * 0.32));
+          if (isLand(lat, lon)) {
+            ctx.fillStyle = light > 0.72 ? '#1D4ED8' : light > 0.5 ? '#0D9488' : '#141413';
+            ctx.fillRect(x - 2, y - 2, 4, 4);
+          } else {
+            ctx.fillStyle = light > 0.72 ? 'rgba(96, 165, 250, 0.75)' : 'rgba(186, 230, 253, 0.55)';
+            ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+          }
+        }
+      }
+      const sx = cx + Math.sin(satAngle) * 210;
+      const sy = 40 + Math.cos(satAngle * 2) * 7;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(-0.2 + Math.sin(satAngle) * 0.12);
+      ctx.strokeStyle = '#141413';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(26, 0); ctx.stroke();
+      for (const px of [-28, 10]) {
+        ctx.fillStyle = '#1E3A8A'; ctx.fillRect(px, -7, 18, 14);
+        ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 0.8; ctx.strokeRect(px, -7, 18, 14);
+      }
+      ctx.fillStyle = '#FAF6ED'; ctx.fillRect(-6, -6, 12, 12);
+      ctx.strokeStyle = '#141413'; ctx.lineWidth = 1.2; ctx.strokeRect(-6, -6, 12, 12);
+      ctx.fillStyle = '#FBBF24'; ctx.fillRect(-3, -3, 6, 4);
+      if (Math.floor(satAngle * 14) % 2 === 0) {
+        ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(0, -8.5, 2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      if (!reduced) {
+        rot += 0.08;
+        satAngle += 0.008;
+        requestAnimationFrame(render);
+      }
+    }
+    render();
+  })();
+</script>

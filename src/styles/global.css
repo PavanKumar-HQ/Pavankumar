@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-paper: #FAF6ED;
+  --color-paper-warm: #FFF8EA;
+  --color-ink: #141413;
+  --color-muted: #4A4455;
+  --color-amber: #FBBF24;
+  --color-lemon: #FEF08A;
+  --color-sky: #BAE6FD;
+  --color-mint: #BBF7D0;
+  --color-lavender: #DDD6FE;
+  --color-rose: #FECDD3;
+  --color-peach: #FED7AA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-serif-head {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Neo-Brutalist Core Primitives inside @layer components so Tailwind utilities (e.g. md:hidden) override cleanly */
+@layer components {
+.nb-card {
+  background-color: #ffffff;
+  border: 2px solid #141413;
+  box-shadow: 5px 5px 0px #141413;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nb-card-lg {
+  border: 2.5px solid #141413;
+  box-shadow: 7px 7px 0px #141413;
+}
+
+.nb-card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #141413;
+}
+
+.nb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 2px solid #141413;
+  box-shadow: 2px 2px 0px #141413;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.nb-pill-hover:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #141413;
+}
+
+.nb-pill-hover:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #141413;
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 2px solid #141413;
+  box-shadow: 3px 3px 0px #141413;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 1.35rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.nb-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #141413;
+}
+
+.nb-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #141413;
+}
+}
+
+/* Masking Tape Sticker */
+.nb-tape {
+  position: absolute;
+  width: 78px;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(254, 240, 138, 0.88) 0%, rgba(250, 224, 120, 0.78) 100%);
+  border-left: 1px dashed rgba(20, 20, 19, 0.25);
+  border-right: 1px dashed rgba(20, 20, 19, 0.25);
+  box-shadow: 0 2px 5px rgba(20, 20, 19, 0.12);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Marquee Ticker */
+@keyframes nbTicker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.nb-ticker-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  white-space: nowrap;
+  animation: nbTicker 34s linear infinite;
+}
+
+.nb-ticker-wrap:hover .nb-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Typewriter Cursor */
+@keyframes nbBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.nb-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  background-color: #141413;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  animation: nbBlink 0.9s steps(1) infinite;
+}
+
+/* 3D Bookshelf */
+.nb-shelf-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 18px 10px 0;
+}
+
+.nb-book-spine {
+  position: relative;
+  flex: 0 0 auto;
+  width: 58px;
+  border-radius: 6px 6px 2px 2px;
+  border: 2px solid #141413;
+  overflow: hidden;
+  background: #141413;
+  box-shadow: 3px 0px 0px rgba(20, 20, 19, 0.22);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+  cursor: pointer;
+}
+
+.nb-book-spine img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nb-book-spine:hover,
+.nb-book-spine.is-active {
+  transform: translateY(-18px) rotate(-1.5deg);
+  box-shadow: 5px 5px 0px #141413;
+  z-index: 10;
+}
+
+.nb-shelf-plank {
+  height: 16px;
+  border-radius: 6px;
+  background: #E8D5B7;
+  border: 2px solid #141413;
+  box-shadow: 4px 4px 0px #141413;
+}
+
+/* GitHub Contribution Calendar */
+.nb-gh-wrap {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.nb-gh-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  gap: 4px;
+  padding-top: 22px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #4A4455;
+  align-items: center;
+}
+
+.nb-gh-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 4px;
+  align-items: start;
+}
+
+.nb-gh-col {
+  display: grid;
+  grid-template-rows: 18px repeat(7, 13px);
+  gap: 4px;
+}
+
+.nb-gh-month {
+  font-size: 10px;
+  font-weight: 800;
+  color: #141413;
+  white-space: nowrap;
+  line-height: 18px;
+}
+
+.nb-gh-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(20, 20, 19, 0.14);
+}
+
+.nb-gh-l0 { background: #F1ECE1; }
+.nb-gh-l1 { background: #BBF7D0; }
+.nb-gh-l2 { background: #4ADE80; }
+.nb-gh-l3 { background: #16A34A; }
+.nb-gh-l4 { background: #14532D; }
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-ticker-track { animation: none; }
+  .nb-cursor { animation: none; }
+}

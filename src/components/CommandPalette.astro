@@ -1,0 +1,77 @@
+---
+const items = [
+  { label: 'Home Cover', tag: 'PAGE', href: '/', kw: 'home hero cover start' },
+  { label: 'Journey — The Scroll Story', tag: 'PAGE', href: '/journey', kw: 'journey timeline story 2020 2024 2026' },
+  { label: 'Work — Companies & Internships', tag: 'PAGE', href: '/work', kw: 'work companies brandex sanna epic minds' },
+  { label: 'Initiatives & Classroom Impact', tag: 'PAGE', href: '/initiatives', kw: 'initiatives geniusphere code club varsity literacy' },
+  { label: 'Notes & Reflections', tag: 'PAGE', href: '/notes', kw: 'notes essays blog writing' },
+  { label: 'Media & Workshop Archive', tag: 'PAGE', href: '/moments', kw: 'media photos reels gallery' },
+  { label: 'Now — Live 2026 Log', tag: 'PAGE', href: '/now', kw: 'now status live building studying' },
+  { label: 'About, Certificates & GitHub', tag: 'PAGE', href: '/about', kw: 'about certificates internships pesu kle bookshelf github' },
+  { label: 'Brandex Deep Dive', tag: 'VENTURE', href: '/brandex', kw: 'brandex ceo studio crm itinerary' },
+  { label: 'Geniusphere Deep Dive', tag: 'VENTURE', href: '/geniusphere', kw: 'geniusphere founder ai unplugged cs' },
+  { label: 'Zerodha Varsity Tribe', tag: 'VENTURE', href: '/zerodha', kw: 'zerodha varsity tribe finlit upi' },
+];
+---
+<div id="nb-cmd-modal" class="hidden fixed inset-0 z-[100] bg-[#141413]/40 backdrop-blur-xs flex items-start justify-center pt-24 px-4">
+  <div class="w-full max-w-lg rounded-2xl bg-white border-2 border-[#141413] shadow-[8px_8px_0px_#141413] overflow-hidden">
+    <div class="px-4 py-3 border-b-2 border-[#141413] bg-[#FEF08A] flex items-center gap-3">
+      <span class="text-xs font-extrabold text-[#141413]">⌘K</span>
+      <input id="nb-cmd-input" type="text" placeholder="Jump to any page or venture..." class="w-full bg-transparent text-sm font-semibold text-[#141413] placeholder:text-[#141413]/60 focus:outline-none"/>
+      <button id="nb-cmd-close" type="button" class="rounded-md bg-white border-2 border-[#141413] px-2 py-0.5 text-[10px] font-extrabold text-[#141413] cursor-pointer">ESC</button>
+    </div>
+    <div id="nb-cmd-list" class="p-2 max-h-80 overflow-y-auto space-y-1">
+      {items.map((it) => (
+        <a href={it.href} data-kw={it.kw} class="nb-cmd-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A] transition-colors">
+          <span>{it.label}</span>
+          <span class="rounded-full border border-[#141413] bg-white px-2 py-0.5 text-[10px] font-extrabold">{it.tag}</span>
+        </a>
+      ))}
+      <button id="nb-cmd-copy" type="button" data-kw="copy email contact pavankumar brandex" class="nb-cmd-item w-full text-left flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#BBF7D0] transition-colors cursor-pointer">
+        <span>Copy Email (pavankumar@brandex.co.in)</span>
+        <span class="rounded-full border border-[#141413] bg-white px-2 py-0.5 text-[10px] font-extrabold">ACTION</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('nb-cmd-modal');
+    const input = document.getElementById('nb-cmd-input');
+    const openBtn = document.getElementById('nb-cmd-btn');
+    const closeBtn = document.getElementById('nb-cmd-close');
+    const items = Array.from(document.querySelectorAll('#nb-cmd-list .nb-cmd-item'));
+    const setOpen = (show) => {
+      if (!modal) return;
+      modal.classList.toggle('hidden', !show);
+      if (show && input) {
+        input.value = '';
+        items.forEach((el) => { el.style.display = ''; });
+        setTimeout(() => input.focus(), 20);
+      }
+    };
+    openBtn?.addEventListener('click', () => setOpen(true));
+    closeBtn?.addEventListener('click', () => setOpen(false));
+    modal?.addEventListener('click', (e) => { if (e.target === modal) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setOpen(modal?.classList.contains('hidden'));
+      } else if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    });
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach((el) => {
+        const hay = (el.textContent + ' ' + (el.getAttribute('data-kw') || '')).toLowerCase();
+        el.style.display = !q || hay.includes(q) ? '' : 'none';
+      });
+    });
+    document.getElementById('nb-cmd-copy')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText('pavankumar@brandex.co.in');
+      setOpen(false);
+    });
+  })();
+</script>

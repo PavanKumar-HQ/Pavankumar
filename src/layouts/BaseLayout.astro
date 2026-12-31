@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import LofiAudioWidget from '../components/LofiAudioWidget.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: 'home' | 'journey' | 'work' | 'initiatives' | 'notes' | 'media' | 'now' | 'about';
+}
+
+const {
+  title,
+  description = 'Pavan Kumar S. — Co-Founder & CEO at Brandex, Founder of Geniusphere, Zerodha Varsity Tribe Founding Member, and MCA student at PES University, Bengaluru.',
+  active = 'home',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/bridge-the-gap.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#FAF6ED] text-[#141413] min-h-screen flex flex-col">
+    <!-- Top Neo-Brutalist Reading Progress Bar -->
+    <div aria-hidden="true" class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
+      <div id="nb-scroll-bar" class="h-full w-0 bg-[#FBBF24] border-r-2 border-[#141413] transition-[width] duration-75"></div>
+    </div>
+    <Navbar active={active} />
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+    <Footer />
+    <CommandPalette />
+    <LofiAudioWidget />
+    <script is:inline>
+      (function () {
+        const bar = document.getElementById('nb-scroll-bar');
+        if (!bar) return;
+        const update = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+          bar.style.width = pct.toFixed(1) + '%';
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+---
+// Compact Neo-Brutalist Lofi Atmosphere Widget (never blocks content)
+---
+<div class="fixed bottom-4 right-4 z-40">
+  <button
+    id="lofi-toggle-btn"
+    type="button"
+    class="bg-[#FBBF24] text-[#141413] text-[11px] font-extrabold tracking-wider uppercase px-3 py-2 sm:px-3.5 sm:py-2 rounded-full border-2 border-[#141413] shadow-[3px_3px_0px_#141413] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#141413] active:translate-y-0.5 active:shadow-[1px_1px_0px_#141413] flex items-center gap-2 cursor-pointer transition-all select-none"
+    aria-label="Toggle Lofi Atmosphere Audio"
+    title="Toggle Lofi Background Audio"
+  >
+    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <span id="lofi-status-text" class="hidden sm:inline">Lofi Off</span>
+    <span id="lofi-status-icon" class="flex items-center">
+      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+    </span>
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    let isPlaying = false;
+    let audioCtx = null;
+    let timerId = null;
+    const chords = [
+      [155.56, 196.00, 233.08, 293.66],
+      [130.81, 155.56, 196.00, 233.08],
+      [174.61, 207.65, 261.63, 311.13],
+      [116.54, 146.83, 174.61, 207.65]
+    ];
+    let chordIndex = 0;
+
+    function playWarmChord(ctx) {
+      if (!isPlaying) return;
+      const now = ctx.currentTime;
+      const chord = chords[chordIndex];
+      chordIndex = (chordIndex + 1) % chords.length;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(650, now);
+      filter.Q.setValueAtTime(1.2, now);
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.001, now);
+      masterGain.gain.exponentialRampToValueAtTime(0.08, now + 0.4);
+      masterGain.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+      chord.forEach((freq) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.detune.setValueAtTime((Math.random() - 0.5) * 12, now);
+        const voiceGain = ctx.createGain();
+        voiceGain.gain.setValueAtTime(0.25 / chord.length, now);
+        osc.connect(voiceGain);
+        voiceGain.connect(filter);
+        osc.start(now);
+        osc.stop(now + 3.9);
+      });
+      filter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+    }
+
+    const btn = document.getElementById('lofi-toggle-btn');
+    const text = document.getElementById('lofi-status-text');
+    const icon = document.getElementById('lofi-status-icon');
+
+    btn?.addEventListener('click', () => {
+      if (!isPlaying) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx && AC) audioCtx = new AC();
+        if (audioCtx?.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        if (audioCtx) {
+          playWarmChord(audioCtx);
+          timerId = window.setInterval(() => { if (audioCtx && isPlaying) playWarmChord(audioCtx); }, 4000);
+        }
+        if (text) text.textContent = 'Lofi On';
+        btn.classList.remove('bg-[#FBBF24]');
+        btn.classList.add('bg-[#BBF7D0]');
+        if (icon) icon.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      } else {
+        isPlaying = false;
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+        if (audioCtx?.state === 'running') audioCtx.suspend();
+        if (text) text.textContent = 'Lofi Off';
+        btn.classList.remove('bg-[#BBF7D0]');
+        btn.classList.add('bg-[#FBBF24]');
+        if (icon) icon.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+      }
+    });
+  })();
+</script>

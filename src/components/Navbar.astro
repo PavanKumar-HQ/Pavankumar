@@ -1,0 +1,99 @@
+---
+interface Props {
+  active?: 'home' | 'journey' | 'work' | 'initiatives' | 'notes' | 'media' | 'now' | 'about';
+}
+const { active = 'home' } = Astro.props;
+const navItem = (isActive: boolean) =>
+  isActive
+    ? 'px-3.5 py-1.5 rounded-full bg-[#FBBF24] border-2 border-[#141413] text-[11px] font-extrabold tracking-wider text-[#141413] uppercase whitespace-nowrap'
+    : 'px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-[#141413] hover:bg-[#FAF6ED] uppercase whitespace-nowrap transition-colors';
+---
+<header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+    <!-- Identity Pill -->
+    <a href="/" class="pointer-events-auto nb-pill nb-pill-hover bg-white px-3 py-1.5 shrink-0">
+      <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#FBBF24] border-2 border-[#141413] text-[11px] font-extrabold text-[#141413]">PK</span>
+      <span class="font-bold text-xs tracking-wide text-[#141413] pr-1 whitespace-nowrap">Pavan Kumar S.</span>
+    </a>
+
+    <!-- Clean 5-Link Center Pill -->
+    <nav aria-label="Primary" class="pointer-events-auto hidden md:flex items-center gap-1 rounded-full bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] px-2 py-1.5 relative">
+      <a class={navItem(active === 'home')} href="/">Home</a>
+      <div class="relative">
+        <button id="nb-work-btn" type="button" aria-expanded="false" class={navItem(active === 'work' || active === 'initiatives' || active === 'journey') + ' inline-flex items-center gap-1 cursor-pointer'}>
+          <span>Work</span>
+          <span class="text-[9px]">▾</span>
+        </button>
+        <div id="nb-work-panel" class="hidden absolute left-1/2 -translate-x-1/2 top-12 w-[480px] max-w-[92vw] rounded-2xl bg-white border-2 border-[#141413] shadow-[6px_6px_0px_#141413] p-4 z-50">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-[#141413]/15">
+            <span class="text-[11px] font-extrabold tracking-wider uppercase text-[#141413]">Ventures &amp; Initiatives</span>
+            <a href="/work" class="text-xs font-extrabold text-[#141413] hover:underline">All Work →</a>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <a href="/brandex" class="rounded-xl border-2 border-[#141413] bg-[#BAE6FD] p-3 hover:-translate-y-0.5 transition-transform">
+              <p class="text-xs font-extrabold uppercase text-[#141413]">Brandex</p>
+              <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">Co-Founder &amp; CEO</p>
+            </a>
+            <a href="/geniusphere" class="rounded-xl border-2 border-[#141413] bg-[#FEF08A] p-3 hover:-translate-y-0.5 transition-transform">
+              <p class="text-xs font-extrabold uppercase text-[#141413]">Geniusphere</p>
+              <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">Founder &amp; MD</p>
+            </a>
+            <a href="/zerodha" class="rounded-xl border-2 border-[#141413] bg-[#BBF7D0] p-3 hover:-translate-y-0.5 transition-transform">
+              <p class="text-xs font-extrabold uppercase text-[#141413]">Varsity Tribe</p>
+              <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">Founding Member</p>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class={navItem(active === 'notes')} href="/notes">Notes</a>
+      <a class={navItem(active === 'media')} href="/moments">Media</a>
+      <a class={navItem(active === 'about')} href="/about">About</a>
+    </nav>
+
+    <!-- Right Utilities -->
+    <div class="pointer-events-auto flex items-center gap-2 shrink-0">
+      <button id="nb-cmd-btn" type="button" class="nb-pill nb-pill-hover hidden sm:inline-flex bg-white px-3 py-1.5 text-xs font-extrabold text-[#141413] cursor-pointer">
+        <span>⌘K</span>
+      </button>
+      <a href="/#contact" class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold tracking-wider uppercase text-[#141413]">
+        Connect
+      </a>
+      <button id="nb-mob-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="nb-pill nb-pill-hover md:hidden inline-flex items-center justify-center w-9 h-9 bg-white text-[#141413] cursor-pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="nb-mob-menu" class="hidden md:hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm rounded-2xl bg-white border-2 border-[#141413] shadow-[6px_6px_0px_#141413] p-3 space-y-1.5">
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/">Home</a>
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/work">Work &amp; Ventures</a>
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/notes">Notes &amp; Blogs</a>
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/moments">Media Archive</a>
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] bg-[#FBBF24] border-2 border-[#141413]" href="/about">About &amp; Certificates</a>
+</div>
+
+<script is:inline>
+  (function () {
+    const wb = document.getElementById('nb-work-btn');
+    const wp = document.getElementById('nb-work-panel');
+    wb?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = wp?.classList.toggle('hidden') === false;
+      wb.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (wp && !wp.classList.contains('hidden') && !wp.contains(e.target) && e.target !== wb) {
+        wp.classList.add('hidden');
+        wb?.setAttribute('aria-expanded', 'false');
+      }
+    });
+    const mb = document.getElementById('nb-mob-btn');
+    const mm = document.getElementById('nb-mob-menu');
+    mb?.addEventListener('click', () => {
+      const hidden = mm?.classList.toggle('hidden');
+      mb.setAttribute('aria-expanded', String(!hidden));
+    });
+  })();
+</script>
