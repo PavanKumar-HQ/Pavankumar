@@ -471,32 +471,49 @@ const featuredMoments = MOMENTS.slice(0, 4);
     </div>
   </section>
 
-  <!-- 12. QUOTES & PUBLIC WISDOM CAROUSEL -->
+  <!-- 12. QUOTES & REFLECTIONS CAROUSEL -->
   <section id="quotes" class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 py-14 md:py-16 space-y-6">
-    <div>
-      <h2 class="font-serif text-3xl sm:text-[42px] font-semibold tracking-[-0.025em] text-[#141413]">Quotes &amp; Reflections</h2>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-[42px] font-semibold tracking-[-0.025em] text-[#141413]">Quotes &amp; Reflections</h2>
+        <p class="text-sm text-[#4A4455] mt-1">Principles on clarity, compounding, and building things that last.</p>
+      </div>
     </div>
 
-    <div class="nb-card nb-card-lg relative rounded-3xl bg-[#FEF08A] p-7 sm:p-10">
+    <div id="nb-quote-card" class={`nb-card nb-card-lg relative rounded-3xl ${QUOTES[0].bg} p-7 sm:p-11 overflow-hidden transition-colors duration-300`}>
       <span class="nb-tape -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"></span>
-      <p id="nb-quote-counter" class="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#141413] pb-3 border-b-2 border-[#141413]/20">
-        ❝ Quote 1 of {QUOTES.length}
-      </p>
-      <blockquote id="nb-quote-text" class="font-serif mt-6 text-xl sm:text-3xl font-medium text-[#141413] leading-snug">
+      <span aria-hidden="true" class="font-serif pointer-events-none select-none absolute -top-4 right-6 text-[9rem] sm:text-[12rem] leading-none text-[#141413]/10">&rdquo;</span>
+
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-[#141413]/15">
+        <span id="nb-quote-tag" class="rounded-full bg-white border-2 border-[#141413] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#141413]">
+          {QUOTES[0].tag}
+        </span>
+        <span id="nb-quote-counter" class="text-[11px] font-extrabold tracking-[0.14em] uppercase text-[#141413]/75">
+          01 / 0{QUOTES.length}
+        </span>
+      </div>
+
+      <blockquote id="nb-quote-text" class="relative z-10 font-serif mt-7 text-2xl sm:text-4xl font-medium text-[#141413] leading-[1.22] max-w-4xl">
         &ldquo;{QUOTES[0].text}&rdquo;
       </blockquote>
-      <p id="nb-quote-attr" class="mt-4 text-xs font-bold text-[#4A4455]">
+      <p id="nb-quote-attr" class="relative z-10 mt-5 text-xs sm:text-sm font-bold text-[#141413]/80">
         — {QUOTES[0].attr}
       </p>
-      <div class="mt-6 pt-5 border-t-2 border-[#141413]/15 flex flex-wrap items-center justify-between gap-4">
+
+      <div class="relative z-10 mt-7 pt-5 border-t-2 border-[#141413]/15 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-2" id="nb-quote-dots">
           {QUOTES.map((_, idx) => (
-            <span class={idx === 0 ? 'h-2.5 w-6 rounded-full bg-[#141413] transition-all' : 'h-2.5 w-2.5 rounded-full border-2 border-[#141413] bg-white transition-all'}></span>
+            <button
+              type="button"
+              aria-label={`Show quote ${idx + 1}`}
+              data-qidx={idx}
+              class={`nb-quote-dot cursor-pointer transition-all ${idx === 0 ? 'h-2.5 w-7 rounded-full bg-[#141413]' : 'h-2.5 w-2.5 rounded-full border-2 border-[#141413] bg-white'}`}
+            ></button>
           ))}
         </div>
         <div class="flex items-center gap-2.5">
           <button id="nb-quote-prev" type="button" class="nb-pill nb-pill-hover bg-white px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#141413] cursor-pointer">&lt; Prev</button>
-          <button id="nb-quote-next" type="button" class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#141413] cursor-pointer">Next &gt;</button>
+          <button id="nb-quote-next" type="button" class="nb-pill nb-pill-hover bg-[#141413] text-[#FAF6ED] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider cursor-pointer">Next &gt;</button>
         </div>
       </div>
     </div>
@@ -684,21 +701,35 @@ const featuredMoments = MOMENTS.slice(0, 4);
 
       // 6. Quotes Carousel
       let qi = 0;
+      const qCard = document.getElementById('nb-quote-card');
+      const qTag = document.getElementById('nb-quote-tag');
       const qCounter = document.getElementById('nb-quote-counter');
       const qText = document.getElementById('nb-quote-text');
       const qAttr = document.getElementById('nb-quote-attr');
-      const qDots = Array.from(document.querySelectorAll('#nb-quote-dots span'));
+      const qDots = Array.from(document.querySelectorAll('.nb-quote-dot'));
+      const qBgs = ['bg-[#FEF08A]', 'bg-[#BAE6FD]', 'bg-[#BBF7D0]', 'bg-[#DDD6FE]', 'bg-[#FECDD3]', 'bg-[#FFF8EA]'];
       const renderQuote = () => {
         const q = QUOTES[qi];
-        if (qCounter) qCounter.textContent = `❝ Quote ${qi + 1} of ${QUOTES.length}`;
+        if (qCard) {
+          qBgs.forEach((c) => qCard.classList.remove(c));
+          qCard.classList.add(q.bg || 'bg-[#FEF08A]');
+        }
+        if (qTag) qTag.textContent = q.tag || 'Reflection';
+        if (qCounter) qCounter.textContent = `0${qi + 1} / 0${QUOTES.length}`;
         if (qText) qText.textContent = `“${q.text}”`;
         if (qAttr) qAttr.textContent = `— ${q.attr}`;
         qDots.forEach((d, idx) => {
           d.className = idx === qi
-            ? 'h-2.5 w-6 rounded-full bg-[#141413] transition-all'
-            : 'h-2.5 w-2.5 rounded-full border-2 border-[#141413] bg-white transition-all';
+            ? 'nb-quote-dot cursor-pointer transition-all h-2.5 w-7 rounded-full bg-[#141413]'
+            : 'nb-quote-dot cursor-pointer transition-all h-2.5 w-2.5 rounded-full border-2 border-[#141413] bg-white';
         });
       };
+      qDots.forEach((d) => {
+        d.addEventListener('click', () => {
+          qi = Number(d.getAttribute('data-qidx') || '0');
+          renderQuote();
+        });
+      });
       document.getElementById('nb-quote-prev')?.addEventListener('click', () => { qi = (qi - 1 + QUOTES.length) % QUOTES.length; renderQuote(); });
       document.getElementById('nb-quote-next')?.addEventListener('click', () => { qi = (qi + 1) % QUOTES.length; renderQuote(); });
 

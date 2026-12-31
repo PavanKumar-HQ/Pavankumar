@@ -516,20 +516,40 @@ export const BOOKS = [
 
 export const QUOTES = [
   {
-    text: 'I enjoy making complex ideas easier to understand and helping people connect what they learn with real life.',
+    tag: 'Clarity',
+    bg: 'bg-[#FEF08A]',
+    text: 'If you cannot explain a complex idea simply in a classroom, you do not understand it well enough yet.',
+    attr: 'Pavan Kumar S. • Geniusphere & Classroom Notes',
+  },
+  {
+    tag: 'Execution',
+    bg: 'bg-[#BAE6FD]',
+    text: 'Boring reliability in production beats flashy one-shot demos every single day of the week.',
+    attr: 'Pavan Kumar S. • Brandex Engineering Notes',
+  },
+  {
+    tag: 'Compounding',
+    bg: 'bg-[#BBF7D0]',
+    text: 'The first rule of compounding is to never interrupt it unnecessarily — in capital, in code, or in daily learning.',
+    attr: 'Charlie Munger • Poor Charlie’s Almanack',
+  },
+  {
+    tag: 'Education',
+    bg: 'bg-[#DDD6FE]',
+    text: 'The biggest shift happens the moment you close the slide deck and hand students a real challenge.',
+    attr: 'Pavan Kumar S. • Unplugged CS Workshops',
+  },
+  {
+    tag: 'Craft',
+    bg: 'bg-[#FECDD3]',
+    text: 'Spend each day trying to be a little wiser than you were when you woke up.',
+    attr: 'Charlie Munger • Lifelong Learning',
+  },
+  {
+    tag: 'Purpose',
+    bg: 'bg-[#FFF8EA]',
+    text: 'Technology only matters when it leaves the screen and helps real people solve everyday problems.',
     attr: 'Pavan Kumar S. • Bengaluru',
-  },
-  {
-    text: 'Boring reliability in production beats flashy one-shot AI demos every single day of the week.',
-    attr: 'Pavan Kumar S. • Brandex Notes',
-  },
-  {
-    text: 'The biggest shift happened the moment we closed the slide deck and handed students a real challenge.',
-    attr: 'Pavan Kumar S. • Geniusphere Classroom Notes',
-  },
-  {
-    text: 'Compounding works the same way in code, classrooms, and capital: small daily systems outlast big bursts.',
-    attr: 'Pavan Kumar S. • Zerodha Varsity Tribe',
   },
 ];
 
