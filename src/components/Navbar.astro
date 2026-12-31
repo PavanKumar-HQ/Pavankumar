@@ -19,17 +19,17 @@ const navItem = (isActive: boolean) =>
     <!-- Clean 5-Link Center Pill -->
     <nav aria-label="Primary" class="pointer-events-auto hidden md:flex items-center gap-1 rounded-full bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] px-2 py-1.5 relative">
       <a class={navItem(active === 'home')} href="/">Home</a>
-      <div class="relative">
+      <div class="relative" id="nb-work-wrap">
         <button id="nb-work-btn" type="button" aria-expanded="false" class={navItem(active === 'work' || active === 'initiatives' || active === 'journey') + ' inline-flex items-center gap-1 cursor-pointer'}>
           <span>Work</span>
           <span class="text-[9px]">▾</span>
         </button>
-        <div id="nb-work-panel" class="hidden absolute left-1/2 -translate-x-1/2 top-12 w-[480px] max-w-[92vw] rounded-2xl bg-white border-2 border-[#141413] shadow-[6px_6px_0px_#141413] p-4 z-50">
+        <div id="nb-work-panel" class="hidden absolute left-1/2 -translate-x-1/2 top-11 w-[560px] max-w-[92vw] rounded-2xl bg-white border-2 border-[#141413] shadow-[6px_6px_0px_#141413] p-4 z-50">
           <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-[#141413]/15">
-            <span class="text-[11px] font-extrabold tracking-wider uppercase text-[#141413]">Ventures &amp; Initiatives</span>
+            <span class="text-[11px] font-extrabold tracking-wider uppercase text-[#141413]">Ventures, Internships &amp; Programs</span>
             <a href="/work" class="text-xs font-extrabold text-[#141413] hover:underline">All Work →</a>
           </div>
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3">
             <a href="/brandex" class="rounded-xl border-2 border-[#141413] bg-[#BAE6FD] p-3 hover:-translate-y-0.5 transition-transform">
               <p class="text-xs font-extrabold uppercase text-[#141413]">Brandex</p>
               <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">Co-Founder &amp; CEO</p>
@@ -42,6 +42,22 @@ const navItem = (isActive: boolean) =>
               <p class="text-xs font-extrabold uppercase text-[#141413]">Varsity Tribe</p>
               <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">Founding Member</p>
             </a>
+            <a href="/work#sanna" class="rounded-xl border-2 border-[#141413] bg-[#DDD6FE] p-3 hover:-translate-y-0.5 transition-transform">
+              <p class="text-xs font-extrabold uppercase text-[#141413]">Sanna Innovations</p>
+              <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">AI Research Intern</p>
+            </a>
+            <a href="/work#epicminds" class="rounded-xl border-2 border-[#141413] bg-[#FECDD3] p-3 hover:-translate-y-0.5 transition-transform">
+              <p class="text-xs font-extrabold uppercase text-[#141413]">Epicminds IT</p>
+              <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">AIML Intern</p>
+            </a>
+            <a href="/initiatives" class="rounded-xl border-2 border-[#141413] bg-[#FFF8EA] p-3 hover:-translate-y-0.5 transition-transform">
+              <p class="text-xs font-extrabold uppercase text-[#141413]">Initiatives</p>
+              <p class="text-[11px] font-medium text-[#141413]/80 mt-0.5">Labs &amp; Outreach</p>
+            </a>
+          </div>
+          <div class="rounded-xl border-2 border-[#141413] bg-[#FAF6ED] px-3.5 py-2 flex items-center justify-between text-xs font-bold text-[#141413]">
+            <a href="/journey" class="hover:underline">Full Timeline &amp; Story →</a>
+            <a href="/now" class="hover:underline">What I&apos;m Doing Now →</a>
           </div>
         </div>
       </div>
@@ -69,6 +85,8 @@ const navItem = (isActive: boolean) =>
 <div id="nb-mob-menu" class="hidden md:hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm rounded-2xl bg-white border-2 border-[#141413] shadow-[6px_6px_0px_#141413] p-3 space-y-1.5">
   <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/">Home</a>
   <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/work">Work &amp; Ventures</a>
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/initiatives">Initiatives &amp; Labs</a>
+  <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/journey">Journey Timeline</a>
   <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/notes">Notes &amp; Blogs</a>
   <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] hover:bg-[#FEF08A]" href="/moments">Media Archive</a>
   <a class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#141413] bg-[#FBBF24] border-2 border-[#141413]" href="/about">About &amp; Certificates</a>
@@ -76,19 +94,36 @@ const navItem = (isActive: boolean) =>
 
 <script is:inline>
   (function () {
+    const wrap = document.getElementById('nb-work-wrap');
     const wb = document.getElementById('nb-work-btn');
     const wp = document.getElementById('nb-work-panel');
+    let closeTimer = null;
+
+    const showPanel = () => {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      wp?.classList.remove('hidden');
+      wb?.setAttribute('aria-expanded', 'true');
+    };
+    const hidePanel = () => {
+      wp?.classList.add('hidden');
+      wb?.setAttribute('aria-expanded', 'false');
+    };
+
+    wrap?.addEventListener('mouseenter', showPanel);
+    wrap?.addEventListener('mouseleave', () => {
+      closeTimer = window.setTimeout(hidePanel, 150);
+    });
     wb?.addEventListener('click', (e) => {
       e.stopPropagation();
-      const open = wp?.classList.toggle('hidden') === false;
-      wb.setAttribute('aria-expanded', String(open));
+      if (wp?.classList.contains('hidden')) showPanel();
+      else hidePanel();
     });
     document.addEventListener('click', (e) => {
-      if (wp && !wp.classList.contains('hidden') && !wp.contains(e.target) && e.target !== wb) {
-        wp.classList.add('hidden');
-        wb?.setAttribute('aria-expanded', 'false');
+      if (wp && !wp.classList.contains('hidden') && !wrap?.contains(e.target)) {
+        hidePanel();
       }
     });
+
     const mb = document.getElementById('nb-mob-btn');
     const mm = document.getElementById('nb-mob-menu');
     mb?.addEventListener('click', () => {
