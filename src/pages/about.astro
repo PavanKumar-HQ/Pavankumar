@@ -59,63 +59,69 @@ import {
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {EDUCATION.map((ed) => (
-          <div class="nb-card rounded-2xl p-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class={`h-11 w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
+          <div class="nb-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class={`h-12 w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
                 <img src={ed.logo} alt={ed.school} class="h-full w-full object-contain" />
               </div>
-              <div class="min-w-0">
-                <h3 class="text-sm sm:text-base font-bold text-[#141413] truncate">{ed.school}</h3>
-                <p class="text-xs text-[#4A4455] truncate">{ed.degree}</p>
-              </div>
+              <span class={`rounded-full border border-[#141413] ${ed.accent} px-3 py-0.5 text-[11px] font-extrabold text-[#141413] shrink-0`}>{ed.period}</span>
             </div>
-            <span class="rounded-full border border-[#141413] bg-[#FAF6ED] px-2.5 py-0.5 text-[11px] font-bold text-[#141413] shrink-0">{ed.period}</span>
+            <div>
+              <h3 class="text-base font-bold text-[#141413] leading-snug">{ed.school}</h3>
+              <p class="text-xs sm:text-sm text-[#4A4455] mt-1 leading-snug">{ed.degree}</p>
+            </div>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- 3. CERTIFICATES -->
+    <!-- 3. CERTIFICATES (3-Column Framed Gallery — Distinct from Education & Internships) -->
     <section id="certificates" class="space-y-4">
-      <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Certificates</h2>
         <span class="text-xs font-bold text-[#4A4455]">Tap any certificate to inspect</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {CERTIFICATES.map((c) => (
-          <div class="nb-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
-            <button type="button" class="nb-cert-open flex items-center gap-3 min-w-0 text-left cursor-pointer group" data-csrc={c.image} data-ctitle={c.title} data-curl={c.url}>
-              <img src={c.image} alt={c.title} loading="lazy" class="w-16 h-11 rounded-lg object-cover object-top border-2 border-[#141413] shrink-0" />
-              <div class="min-w-0">
-                <p class="text-xs sm:text-sm font-bold text-[#141413] truncate group-hover:underline">{c.title}</p>
-                <p class="text-[11px] text-[#4A4455] truncate">{c.issuer} · {c.meta}</p>
+          <div class="nb-card nb-card-hover rounded-2xl p-3 flex flex-col justify-between gap-3 bg-[#FFF8EA]">
+            <button type="button" class="nb-cert-open text-left cursor-pointer group space-y-3" data-csrc={c.image} data-ctitle={c.title} data-curl={c.url}>
+              <div class="aspect-[16/10] w-full rounded-xl overflow-hidden border-2 border-[#141413] bg-white">
+                <img src={c.image} alt={c.title} loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="px-1">
+                <p class="text-sm font-bold text-[#141413] leading-snug group-hover:underline">{c.title}</p>
+                <p class="text-[11px] font-medium text-[#4A4455] mt-1">{c.issuer} · {c.meta}</p>
               </div>
             </button>
-            <a href={c.url} target="_blank" rel="noopener noreferrer" class="nb-pill nb-pill-hover bg-[#FEF08A] px-3 py-1.5 text-[11px] font-extrabold text-[#141413] shrink-0">Verify ↗</a>
+            <div class="px-1 pt-2 border-t border-[#141413]/15 flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Verified</span>
+              <a href={c.url} target="_blank" rel="noopener noreferrer" class="nb-pill nb-pill-hover bg-[#FEF08A] px-3 py-1 text-[11px] font-extrabold text-[#141413]">Verify ↗</a>
+            </div>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- 4. INTERNSHIPS -->
+    <!-- 4. INTERNSHIPS (Clean Full-Width Header + Body Layout) -->
     <section id="internships" class="space-y-4">
       <div class="flex items-center justify-between gap-4">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Internships</h2>
         <a href="/work" class="text-xs font-extrabold text-[#141413] hover:underline">View spreads →</a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         {INTERNSHIPS.map((it) => (
-          <a href={`/work#${it.id}`} class={`nb-card nb-card-hover rounded-2xl ${it.bg} p-5 flex items-center justify-between gap-3`}>
-            <div class="flex items-center gap-3.5">
-              <div class="bg-white border-2 border-[#141413] rounded-xl px-2.5 py-1.5 shrink-0">
+          <a href={`/work#${it.id}`} class={`nb-card nb-card-hover rounded-3xl ${it.bg} p-6 flex flex-col justify-between gap-4`}>
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-[#141413]/15">
+              <div class="bg-white border-2 border-[#141413] rounded-xl px-3 py-1.5 inline-flex items-center justify-center shrink-0">
                 <img src={it.logo} alt={it.company} class="h-6 w-auto object-contain" />
               </div>
-              <div>
-                <p class="text-sm font-extrabold text-[#141413]">{it.role} · {it.company}</p>
-                <p class="text-xs text-[#141413]/80 mt-0.5">{it.summary}</p>
-              </div>
+              <span class="rounded-full bg-white border-2 border-[#141413] px-3 py-1 text-[11px] font-extrabold text-[#141413] shrink-0">{it.period}</span>
             </div>
-            <span class="rounded-full bg-white border border-[#141413] px-2.5 py-0.5 text-[11px] font-bold text-[#141413] shrink-0">{it.period}</span>
+            <div class="space-y-1.5">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#141413] leading-snug">{it.role}</h3>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#141413]/75">{it.company}</p>
+              <p class="text-xs sm:text-sm text-[#141413]/90 pt-1 leading-relaxed">{it.summary}</p>
+            </div>
           </a>
         ))}
       </div>
@@ -183,9 +189,13 @@ import {
       </div>
 
       <div class="nb-card rounded-3xl p-6 sm:p-8 space-y-6">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 pb-6 border-b-2 border-dashed border-[#141413]/20">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 pb-6 border-b-2 border-dashed border-[#141413]/20">
           <div>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Contributions</p>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">This month</p>
+            <p id="gh-month" class="text-2xl font-extrabold text-[#0F766E] mt-1 tabular-nums">—</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Last 12 mo</p>
             <p id="gh-total" class="text-2xl font-extrabold text-[#141413] mt-1 tabular-nums">—</p>
           </div>
           <div>
@@ -305,6 +315,14 @@ import {
         if (!days.length) return;
         const total = data.total ?? days.reduce((s, d) => s + (d.count || 0), 0);
         setText('gh-total', Number(total).toLocaleString());
+
+        const now = new Date();
+        const currentYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const latestYm = days[days.length - 1]?.date?.slice(0, 7) || currentYm;
+        const activeYm = days.some((d) => d.date?.startsWith(currentYm)) ? currentYm : latestYm;
+        const monthTotal = days.filter((d) => d.date?.startsWith(activeYm)).reduce((s, d) => s + (d.count || 0), 0);
+        setText('gh-month', Number(monthTotal).toLocaleString());
+
         let longest = 0, cur = 0, activeStreak = 0;
         for (const d of days) {
           if (d.count > 0) { cur++; if (cur > longest) longest = cur; } else cur = 0;
@@ -332,7 +350,11 @@ import {
           mLabel.className = 'nb-gh-month';
           if (firstReal) {
             const m = new Date(firstReal.date + 'T00:00:00').getMonth();
-            if (m !== prevMonth) { mLabel.textContent = MONTHS[m]; prevMonth = m; }
+            if (m !== prevMonth) {
+              mLabel.textContent = MONTHS[m];
+              if (firstReal.date.startsWith(activeYm)) mLabel.classList.add('text-[#0F766E]');
+              prevMonth = m;
+            }
           }
           col.appendChild(mLabel);
           for (let r = 0; r < 7; r++) {
@@ -341,7 +363,8 @@ import {
             if (!d) { cell.className = 'nb-gh-dot opacity-0'; }
             else {
               const lvl = d.count === 0 ? 0 : d.count <= 2 ? 1 : d.count <= 5 ? 2 : d.count <= 9 ? 3 : 4;
-              cell.className = `nb-gh-dot nb-gh-l${lvl}`;
+              const isCur = d.date.startsWith(activeYm);
+              cell.className = `nb-gh-dot nb-gh-l${lvl}${isCur ? ' ring-1 ring-[#141413]/45' : ''}`;
               cell.title = `${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`;
             }
             col.appendChild(cell);
