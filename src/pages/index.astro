@@ -210,18 +210,18 @@ const featuredMoments = MOMENTS.slice(0, 4);
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
       {EDUCATION.slice(0, 2).map((ed) => (
-        <div class="nb-card nb-card-hover rounded-2xl p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-4 min-w-0">
-              <div class={`h-14 w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-2 flex items-center justify-center shrink-0`}>
+        <div class="nb-card nb-card-hover rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class={`h-12 w-12 sm:h-14 sm:w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 sm:p-2 flex items-center justify-center shrink-0`}>
                 <img src={ed.logo} alt={ed.school} class="h-full w-full object-contain" />
               </div>
-              <div class="min-w-0">
-                <h3 class="text-base sm:text-lg font-bold text-[#141413]">{ed.school}</h3>
-                <p class="text-xs sm:text-sm text-[#4A4455] mt-0.5">{ed.degree}</p>
-              </div>
+              <span class={`rounded-full border border-[#141413] ${ed.accent} px-3 py-1 text-[11px] font-extrabold text-[#141413] whitespace-nowrap shrink-0`}>{ed.period}</span>
             </div>
-            <span class={`rounded-full border border-[#141413] ${ed.accent} px-3 py-1 text-[11px] font-extrabold text-[#141413] w-fit shrink-0`}>{ed.period}</span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-[#141413] leading-snug">{ed.school}</h3>
+              <p class="text-xs sm:text-sm text-[#4A4455] mt-1 leading-snug">{ed.degree}</p>
+            </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#141413]/10">
             <span class="text-xs font-medium text-[#4A4455]">{ed.detail}</span>
@@ -274,7 +274,7 @@ const featuredMoments = MOMENTS.slice(0, 4);
     </div>
   </section>
 
-  <!-- 8. MEDIA ARCHIVE (HORIZONTAL REELS MARQUEE) -->
+  <!-- 8. MEDIA ARCHIVE (ASYMMETRIC EDITORIAL SHOWCASE + REELS MARQUEE) -->
   <section id="media" class="py-14 md:py-20 space-y-8 overflow-hidden">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -283,17 +283,64 @@ const featuredMoments = MOMENTS.slice(0, 4);
         </h2>
         <p class="text-sm text-[#4A4455] mt-1">Workshops, campus meetups &amp; hackathon reels</p>
       </div>
-      <a href="/moments" class="nb-pill nb-pill-hover bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#141413] shrink-0">
+      <a href="/moments" class="nb-pill nb-pill-hover bg-[#141413] text-[#FAF6ED] px-4 py-2 text-xs font-extrabold uppercase tracking-wider shrink-0">
         View full archive →
       </a>
     </div>
 
+    <!-- Varied-Size Asymmetric Editorial Grid (1 Lead Feature + 2 Compact Side Cards) -->
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {featuredMoments[0] && (
+        <a href="/moments" class="lg:col-span-7 nb-card nb-card-hover group rounded-3xl p-4 sm:p-6 bg-[#FFF8EA] flex flex-col justify-between gap-4">
+          <div class="space-y-4">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
+              <img src={featuredMoments[0].src} alt={featuredMoments[0].title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async" />
+              <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${featuredMoments[0].bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{featuredMoments[0].tag}</span>
+            </div>
+            <div class="space-y-1.5 px-1">
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#141413] leading-snug group-hover:underline">{featuredMoments[0].title}</h3>
+              <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{featuredMoments[0].done}</p>
+            </div>
+          </div>
+          <div class="px-1 pt-3 border-t border-[#141413]/15 flex items-center justify-between gap-3">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Featured Session</span>
+            <span class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
+              Inspect Story →
+            </span>
+          </div>
+        </a>
+      )}
+
+      <div class="lg:col-span-5 flex flex-col gap-5 justify-between">
+        {featuredMoments.slice(1, 3).map((m) => (
+          <a href="/moments" class="nb-card nb-card-hover group rounded-3xl p-4 bg-white flex flex-col sm:flex-row gap-4 items-stretch flex-1">
+            <div class="relative sm:w-40 shrink-0 rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] sm:aspect-auto bg-[#FAF6ED]">
+              <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              <span class={`absolute top-2.5 left-2.5 rounded-full border border-[#141413] ${m.bg} px-2 py-0.5 text-[9px] font-extrabold uppercase text-[#141413]`}>{m.tag}</span>
+            </div>
+            <div class="flex flex-col justify-between gap-3 flex-1 min-w-0">
+              <div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h3>
+                <p class="text-xs text-[#4A4455] mt-1 line-clamp-2 leading-relaxed">{m.done}</p>
+              </div>
+              <div class="flex justify-end">
+                <span class="nb-pill nb-pill-hover bg-[#FAF6ED] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
+                  Inspect →
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Horizontal Reels Marquee -->
     <div class="relative w-full overflow-x-auto md:overflow-hidden py-2">
       <div class="nb-reel-track flex w-max gap-5 px-5 sm:px-8">
         {[...MOMENTS, ...MOMENTS].map((m) => (
           <a
             href="/moments"
-            class="group w-[265px] sm:w-[300px] shrink-0 rounded-2xl bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] hover:-translate-y-1 hover:shadow-[6px_6px_0px_#141413] transition-all overflow-hidden flex flex-col"
+            class="group w-[250px] sm:w-[290px] shrink-0 rounded-2xl bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] hover:-translate-y-1 hover:shadow-[6px_6px_0px_#141413] transition-all overflow-hidden flex flex-col"
           >
             <div class={`h-2 w-full ${m.bg} border-b-2 border-[#141413]`}></div>
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF6ED]">
@@ -305,7 +352,7 @@ const featuredMoments = MOMENTS.slice(0, 4);
                 decoding="async"
               />
             </div>
-            <div class="px-4 py-3.5 flex items-center justify-between gap-3 bg-white border-t-2 border-[#141413] flex-1">
+            <div class="px-4 py-3 flex items-center justify-between gap-3 bg-white border-t-2 border-[#141413] flex-1">
               <h3 class="font-serif text-[15px] font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">
                 {m.title}
               </h3>
@@ -781,12 +828,36 @@ const featuredMoments = MOMENTS.slice(0, 4);
 
       const form = document.getElementById('nb-contact-form');
       const statusEl = document.getElementById('nb-contact-status');
-      form?.addEventListener('submit', (e) => {
+      form?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('nb-msg-name')?.value?.trim() || 'Visitor';
+        const replyEmail = document.getElementById('nb-msg-email')?.value?.trim() || '';
         const body = document.getElementById('nb-msg-body')?.value?.trim() || '';
-        const subject = encodeURIComponent(`[${selectedTopic}] Note from ${name}`);
-        const mailBody = encodeURIComponent(body);
+        const subjectText = `[${selectedTopic}] Note from ${name}`;
+        if (statusEl) statusEl.textContent = 'Sending to Pavan...';
+
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PROFILE_EMAIL)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              name,
+              email: replyEmail || 'no-reply@visitor.local',
+              topic: selectedTopic,
+              _subject: subjectText,
+              message: body,
+            }),
+          });
+          if (res.ok) {
+            if (statusEl) statusEl.textContent = 'Sent directly to Pavan! Usually replies within 24 hours.';
+            form.reset();
+            return;
+          }
+        } catch {}
+
+        // Fallback to mailto if FormSubmit is unreachable
+        const subject = encodeURIComponent(subjectText);
+        const mailBody = encodeURIComponent(`${body}${replyEmail ? `\n\nReply to: ${replyEmail}` : ''}`);
         window.location.href = `mailto:${PROFILE_EMAIL}?subject=${subject}&body=${mailBody}`;
         if (statusEl) statusEl.textContent = 'Opening your mail client...';
       });

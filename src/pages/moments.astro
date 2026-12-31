@@ -34,34 +34,69 @@ const filters = [
       </div>
     </section>
 
-    <!-- Aligned 2-Column Editorial Session Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8" id="nb-moments-grid">
-      {MOMENTS.map((m) => (
-        <article
-          class="nb-mom-card nb-card nb-card-hover group relative rounded-3xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 h-full"
-          data-cat={m.cat}
-          data-title={m.title}
-          data-tag={m.tag}
-          data-src={m.src}
-          data-done={m.done}
-          data-outcome={m.outcome}
-        >
-          <div class="space-y-4">
-            <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
+    <!-- Varied 12-Column Editorial Session Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-6" id="nb-moments-grid">
+      {MOMENTS.map((m, idx) => {
+        const isSpotlight = idx === 0;
+        const spanClass = isSpotlight
+          ? 'md:col-span-12'
+          : idx % 5 === 1 || idx % 5 === 2
+            ? 'md:col-span-6'
+            : 'md:col-span-4';
+
+        return isSpotlight ? (
+          <article
+            class={`nb-mom-card nb-card nb-card-hover group relative rounded-3xl p-5 sm:p-6 bg-[#FFF8EA] cursor-pointer ${spanClass} grid grid-cols-1 lg:grid-cols-12 gap-6 items-center`}
+            data-cat={m.cat}
+            data-title={m.title}
+            data-tag={m.tag}
+            data-src={m.src}
+            data-done={m.done}
+            data-outcome={m.outcome}
+          >
+            <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
               <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
               <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{m.tag}</span>
             </div>
-            <div class="px-1 space-y-1.5">
-              <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h2>
-              <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
+            <div class="lg:col-span-5 flex flex-col justify-between gap-4 h-full py-1">
+              <div class="space-y-2.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C]">Featured Field Record</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h2>
+                <p class="text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
+              </div>
+              <div class="pt-3 border-t border-[#141413]/15 flex items-center justify-between gap-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Bengaluru</span>
+                <span class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">Open Story →</span>
+              </div>
             </div>
-          </div>
-          <div class="px-1 pt-3 border-t border-[#141413]/15 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
-            <span class="text-[#4A4455]">Bengaluru • Field Record</span>
-            <span>Open Story →</span>
-          </div>
-        </article>
-      ))}
+          </article>
+        ) : (
+          <article
+            class={`nb-mom-card nb-card nb-card-hover group relative rounded-3xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 h-full ${spanClass}`}
+            data-cat={m.cat}
+            data-title={m.title}
+            data-tag={m.tag}
+            data-src={m.src}
+            data-done={m.done}
+            data-outcome={m.outcome}
+          >
+            <div class="space-y-4">
+              <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
+                <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{m.tag}</span>
+              </div>
+              <div class="px-1 space-y-1.5">
+                <h2 class="font-serif text-xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h2>
+                <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
+              </div>
+            </div>
+            <div class="px-1 pt-3 border-t border-[#141413]/15 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Bengaluru</span>
+              <span class="nb-pill nb-pill-hover bg-[#FAF6ED] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">Open Story →</span>
+            </div>
+          </article>
+        );
+      })}
     </section>
   </div>
 
