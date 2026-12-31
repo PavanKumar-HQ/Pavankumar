@@ -3,7 +3,6 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import LofiAudioWidget from '../components/LofiAudioWidget.astro';
 
 interface Props {
   title: string;
@@ -44,7 +43,6 @@ const {
     </main>
     <Footer />
     <CommandPalette />
-    <LofiAudioWidget />
     <script is:inline>
       (function () {
         const bar = document.getElementById('nb-scroll-bar');
