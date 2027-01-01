@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { MOMENTS } from '../data/site';
+import { MOMENTS, PROFILE } from '../data/site';
 
 const filters = [
   { key: 'all', label: `All (${MOMENTS.length})` },
@@ -14,7 +14,7 @@ const filters = [
 <BaseLayout title="Photo Passport — Pavan Kumar S." active="media">
   <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Permanent+Marker&display=swap" />
 
-  <div class="photo-passport-mat relative min-h-screen w-full pt-24 pb-16 px-3 sm:px-6 md:px-8 overflow-hidden flex flex-col items-center justify-center">
+  <div class="photo-passport-mat relative min-h-screen w-full pt-24 pb-16 px-3 sm:px-8 md:px-14 overflow-hidden flex flex-col items-center justify-center">
     <!-- Green Cutting Mat Grid + Ruler Marks -->
     <div aria-hidden="true" class="mat-grid pointer-events-none absolute inset-0 z-0"></div>
     <div aria-hidden="true" class="pointer-events-none fixed bottom-0 left-0 right-0 h-5 z-0 hidden md:flex items-start justify-between px-8 border-t border-white/25 font-mono text-[9px] text-white/45 select-none">
@@ -30,111 +30,344 @@ const filters = [
     <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-30 opacity-90" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <filter id="momLeafBlur" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="16" />
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+        <filter id="leatherGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" result="noise" />
+          <feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="1.6" result="light">
+            <feDistantLight azimuth="45" elevation="55" />
+          </feDiffuseLighting>
+          <feBlend in="SourceGraphic" in2="light" mode="multiply" />
         </filter>
       </defs>
-      <g filter="url(#momLeafBlur)" fill="#0B1B10" opacity="0.2">
-        <ellipse cx="220" cy="220" rx="150" ry="52" transform="rotate(-32 220 220)" />
-        <ellipse cx="380" cy="310" rx="120" ry="42" transform="rotate(-18 380 310)" />
-        <ellipse cx="1180" cy="200" rx="170" ry="56" transform="rotate(26 1180 200)" />
+      <g filter="url(#momLeafBlur)" fill="#0B1B10" opacity="0.24">
+        <ellipse cx="220" cy="220" rx="160" ry="54" transform="rotate(-32 220 220)" />
+        <ellipse cx="380" cy="310" rx="125" ry="44" transform="rotate(-18 380 310)" />
+        <ellipse cx="1180" cy="200" rx="175" ry="58" transform="rotate(26 1180 200)" />
         <ellipse cx="1060" cy="580" rx="165" ry="55" transform="rotate(-24 1060 580)" />
       </g>
     </svg>
 
     <div class="relative z-20 w-full max-w-5xl">
-      <!-- Top Controls: Spread Counter + Prev / Next -->
-      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="inline-flex items-center gap-2 rounded-full bg-[#FAF6ED]/95 border-2 border-[#141413] px-3.5 py-1 shadow-[3px_3px_0px_#141413]">
-          <span class="w-2 h-2 rounded-full bg-[#3B52E5] border border-[#141413]"></span>
-          <span class="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[#141413]">Photo Scrapbook · 2-Page View</span>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button id="pp-mom-prev" type="button" class="rounded-full bg-[#FAF6ED] border-2 border-[#141413] px-3.5 py-1 text-xs font-extrabold text-[#141413] shadow-[2px_2px_0px_#141413] hover:-translate-y-0.5 transition-transform cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-            ← Prev
-          </button>
-          <span id="pp-mom-counter" class="rounded-full bg-[#141413] text-[#FAF6ED] px-3 py-1 font-mono text-[11px] font-bold tracking-wider">
-            01 / 01
-          </span>
-          <button id="pp-mom-next" type="button" class="rounded-full bg-[#FBBF24] border-2 border-[#141413] px-3.5 py-1 text-xs font-extrabold text-[#141413] shadow-[2px_2px_0px_#141413] hover:-translate-y-0.5 transition-transform cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-            Next →
-          </button>
-        </div>
-      </div>
-
-      <!-- Top Peeking Category Bookmark Tabs -->
-      <div class="flex overflow-x-auto no-scrollbar items-end gap-1.5 pl-4 sm:pl-10 -mb-1 relative z-10" id="nb-moments-filters">
-        {filters.map((f, idx) => (
-          <button
-            type="button"
-            class={`nb-mom-filter shrink-0 whitespace-nowrap rounded-t-lg border-2 border-b-0 border-[#132678] px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider transition-transform hover:-translate-y-0.5 cursor-pointer ${idx === 0 ? 'bg-[#FBBF24] text-[#141413]' : 'bg-[#FAF6ED] text-[#141413]/85'}`}
-            data-filter={f.key}
-          >
-            {f.label}
-          </button>
-        ))}
-      </div>
-
-      <!-- Cobalt-Blue Leatherette Passport Cover -->
-      <div class="rounded-[22px] sm:rounded-[28px] p-1.5 sm:p-2 bg-[#1D39A8] shadow-[0_26px_55px_rgba(8,16,28,0.5),0_6px_16px_rgba(8,16,28,0.32)] border border-[#132678]">
-        <!-- Warm Cream 2-Page Spread -->
-        <div class="relative rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#F4F0E6] paper-grain">
-          <!-- Center Gutter Spine Shadow (Desktop 2-Page View) -->
-          <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-12 z-20 spine-gutter"></div>
-          <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] z-20 bg-[#1D39A8]/70"></div>
-
-          <!-- Vertical Edge Tab -->
-          <div aria-hidden="true" class="hidden lg:flex pointer-events-none absolute right-2 top-8 z-20 select-none opacity-40 font-mono text-[10px] tracking-[0.26em] text-[#141413]" style="writing-mode: vertical-rl;">
-            B L R · S C R A P B O O K
+      <!-- ================= CLOSED PASSPORT COVER (REFERENCE STYLE) ================= -->
+      <div id="pp-closed-wrap" class="flex flex-col items-center justify-center py-2">
+        <div class="relative">
+          <!-- Peeking Postcard at Top -->
+          <div aria-hidden="true" class="absolute -top-5 left-10 w-28 h-12 rounded-t-md bg-[#E0F2FE] border border-[#141413]/15 shadow-md -rotate-2 px-2.5 pt-1.5 z-0">
+            <p class="font-serif text-[10px] font-bold text-[#141413]">Greetings from</p>
           </div>
 
-          <!-- 2-Page Container (Populated dynamically per spread & filter) -->
-          <div id="pp-mom-spread" class="grid grid-cols-1 md:grid-cols-2 min-h-[520px] md:h-[550px]">
-            <!-- Left Page -->
-            <div class="relative p-5 sm:p-7 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#141413]/10">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <div class="flex items-center gap-2 mb-1.5">
-                    <span id="pp-mom-badge" class="inline-flex items-center justify-center rounded-full bg-[#141413] text-[#FAF6ED] px-2.5 py-0.5 font-mono text-[9px] font-bold">PAGE 01</span>
-                    <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-[#4A4455]">Photo Scrapbook</span>
-                  </div>
-                  <h1 id="pp-mom-heading" class="pp-display text-3xl sm:text-4xl text-[#3B52E5] tracking-tight uppercase leading-none" style="text-shadow: 2px 2px 0px #F06262;">
-                    FIELD ARCHIVE
-                  </h1>
+          <!-- Peeking Red Sticker at Right -->
+          <div aria-hidden="true" class="absolute bottom-10 -right-5 w-12 h-16 rounded-r-md bg-white p-1 shadow-md rotate-6 z-0">
+            <div class="w-full h-full rounded-sm bg-[#EF5B5B]"></div>
+          </div>
+
+          <button
+            id="pp-open-cover"
+            type="button"
+            aria-label="Open Builder Passport"
+            class="group relative z-10 w-[305px] sm:w-[360px] aspect-[3/4.05] rounded-l-[8px] rounded-r-[22px] bg-[#2D4089] leather-cover p-5 sm:p-6 text-left shadow-[0_32px_65px_rgba(8,16,28,0.6),0_10px_22px_rgba(8,16,28,0.38),inset_0_1px_1px_rgba(255,255,255,0.22)] border border-[#1B2961] cursor-pointer hover:-translate-y-1.5 transition-all duration-300"
+          >
+            <!-- Spine Groove on Left -->
+            <span aria-hidden="true" class="absolute inset-y-0 left-4 w-[3px] bg-[#162152]/65 shadow-[1px_0_0_rgba(255,255,255,0.1)]"></span>
+
+            <!-- Stitched Inner Border -->
+            <span aria-hidden="true" class="absolute inset-2.5 rounded-l-[4px] rounded-r-[16px] border border-dashed border-white/15 pointer-events-none"></span>
+
+            <div class="relative h-full w-full flex flex-col justify-between items-center text-center pl-2">
+              <!-- Top Header Row -->
+              <div class="w-full flex items-start justify-between pt-1">
+                <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#E2E8F0]/80 font-semibold">BENGALURU</span>
+                <div class="text-center leading-[0.95]">
+                  <p class="font-sans text-xl sm:text-2xl font-extrabold tracking-tight text-[#E2E8F0]">BUILDER</p>
+                  <p class="font-sans text-xl sm:text-2xl font-extrabold tracking-tight text-[#E2E8F0]">PASSPORT</p>
                 </div>
-                <div class="border-2 border-[#141413]/75 rounded-sm px-2.5 py-1 text-center -rotate-3 select-none opacity-80 shrink-0">
-                  <p class="font-mono text-[6.5px] tracking-[0.18em] uppercase text-[#141413]">BENGALURU</p>
-                  <p class="pp-display text-sm text-[#141413] leading-none">VERIFIED</p>
-                </div>
+                <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#E2E8F0]/80 font-semibold">2026</span>
               </div>
 
-              <div id="pp-mom-left" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 my-3 flex-1 items-center"></div>
+              <!-- Center Halftone Dot-Matrix Geometric Emblem -->
+              <div class="my-auto py-4">
+                <svg viewBox="0 0 180 180" class="w-40 h-40 sm:w-44 sm:h-44 opacity-85 group-hover:opacity-100 transition-opacity">
+                  <defs>
+                    <pattern id="coverDots" width="9" height="9" patternUnits="userSpaceOnUse">
+                      <circle cx="4.5" cy="4.5" r="3.1" fill="#B8C4E8" />
+                    </pattern>
+                  </defs>
+                  <!-- Upper tilted pill shape -->
+                  <path d="M55,22 L145,22 A18,18 0 0,1 163,40 L163,48 A45,45 0 0,1 118,93 L45,93 A24,24 0 0,1 21,69 L21,56 A34,34 0 0,1 55,22 Z" fill="url(#coverDots)" />
+                  <!-- Lower tilted pill shape -->
+                  <path d="M62,102 L135,102 A24,24 0 0,1 159,126 L159,138 A24,24 0 0,1 135,162 L38,162 A18,18 0 0,1 20,144 L20,144 A42,42 0 0,1 62,102 Z" fill="url(#coverDots)" />
+                </svg>
+              </div>
 
-              <p class="font-mono text-[9px] tracking-[0.14em] uppercase text-[#4A4455]">
-                Tap any taped print to inspect full story
+              <!-- Bottom Name -->
+              <p class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#E2E8F0]/85 font-semibold pb-1">
+                PAVAN KUMAR.S
               </p>
             </div>
+          </button>
+        </div>
 
-            <!-- Right Page -->
-            <div class="relative p-5 sm:p-7 flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-3">
-                <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-[#4A4455]">Scrapbook · Field Prints</span>
-                <span id="pp-mom-sub" class="pp-marker text-sm text-[#E06D6D] -rotate-2">Bengaluru Memories</span>
+        <p class="mt-4 font-mono text-[10px] tracking-[0.2em] uppercase text-white/75 select-none">
+          Click cover to open
+        </p>
+      </div>
+
+      <!-- ================= OPEN 2-PAGE PASSPORT ================= -->
+      <div id="pp-open-wrap" class="hidden">
+        <!-- Top Peeking Category Bookmark Tabs + Close Cover -->
+        <div class="flex items-end justify-between gap-2 -mb-1 relative z-10 px-3 sm:px-6">
+          <div class="flex flex-1 min-w-0 overflow-x-auto no-scrollbar items-end gap-1.5" id="nb-moments-filters">
+            {filters.map((f, idx) => (
+              <button
+                type="button"
+                class={`nb-mom-filter shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 border-[#132678]/60 px-2.5 sm:px-3 py-1.5 font-mono text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-transform hover:-translate-y-0.5 cursor-pointer shadow-sm ${idx === 0 ? 'bg-[#F5D042] text-[#141413]' : 'bg-[#F4F0E6]/95 text-[#141413]/75'}`}
+                data-filter={f.key}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <button id="pp-close-cover" type="button" class="shrink-0 rounded-t-lg border border-b-0 border-[#132678]/60 bg-[#2D4089] text-[#E2E8F0] px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-transform cursor-pointer shadow-sm">
+            Close ×
+          </button>
+        </div>
+
+        <!-- Passport Stage + Flanking Carousel Arrows -->
+        <div class="relative flex items-center">
+          <!-- Left Carousel Arrow -->
+          <button
+            id="pp-mom-prev"
+            type="button"
+            aria-label="Previous spread"
+            class="hidden md:flex items-center justify-center absolute -left-7 z-40 w-12 h-12 rounded-full bg-[#FAF6ED]/95 text-[#141413] border border-[#141413]/15 shadow-[0_8px_20px_rgba(10,18,30,0.3)] hover:scale-105 hover:bg-white active:scale-95 transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:scale-100"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+
+          <!-- Right Carousel Arrow -->
+          <button
+            id="pp-mom-next"
+            type="button"
+            aria-label="Next spread"
+            class="hidden md:flex items-center justify-center absolute -right-7 z-40 w-12 h-12 rounded-full bg-[#FAF6ED]/95 text-[#141413] border border-[#141413]/15 shadow-[0_8px_20px_rgba(10,18,30,0.3)] hover:scale-105 hover:bg-[#F5D042] active:scale-95 transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:scale-100"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+
+          <!-- Cobalt-Blue Leatherette Passport Cover -->
+          <div class="w-full rounded-[22px] sm:rounded-[28px] p-1.5 sm:p-2 bg-[#1D39A8] shadow-[0_28px_60px_rgba(8,16,28,0.48),0_6px_16px_rgba(8,16,28,0.3),inset_0_1px_1px_rgba(255,255,255,0.28)] border border-[#132678]">
+            <!-- Warm Cream 2-Page Spread -->
+            <div class="relative rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#F5F1E8]">
+              <!-- Center Gutter Spine Shadow -->
+              <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-14 z-20 spine-gutter"></div>
+              <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[1.5px] z-20 bg-[#1D39A8]/65"></div>
+
+              <!-- Vertical Dot-Matrix Edge Tab -->
+              <div aria-hidden="true" class="hidden lg:flex pointer-events-none absolute right-2.5 top-8 z-20 select-none opacity-35 font-mono text-[10px] tracking-[0.28em] text-[#141413]" style="writing-mode: vertical-rl;">
+                P A V A N · 2 0 2 6
               </div>
 
-              <div id="pp-mom-right" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 my-3 flex-1 items-center"></div>
+              <!-- 3D Opening Front Cover Overlay (Swings open from spine) -->
+            <div id="pp-cover-swing" aria-hidden="true" class="hidden pointer-events-none absolute inset-y-0 left-1/2 w-1/2 z-40" style="transform-style: preserve-3d;">
+              <div class="turn-face turn-front absolute inset-0 rounded-r-[22px] bg-[#2D4089] leather-cover border border-[#1B2961] p-6 flex flex-col justify-between items-center text-center shadow-2xl">
+                <div class="w-full flex items-start justify-between">
+                  <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#E2E8F0]/80">BENGALURU</span>
+                  <div class="leading-[0.95]">
+                    <p class="font-sans text-xl font-extrabold tracking-tight text-[#E2E8F0]">BUILDER</p>
+                    <p class="font-sans text-xl font-extrabold tracking-tight text-[#E2E8F0]">PASSPORT</p>
+                  </div>
+                  <span class="font-mono text-[9px] tracking-[0.16em] uppercase text-[#E2E8F0]/80">2026</span>
+                </div>
+                <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E2E8F0]/85">PAVAN KUMAR.S</p>
+              </div>
+              <div class="turn-face turn-back absolute inset-0 rounded-l-[22px] bg-[#1D39A8] p-4 shadow-inner">
+                <div class="w-full h-full rounded-l-[16px] bg-[#F5F1E8]/95"></div>
+              </div>
+            </div>
 
-              <div class="flex items-center justify-between pt-2 border-t border-dashed border-[#141413]/15">
-                <span class="font-mono text-[9px] tracking-[0.14em] uppercase text-[#4A4455]">Pavan Kumar S.</span>
-                <span class="font-mono text-[9px] font-bold text-[#3B52E5]">← / → Flip Pages</span>
+            <!-- 3D Two-Sided Turning Page Leaf Overlay -->
+              <div id="pp-turn-leaf" aria-hidden="true" class="hidden pointer-events-none absolute inset-y-0 w-1/2 z-30" style="transform-style: preserve-3d;">
+                <div class="turn-face turn-front absolute inset-0 bg-[#F5F1E8] p-6 flex flex-col justify-between">
+                  <div class="h-3 w-24 rounded-full bg-[#141413]/10"></div>
+                  <div class="space-y-3 my-auto">
+                    <div class="h-24 rounded-xl bg-white/80 shadow-sm"></div>
+                    <div class="h-24 rounded-xl bg-white/80 shadow-sm"></div>
+                  </div>
+                  <div class="h-2 w-16 rounded-full bg-[#141413]/10"></div>
+                </div>
+                <div class="turn-face turn-back absolute inset-0 bg-[#ECE7DA] p-6 flex flex-col justify-between">
+                  <div class="h-3 w-20 rounded-full bg-[#141413]/10 ml-auto"></div>
+                  <div class="space-y-3 my-auto">
+                    <div class="h-24 rounded-xl bg-white/60 shadow-sm"></div>
+                    <div class="h-24 rounded-xl bg-white/60 shadow-sm"></div>
+                  </div>
+                  <div class="h-2 w-14 rounded-full bg-[#141413]/10 ml-auto"></div>
+                </div>
+              </div>
+
+              <!-- ===== SPREAD 0: IDENTITY & WHO I AM (REFERENCE FIRST PAGE) ===== -->
+              <div id="pp-intro-spread" class="grid grid-cols-1 md:grid-cols-2 min-h-[520px] md:h-[540px]">
+                <!-- Left Page: Halftone Portrait + Stats + MRZ -->
+                <div class="relative p-6 sm:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#141413]/10">
+                  <div>
+                    <div class="flex items-center gap-2 mb-4">
+                      <span class="inline-flex items-center justify-center rounded-full bg-[#141413] text-[#FAF6ED] px-2 py-0.5 font-mono text-[9px] font-bold">№ 01</span>
+                      <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-[#4A4455]">Your Year</span>
+                    </div>
+
+                    <div class="grid grid-cols-12 gap-4 items-start">
+                      <div class="col-span-6">
+                        <div class="relative aspect-[4/4.2] bg-[#3B52E5] overflow-hidden shadow-[5px_5px_0px_#F06262]">
+                          <img
+                            src={PROFILE.portrait}
+                            alt={PROFILE.name}
+                            class="w-full h-full object-cover object-top grayscale contrast-150 brightness-110 mix-blend-screen opacity-90"
+                          />
+                          <div aria-hidden="true" class="halftone-dots absolute inset-0 pointer-events-none"></div>
+                        </div>
+                      </div>
+
+                      <div class="col-span-6 space-y-3 pt-1">
+                        <div>
+                          <p class="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#4A4455]">Ventures</p>
+                          <p class="text-3xl font-extrabold text-[#3B52E5] leading-none mt-0.5">3</p>
+                        </div>
+                        <div class="h-px bg-[#141413]/15"></div>
+                        <div>
+                          <p class="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#4A4455]">Base</p>
+                          <p class="text-base font-extrabold text-[#141413] leading-tight mt-0.5">Bengaluru</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <h1 class="pp-display mt-4 text-3xl sm:text-[2.5rem] tracking-tight text-[#3B52E5] uppercase leading-none" style="text-shadow: 2px 2px 0px #F06262;">
+                      PAVAN KUMAR.S
+                    </h1>
+                  </div>
+
+                  <div class="mt-3 rounded bg-[#EAE5D8] px-3 py-2 font-mono text-[9.5px] leading-snug tracking-[0.08em] text-[#35322D] overflow-hidden">
+                    <p class="truncate">P&lt;IND&lt;&lt;PAVAN&lt;&lt;KUMAR&lt;&lt;S&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+                    <p class="truncate">BLR2026&lt;&lt;BRANDEX&lt;&lt;GENIUSPHERE&lt;&lt;PESU&lt;&lt;&lt;&lt;&lt;&lt;27</p>
+                  </div>
+                </div>
+
+                <!-- Right Page: Few Words Saying What I Am + Stamps + HELLO Sticker -->
+                <div class="relative p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <h2 class="pp-display text-3xl sm:text-4xl text-[#141413] tracking-tight uppercase">WHO I AM</h2>
+                    <p class="font-serif text-sm sm:text-base text-[#2C2A27] mt-1.5 leading-relaxed max-w-sm">
+                      MCA student at PES University, Co-Founder &amp; CEO at Brandex, Founder of Geniusphere, and Founding Member at Zerodha Varsity Tribe.
+                    </p>
+
+                    <div class="grid grid-cols-4 gap-2.5 mt-4 max-w-[300px]">
+                      {[
+                        { m: 'JAN', sub: 'GENIUS', state: 'filled' },
+                        { m: 'FEB', sub: 'VARSITY', state: 'ring' },
+                        { m: 'MAR', sub: 'BUILD', state: 'muted' },
+                        { m: 'APR', sub: 'TEACH', state: 'muted' },
+                        { m: 'MAY', sub: 'BRANDEX', state: 'filled' },
+                        { m: 'JUN', sub: 'SHIP', state: 'muted' },
+                        { m: 'JUL', sub: 'AI LABS', state: 'muted' },
+                        { m: 'AUG', sub: 'FINLIT', state: 'muted' },
+                        { m: 'SEP', sub: 'BCA', state: 'ring' },
+                        { m: 'OCT', sub: 'PESU MCA', state: 'filled' },
+                        { m: 'NOV', sub: 'CODE', state: 'muted' },
+                        { m: 'DEC', sub: '2026', state: 'ring' },
+                      ].map((item) => (
+                        <div
+                          class:list={[
+                            'aspect-square rounded-full flex flex-col items-center justify-center text-center p-0.5',
+                            item.state === 'filled' && 'bg-[#3B52E5] text-[#FAF6ED] ring-2 ring-[#3B52E5] ring-offset-2 ring-offset-[#F5F1E8]',
+                            item.state === 'ring' && 'border-2 border-[#3B52E5] text-[#3B52E5] bg-[#3B52E5]/5 ring-1 ring-[#3B52E5]/35 ring-offset-2 ring-offset-[#F5F1E8]',
+                            item.state === 'muted' && 'border border-dashed border-[#141413]/20 text-[#141413]/35',
+                          ]}
+                        >
+                          <span class="pp-display text-xs leading-none">{item.m}</span>
+                          <span class="font-mono text-[6.5px] tracking-wider uppercase mt-0.5 leading-none">{item.sub}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="mt-2 flex justify-end">
+                    <div class="w-44 rounded-lg bg-white p-1 shadow-[0_10px_22px_rgba(20,20,19,0.2)] -rotate-6 border border-[#141413]/10">
+                      <div class="rounded-md border-2 border-[#EF5B5B] overflow-hidden">
+                        <div class="bg-[#EF5B5B] text-white text-center py-1">
+                          <p class="pp-display text-base tracking-wide leading-none">HELLO</p>
+                          <p class="text-[8px] font-medium tracking-wider opacity-90">my name is</p>
+                        </div>
+                        <div class="bg-white py-2 text-center">
+                          <p class="pp-marker text-2xl text-[#141413] tracking-wide -rotate-2">PAVAN</p>
+                        </div>
+                        <div class="bg-[#EF5B5B] text-white text-center py-0.5 font-mono text-[6.5px] tracking-[0.2em] uppercase">
+                          BUILDER · CLASS OF 2026
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== PHOTO SCRAPBOOK SPREADS (SPREADS 1+) ===== -->
+              <div id="pp-mom-spread" class="hidden grid-cols-1 md:grid-cols-2 min-h-[520px] md:h-[540px]">
+                <!-- Left Page -->
+                <div class="relative p-6 sm:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#141413]/10">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span id="pp-mom-badge" class="inline-flex items-center justify-center rounded-full bg-[#141413] text-[#FAF6ED] px-2.5 py-0.5 font-mono text-[9px] font-bold mb-1.5">SPREAD 02</span>
+                      <h2 id="pp-mom-heading" class="font-serif text-2xl sm:text-3xl font-semibold text-[#141413] tracking-tight leading-tight">
+                        Field Archive.
+                      </h2>
+                    </div>
+
+                    <div class="border border-[#141413]/40 rounded-sm px-2.5 py-1 text-center -rotate-3 select-none opacity-75 shrink-0">
+                      <p class="font-mono text-[6.5px] tracking-[0.18em] uppercase text-[#141413]">BENGALURU</p>
+                      <p class="pp-display text-sm text-[#141413] leading-none">STAMPED</p>
+                    </div>
+                  </div>
+
+                  <div class="relative my-2 flex-1 flex flex-col justify-center">
+                    <div aria-hidden="true" class="hidden sm:block absolute left-0 right-0 top-1/2 -translate-y-1/2 h-5 rounded-full bg-[#F5D042]/45 pointer-events-none"></div>
+                    <div id="pp-mom-left" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-6"></div>
+                  </div>
+
+                  <span id="pp-mom-counter" class="font-mono text-[10px] font-bold tracking-widest text-[#4A4455]">01 / 04</span>
+                </div>
+
+                <!-- Right Page -->
+                <div class="relative p-6 sm:p-8 flex flex-col justify-between">
+                  <div class="flex items-center justify-end">
+                    <span class="pp-marker text-sm text-[#E06D6D] -rotate-2">Bengaluru 2026</span>
+                  </div>
+
+                  <div class="relative my-2 flex-1 flex flex-col justify-center">
+                    <div id="pp-mom-right" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-6"></div>
+                  </div>
+
+                  <div class="flex items-center justify-end gap-1.5 pt-2">
+                    <span class="w-2 h-2 rounded-full bg-[#3B52E5]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#E06D6D]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#F5D042]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#74C69D]"></span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom Page Pills -->
-      <nav id="pp-mom-dots" aria-label="Scrapbook Pages" class="mt-4 flex flex-wrap items-center justify-center gap-2"></nav>
+        <!-- Bottom Carousel Controls -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="pp-mom-prev-mob" type="button" aria-label="Previous spread" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FAF6ED] text-[#141413] border border-[#141413]/20 shadow-md cursor-pointer disabled:opacity-35">
+            ‹
+          </button>
+          <nav id="pp-mom-dots" aria-label="Scrapbook Pages" class="flex flex-wrap items-center justify-center gap-2"></nav>
+          <button id="pp-mom-next-mob" type="button" aria-label="Next spread" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F5D042] text-[#141413] border border-[#141413]/20 shadow-md cursor-pointer disabled:opacity-35">
+            ›
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -143,22 +376,22 @@ const filters = [
 
   <!-- Moment Lightbox -->
   <div id="nb-mom-modal" class="hidden fixed inset-0 z-[120] bg-[#141413]/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="nb-card nb-card-lg max-w-3xl w-full rounded-3xl overflow-hidden bg-[#F4F0E6] grid grid-cols-1 md:grid-cols-2">
+    <div class="max-w-3xl w-full rounded-3xl overflow-hidden bg-[#F5F1E8] shadow-2xl border border-[#141413]/15 grid grid-cols-1 md:grid-cols-2">
       <div class="bg-[#141413] min-h-[240px]">
         <img id="nb-mm-img" src="" alt="" class="w-full h-full object-cover" />
       </div>
       <div class="p-6 flex flex-col justify-between gap-4">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <span id="nb-mm-tag" class="nb-pill bg-[#FEF08A] px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413]">TAG</span>
-            <button id="nb-mm-close" type="button" class="nb-pill bg-[#141413] text-[#FAF6ED] px-3 py-0.5 text-xs font-extrabold cursor-pointer">ESC</button>
+            <span id="nb-mm-tag" class="rounded-full bg-[#F5D042] px-3 py-0.5 font-mono text-[10px] font-bold uppercase text-[#141413]">TAG</span>
+            <button id="nb-mm-close" type="button" class="rounded-full bg-[#141413] text-[#FAF6ED] px-3 py-0.5 font-mono text-xs font-bold cursor-pointer">ESC</button>
           </div>
           <h3 id="nb-mm-title" class="font-serif text-2xl font-bold text-[#141413]">Title</h3>
           <div>
             <p class="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#4A4455]">What was done</p>
             <p id="nb-mm-done" class="text-sm text-[#141413] mt-1 leading-relaxed"></p>
           </div>
-          <div class="rounded-xl border-2 border-[#141413] bg-white p-3">
+          <div class="rounded-xl bg-white/90 p-3 shadow-sm">
             <p class="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#0F766E]">Outcome</p>
             <p id="nb-mm-out" class="text-sm text-[#141413] mt-1 leading-relaxed"></p>
           </div>
@@ -189,9 +422,56 @@ const filters = [
         linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
     }
-    .paper-grain {
-      background-image: radial-gradient(rgba(20, 20, 19, 0.035) 1px, transparent 0);
-      background-size: 9px 9px;
+    .leather-cover {
+      background-color: #2D4089;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.09) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(12, 18, 48, 0.35) 1.4px, transparent 1.4px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(10, 15, 45, 0.35) 100%);
+      background-size: 5px 5px, 7px 7px, 100% 100%;
+      background-position: 0 0, 2.5px 2.5px, 0 0;
+    }
+    .halftone-dots {
+      background-image: radial-gradient(rgba(59, 82, 229, 0.45) 1.1px, transparent 1.1px);
+      background-size: 4px 4px;
+    }
+    .book-open-in {
+      animation: bookOpenSpread 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes bookOpenSpread {
+      0% {
+        opacity: 0;
+        transform: translateX(-8%) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+    .cover-swing-open {
+      transform-origin: left center;
+      will-change: transform, opacity;
+      animation: coverSwingOpen 0.68s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes coverSwingOpen {
+      0% {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(0deg);
+      }
+      60% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(-170deg);
+      }
+    }
+    .cover-closing {
+      animation: coverCloseOut 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes coverCloseOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.95); }
     }
     .spine-gutter {
       background: linear-gradient(
@@ -203,12 +483,66 @@ const filters = [
         rgba(20, 20, 19, 0) 100%
       );
     }
-    .scrap-flip {
-      animation: scrapFlip 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    .scrap-flip-next {
+      animation: scrapRevealNext 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes scrapFlip {
-      from { opacity: 0; transform: perspective(1200px) rotateY(-3deg) scale(0.99); }
-      to { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    .scrap-flip-prev {
+      animation: scrapRevealPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes scrapRevealNext {
+      0% { opacity: 0.55; transform: perspective(1600px) rotateY(4deg) scale(0.992); }
+      100% { opacity: 1; transform: perspective(1600px) rotateY(0deg) scale(1); }
+    }
+    @keyframes scrapRevealPrev {
+      0% { opacity: 0.55; transform: perspective(1600px) rotateY(-4deg) scale(0.992); }
+      100% { opacity: 1; transform: perspective(1600px) rotateY(0deg) scale(1); }
+    }
+
+    /* Realistic 3D Two-Sided Turning Paper Sheet */
+    .turn-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .turn-back {
+      transform: rotateY(180deg);
+    }
+    .leaf-turn-next {
+      left: 50%;
+      transform-origin: left center;
+      will-change: transform, opacity;
+      animation: leafTurnNext 0.72s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    .leaf-turn-prev {
+      left: 0;
+      transform-origin: right center;
+      will-change: transform, opacity;
+      animation: leafTurnPrev 0.72s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes leafTurnNext {
+      0% {
+        opacity: 0.96;
+        transform: perspective(1800px) rotateY(0deg);
+      }
+      60% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(-175deg);
+      }
+    }
+    @keyframes leafTurnPrev {
+      0% {
+        opacity: 0.96;
+        transform: perspective(1800px) rotateY(0deg);
+      }
+      60% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(175deg);
+      }
     }
   </style>
 
@@ -217,11 +551,13 @@ const filters = [
       const rawData = document.getElementById('pp-mom-data')?.textContent || '[]';
       const allMoments = JSON.parse(rawData);
 
+      const introEl = document.getElementById('pp-intro-spread');
       const leftEl = document.getElementById('pp-mom-left');
       const rightEl = document.getElementById('pp-mom-right');
       const spreadEl = document.getElementById('pp-mom-spread');
-      const prevBtn = document.getElementById('pp-mom-prev');
-      const nextBtn = document.getElementById('pp-mom-next');
+      const turnLeafEl = document.getElementById('pp-turn-leaf');
+      const prevBtns = [document.getElementById('pp-mom-prev'), document.getElementById('pp-mom-prev-mob')];
+      const nextBtns = [document.getElementById('pp-mom-next'), document.getElementById('pp-mom-next-mob')];
       const counterEl = document.getElementById('pp-mom-counter');
       const badgeEl = document.getElementById('pp-mom-badge');
       const headingEl = document.getElementById('pp-mom-heading');
@@ -236,31 +572,31 @@ const filters = [
       const mOut = document.getElementById('nb-mm-out');
 
       let activeFilter = 'all';
-      let currentSpread = 0;
+      let currentSpread = 0; // 0 = Intro Identity Page when 'all', 1+ = Photo Scrapbook spreads
 
       const headings = {
-        all: 'FIELD ARCHIVE',
-        brandex: 'BRANDEX PRINTS',
-        geniusphere: 'GENIUSPHERE',
-        varsity: 'VARSITY TRIBE',
-        volunteering: 'HACKATHONS',
-        education: 'CAMPUS & STUDY',
+        all: 'Field Archive.',
+        brandex: 'Brandex Prints.',
+        geniusphere: 'Geniusphere.',
+        varsity: 'Varsity Tribe.',
+        volunteering: 'Hackathons.',
+        education: 'Campus & Study.',
       };
 
       function createPrintCard(m, idx, isLeft) {
         const rot = idx % 2 === 0 ? (isLeft ? '-rotate-1' : 'rotate-1') : (isLeft ? 'rotate-1' : '-rotate-1');
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `group relative w-full text-left bg-white rounded-xl border-2 border-[#141413] shadow-[4px_4px_0px_#141413] hover:shadow-[6px_6px_0px_#141413] hover:rotate-0 hover:-translate-y-0.5 transition-all duration-200 p-2.5 sm:p-3 flex items-center gap-3.5 cursor-pointer ${rot}`;
+        btn.className = `group relative w-full text-left bg-white rounded-xl shadow-[0_8px_22px_rgba(20,20,19,0.14)] hover:shadow-[0_14px_28px_rgba(20,20,19,0.2)] hover:rotate-0 hover:-translate-y-1 transition-all duration-200 p-3 flex items-center gap-3.5 cursor-pointer border border-[#141413]/10 ${rot}`;
         btn.innerHTML = `
-          <span class="nb-tape -top-2.5 left-1/2 -translate-x-1/2 scale-75" aria-hidden="true"></span>
-          <div class="w-24 sm:w-28 h-20 sm:h-24 shrink-0 rounded-lg overflow-hidden border-2 border-[#141413] bg-[#FAF6ED]">
+          <span class="nb-tape -top-2 left-1/2 -translate-x-1/2 scale-[0.65] opacity-75" aria-hidden="true"></span>
+          <div class="w-24 h-20 shrink-0 rounded-lg overflow-hidden bg-[#FAF6ED] shadow-inner">
             <img src="${m.src}" alt="${m.title.replace(/"/g, '&quot;')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
           </div>
           <div class="flex-1 min-w-0">
-            <span class="inline-block rounded-sm border border-dotted border-[#141413] ${m.bg} px-2 py-0.5 font-mono text-[8.5px] font-bold uppercase text-[#141413] mb-1">${m.tag}</span>
-            <h2 class="font-serif text-sm sm:text-base font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">${m.title}</h2>
-            <p class="text-[11px] text-[#4A4455] line-clamp-2 mt-0.5 leading-snug">${m.done}</p>
+            <span class="inline-block rounded-full ${m.bg} px-2.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-wider text-[#141413] mb-1">${m.tag}</span>
+            <h2 class="font-serif text-[15px] font-semibold text-[#141413] leading-snug group-hover:underline">${m.title}</h2>
+            <p class="text-[11px] text-[#4A4455] line-clamp-1 mt-0.5 leading-snug">${m.done}</p>
           </div>
         `;
         btn.addEventListener('click', () => {
@@ -274,65 +610,90 @@ const filters = [
         return btn;
       }
 
-      function renderSpread() {
-        const list = activeFilter === 'all'
-          ? allMoments
-          : allMoments.filter((m) => (m.cat || '').includes(activeFilter));
-
-        const perSpread = 4;
-        const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
-        currentSpread = Math.max(0, Math.min(totalSpreads - 1, currentSpread));
-
-        const slice = list.slice(currentSpread * perSpread, currentSpread * perSpread + perSpread);
-        const leftItems = slice.slice(0, 2);
-        const rightItems = slice.slice(2, 4);
-
-        if (leftEl) {
-          leftEl.innerHTML = '';
-          leftItems.forEach((m, i) => leftEl.appendChild(createPrintCard(m, i, true)));
+      function triggerPageTurn(dir, onSwap) {
+        onSwap();
+        if (!dir) return;
+        if (turnLeafEl && window.innerWidth >= 768) {
+          turnLeafEl.classList.remove('hidden', 'leaf-turn-next', 'leaf-turn-prev');
+          void turnLeafEl.offsetWidth;
+          turnLeafEl.classList.add(dir === 'next' ? 'leaf-turn-next' : 'leaf-turn-prev');
+          window.clearTimeout(turnLeafEl._end);
+          turnLeafEl._end = window.setTimeout(() => {
+            turnLeafEl.classList.add('hidden');
+            turnLeafEl.classList.remove('leaf-turn-next', 'leaf-turn-prev');
+          }, 740);
         }
+      }
 
-        if (rightEl) {
-          rightEl.innerHTML = '';
-          if (rightItems.length > 0) {
-            rightItems.forEach((m, i) => rightEl.appendChild(createPrintCard(m, i, false)));
+      function renderSpread(dir) {
+        triggerPageTurn(dir, () => {
+          const list = activeFilter === 'all'
+            ? allMoments
+            : allMoments.filter((m) => (m.cat || '').includes(activeFilter));
+
+          const hasIntro = activeFilter === 'all';
+          const perSpread = 4;
+          const photoSpreads = Math.max(1, Math.ceil(list.length / perSpread));
+          const totalSpreads = hasIntro ? 1 + photoSpreads : photoSpreads;
+          currentSpread = Math.max(0, Math.min(totalSpreads - 1, currentSpread));
+
+          if (hasIntro && currentSpread === 0) {
+            introEl?.classList.remove('hidden');
+            introEl?.classList.add('grid');
+            spreadEl?.classList.add('hidden');
+            spreadEl?.classList.remove('grid');
           } else {
-            const note = document.createElement('div');
-            note.className = 'rounded-2xl border-2 border-dashed border-[#141413]/25 bg-[#FAF6ED]/70 p-6 text-center space-y-2';
-            note.innerHTML = `
-              <p class="pp-marker text-2xl text-[#3B52E5] -rotate-2">End of Chapter</p>
-              <p class="font-serif text-sm text-[#4A4455]">Switch tabs above or flip back to browse more field prints.</p>
-            `;
-            rightEl.appendChild(note);
+            introEl?.classList.add('hidden');
+            introEl?.classList.remove('grid');
+            spreadEl?.classList.remove('hidden');
+            spreadEl?.classList.add('grid');
+
+            const photoIdx = hasIntro ? currentSpread - 1 : currentSpread;
+            const slice = list.slice(photoIdx * perSpread, photoIdx * perSpread + perSpread);
+            const leftItems = slice.slice(0, 2);
+            const rightItems = slice.slice(2, 4);
+
+            if (leftEl) {
+              leftEl.innerHTML = '';
+              leftItems.forEach((m, i) => leftEl.appendChild(createPrintCard(m, i, true)));
+            }
+
+            if (rightEl) {
+              rightEl.innerHTML = '';
+              if (rightItems.length > 0) {
+                rightItems.forEach((m, i) => rightEl.appendChild(createPrintCard(m, i, false)));
+              } else {
+                const note = document.createElement('div');
+                note.className = 'rounded-2xl border border-dashed border-[#141413]/20 bg-[#FAF6ED]/80 p-6 text-center space-y-2';
+                note.innerHTML = `<p class="pp-marker text-2xl text-[#3B52E5] -rotate-2">End of Chapter</p>`;
+                rightEl.appendChild(note);
+              }
+            }
+
+            if (badgeEl) badgeEl.textContent = 'SPREAD 0' + (currentSpread + 1);
+            if (headingEl) headingEl.textContent = headings[activeFilter] || 'Field Archive.';
+            if (counterEl) counterEl.textContent = '0' + (currentSpread + 1) + ' / 0' + totalSpreads;
           }
-        }
 
-        if (badgeEl) badgeEl.textContent = 'SPREAD 0' + (currentSpread + 1);
-        if (headingEl) headingEl.textContent = headings[activeFilter] || 'FIELD ARCHIVE';
-        if (counterEl) counterEl.textContent = '0' + (currentSpread + 1) + ' / 0' + totalSpreads;
-        if (prevBtn) prevBtn.disabled = currentSpread === 0;
-        if (nextBtn) nextBtn.disabled = currentSpread === totalSpreads - 1;
+          prevBtns.forEach((b) => { if (b) b.disabled = currentSpread === 0; });
+          nextBtns.forEach((b) => { if (b) b.disabled = currentSpread === totalSpreads - 1; });
 
-        if (dotsEl) {
-          dotsEl.innerHTML = '';
-          for (let i = 0; i < totalSpreads; i++) {
-            const d = document.createElement('button');
-            d.type = 'button';
-            d.textContent = 'Spread 0' + (i + 1);
-            d.className = `rounded-full border-2 border-[#141413] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#141413] cursor-pointer transition-transform hover:-translate-y-0.5 ${i === currentSpread ? 'bg-[#FBBF24] text-[#141413]' : 'bg-white/95 text-[#141413]'}`;
-            d.addEventListener('click', () => {
-              currentSpread = i;
-              renderSpread();
-            });
-            dotsEl.appendChild(d);
+          if (dotsEl) {
+            dotsEl.innerHTML = '';
+            for (let i = 0; i < totalSpreads; i++) {
+              const d = document.createElement('button');
+              d.type = 'button';
+              d.textContent = '0' + (i + 1);
+              d.className = `rounded-full border border-[#141413]/20 px-3 py-1 font-mono text-[10px] font-bold shadow-sm cursor-pointer transition-all ${i === currentSpread ? 'bg-[#F5D042] text-[#141413] scale-105' : 'bg-[#FAF6ED]/90 text-[#141413]/75 hover:bg-white'}`;
+              d.addEventListener('click', () => {
+                const dDir = i > currentSpread ? 'next' : i < currentSpread ? 'prev' : null;
+                currentSpread = i;
+                renderSpread(dDir);
+              });
+              dotsEl.appendChild(d);
+            }
           }
-        }
-
-        if (spreadEl) {
-          spreadEl.classList.remove('scrap-flip');
-          void spreadEl.offsetWidth;
-          spreadEl.classList.add('scrap-flip');
-        }
+        });
       }
 
       filterBtns.forEach((btn) => {
@@ -340,17 +701,17 @@ const filters = [
           activeFilter = btn.getAttribute('data-filter') || 'all';
           currentSpread = 0;
           filterBtns.forEach((b) => {
-            b.classList.remove('bg-[#FBBF24]');
-            b.classList.add('bg-[#FAF6ED]');
+            b.classList.remove('bg-[#F5D042]', 'text-[#141413]');
+            b.classList.add('bg-[#F4F0E6]/95', 'text-[#141413]/75');
           });
-          btn.classList.remove('bg-[#FAF6ED]');
-          btn.classList.add('bg-[#FBBF24]');
-          renderSpread();
+          btn.classList.remove('bg-[#F4F0E6]/95', 'text-[#141413]/75');
+          btn.classList.add('bg-[#F5D042]', 'text-[#141413]');
+          renderSpread('next');
         });
       });
 
-      prevBtn?.addEventListener('click', () => { currentSpread--; renderSpread(); });
-      nextBtn?.addEventListener('click', () => { currentSpread++; renderSpread(); });
+      prevBtns.forEach((b) => b?.addEventListener('click', () => { currentSpread--; renderSpread('prev'); }));
+      nextBtns.forEach((b) => b?.addEventListener('click', () => { currentSpread++; renderSpread('next'); }));
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -358,12 +719,47 @@ const filters = [
           return;
         }
         if (modal && !modal.classList.contains('hidden')) return;
-        if (e.key === 'ArrowRight') { currentSpread++; renderSpread(); }
-        if (e.key === 'ArrowLeft') { currentSpread--; renderSpread(); }
+        if (e.key === 'ArrowRight') { currentSpread++; renderSpread('next'); }
+        if (e.key === 'ArrowLeft') { currentSpread--; renderSpread('prev'); }
       });
 
       document.getElementById('nb-mm-close')?.addEventListener('click', () => modal?.classList.add('hidden'));
       modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      const closedWrap = document.getElementById('pp-closed-wrap');
+      const openWrap = document.getElementById('pp-open-wrap');
+      const openCoverBtn = document.getElementById('pp-open-cover');
+      const closeCoverBtn = document.getElementById('pp-close-cover');
+      const coverSwingEl = document.getElementById('pp-cover-swing');
+
+      openCoverBtn?.addEventListener('click', () => {
+        closedWrap?.classList.add('hidden');
+        openWrap?.classList.remove('hidden', 'cover-closing');
+        openWrap?.classList.remove('book-open-in');
+        void openWrap?.offsetWidth;
+        openWrap?.classList.add('book-open-in');
+
+        if (coverSwingEl && window.innerWidth >= 768) {
+          coverSwingEl.classList.remove('hidden', 'cover-swing-open');
+          void coverSwingEl.offsetWidth;
+          coverSwingEl.classList.add('cover-swing-open');
+          window.clearTimeout(coverSwingEl._t);
+          coverSwingEl._t = window.setTimeout(() => {
+            coverSwingEl.classList.add('hidden');
+            coverSwingEl.classList.remove('cover-swing-open');
+          }, 700);
+        }
+      });
+
+      closeCoverBtn?.addEventListener('click', () => {
+        openWrap?.classList.remove('book-open-in');
+        openWrap?.classList.add('cover-closing');
+        window.setTimeout(() => {
+          openWrap?.classList.add('hidden');
+          openWrap?.classList.remove('cover-closing');
+          closedWrap?.classList.remove('hidden');
+        }, 220);
+      });
 
       renderSpread();
     })();
