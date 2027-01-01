@@ -116,19 +116,19 @@ const filters = [
       <!-- ================= OPEN 2-PAGE PASSPORT ================= -->
       <div id="pp-open-wrap" class="hidden">
         <!-- Top Peeking Category Bookmark Tabs + Close Cover -->
-        <div class="flex items-end justify-between gap-2 -mb-1 relative z-10 px-3 sm:px-6">
-          <div class="flex flex-1 min-w-0 overflow-x-auto no-scrollbar items-end gap-1.5" id="nb-moments-filters">
+        <div class="flex items-end justify-between gap-1.5 -mb-1 relative z-10 px-2 sm:px-5">
+          <div class="flex flex-1 min-w-0 overflow-x-auto no-scrollbar items-end gap-1" id="nb-moments-filters">
             {filters.map((f, idx) => (
               <button
                 type="button"
-                class={`nb-mom-filter shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 border-[#132678]/60 px-2.5 sm:px-3 py-1.5 font-mono text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider transition-transform hover:-translate-y-0.5 cursor-pointer shadow-sm ${idx === 0 ? 'bg-[#F5D042] text-[#141413]' : 'bg-[#F4F0E6]/95 text-[#141413]/75'}`}
+                class={`nb-mom-filter shrink-0 whitespace-nowrap rounded-t-lg border border-b-0 border-[#132678]/60 px-2 sm:px-2.5 py-1.5 font-mono text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider transition-transform hover:-translate-y-0.5 cursor-pointer shadow-sm ${idx === 0 ? 'bg-[#F5D042] text-[#141413]' : 'bg-[#F4F0E6]/95 text-[#141413]/75'}`}
                 data-filter={f.key}
               >
                 {f.label}
               </button>
             ))}
           </div>
-          <button id="pp-close-cover" type="button" class="shrink-0 rounded-t-lg border border-b-0 border-[#132678]/60 bg-[#2D4089] text-[#E2E8F0] px-3 py-1.5 font-mono text-[9.5px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-transform cursor-pointer shadow-sm">
+          <button id="pp-close-cover" type="button" class="shrink-0 rounded-t-lg border border-b-0 border-[#132678]/60 bg-[#2D4089] text-[#E2E8F0] px-2.5 sm:px-3 py-1.5 font-mono text-[8.5px] sm:text-[9.5px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-transform cursor-pointer shadow-sm">
             Close ×
           </button>
         </div>
@@ -262,37 +262,51 @@ const filters = [
 
                     <div class="grid grid-cols-4 gap-2.5 mt-4 max-w-[300px]">
                       {[
-                        { m: 'JAN', sub: 'GENIUS', state: 'filled' },
-                        { m: 'FEB', sub: 'VARSITY', state: 'ring' },
+                        { m: 'JAN', sub: 'GENIUS', state: 'filled', href: '/geniusphere' },
+                        { m: 'FEB', sub: 'VARSITY', state: 'ring', href: '/zerodha' },
                         { m: 'MAR', sub: 'BUILD', state: 'muted' },
                         { m: 'APR', sub: 'TEACH', state: 'muted' },
-                        { m: 'MAY', sub: 'BRANDEX', state: 'filled' },
+                        { m: 'MAY', sub: 'BRANDEX', state: 'filled', href: '/brandex' },
                         { m: 'JUN', sub: 'SHIP', state: 'muted' },
                         { m: 'JUL', sub: 'AI LABS', state: 'muted' },
                         { m: 'AUG', sub: 'FINLIT', state: 'muted' },
-                        { m: 'SEP', sub: 'BCA', state: 'ring' },
-                        { m: 'OCT', sub: 'PESU MCA', state: 'filled' },
+                        { m: 'SEP', sub: 'BCA', state: 'ring', href: '/about' },
+                        { m: 'OCT', sub: 'PESU MCA', state: 'filled', href: '/about' },
                         { m: 'NOV', sub: 'CODE', state: 'muted' },
-                        { m: 'DEC', sub: '2026', state: 'ring' },
-                      ].map((item) => (
-                        <div
-                          class:list={[
-                            'aspect-square rounded-full flex flex-col items-center justify-center text-center p-0.5',
-                            item.state === 'filled' && 'bg-[#3B52E5] text-[#FAF6ED] ring-2 ring-[#3B52E5] ring-offset-2 ring-offset-[#F5F1E8]',
-                            item.state === 'ring' && 'border-2 border-[#3B52E5] text-[#3B52E5] bg-[#3B52E5]/5 ring-1 ring-[#3B52E5]/35 ring-offset-2 ring-offset-[#F5F1E8]',
-                            item.state === 'muted' && 'border border-dashed border-[#141413]/20 text-[#141413]/35',
-                          ]}
-                        >
-                          <span class="pp-display text-xs leading-none">{item.m}</span>
-                          <span class="font-mono text-[6.5px] tracking-wider uppercase mt-0.5 leading-none">{item.sub}</span>
-                        </div>
-                      ))}
+                        { m: 'DEC', sub: '2026', state: 'ring', href: '/now' },
+                      ].map((item) =>
+                        item.href ? (
+                          <a
+                            href={item.href}
+                            title={`Explore ${item.sub}`}
+                            class:list={[
+                              'aspect-square rounded-full flex flex-col items-center justify-center text-center p-0.5 transition-transform hover:scale-110 cursor-pointer',
+                              item.state === 'filled' && 'bg-[#3B52E5] text-[#FAF6ED] ring-2 ring-[#3B52E5] ring-offset-2 ring-offset-[#F5F1E8]',
+                              item.state === 'ring' && 'border-2 border-[#3B52E5] text-[#3B52E5] bg-[#3B52E5]/5 ring-1 ring-[#3B52E5]/35 ring-offset-2 ring-offset-[#F5F1E8]',
+                            ]}
+                          >
+                            <span class="pp-display text-xs leading-none">{item.m}</span>
+                            <span class="font-mono text-[6.5px] tracking-wider uppercase mt-0.5 leading-none">{item.sub}</span>
+                          </a>
+                        ) : (
+                          <div class="aspect-square rounded-full flex flex-col items-center justify-center text-center p-0.5 border border-dashed border-[#141413]/20 text-[#141413]/35">
+                            <span class="pp-display text-xs leading-none">{item.m}</span>
+                            <span class="font-mono text-[6.5px] tracking-wider uppercase mt-0.5 leading-none">{item.sub}</span>
+                          </div>
+                        )
+                      )}
                     </div>
                   </div>
 
+                  <!-- Flippable HELLO Sticker -->
                   <div class="mt-2 flex justify-end">
-                    <div class="w-44 rounded-lg bg-white p-1 shadow-[0_10px_22px_rgba(20,20,19,0.2)] -rotate-6 border border-[#141413]/10">
-                      <div class="rounded-md border-2 border-[#EF5B5B] overflow-hidden">
+                    <button
+                      id="pp-hello-flip"
+                      type="button"
+                      title="Tap to flip sticker"
+                      class="w-44 rounded-lg bg-white p-1 shadow-[0_10px_22px_rgba(20,20,19,0.2)] -rotate-6 hover:rotate-0 transition-transform duration-300 border border-[#141413]/10 cursor-pointer text-left"
+                    >
+                      <div id="pp-hello-front" class="rounded-md border-2 border-[#EF5B5B] overflow-hidden">
                         <div class="bg-[#EF5B5B] text-white text-center py-1">
                           <p class="pp-display text-base tracking-wide leading-none">HELLO</p>
                           <p class="text-[8px] font-medium tracking-wider opacity-90">my name is</p>
@@ -304,7 +318,12 @@ const filters = [
                           BUILDER · CLASS OF 2026
                         </div>
                       </div>
-                    </div>
+                      <div id="pp-hello-back" class="hidden rounded-md border-2 border-[#3B52E5] bg-[#FAF6ED] p-2.5 text-center space-y-1">
+                        <p class="font-mono text-[7px] font-bold uppercase tracking-widest text-[#3B52E5]">DIRECT CONTACT</p>
+                        <p class="font-mono text-[8px] font-bold text-[#141413] break-all">pavankumar@brandex.co.in</p>
+                        <p class="font-mono text-[7px] text-[#4A4455]">Bengaluru, India</p>
+                      </div>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -520,11 +539,11 @@ const filters = [
     }
     @keyframes leafTurnNext {
       0% {
-        opacity: 0.96;
+        opacity: 1;
         transform: perspective(1800px) rotateY(0deg);
       }
-      60% {
-        opacity: 0.85;
+      85% {
+        opacity: 1;
       }
       100% {
         opacity: 0;
@@ -533,11 +552,11 @@ const filters = [
     }
     @keyframes leafTurnPrev {
       0% {
-        opacity: 0.96;
+        opacity: 1;
         transform: perspective(1800px) rotateY(0deg);
       }
-      60% {
-        opacity: 0.85;
+      85% {
+        opacity: 1;
       }
       100% {
         opacity: 0;
@@ -759,6 +778,15 @@ const filters = [
           openWrap?.classList.remove('cover-closing');
           closedWrap?.classList.remove('hidden');
         }, 220);
+      });
+
+      const helloFlipBtn = document.getElementById('pp-hello-flip');
+      const helloFront = document.getElementById('pp-hello-front');
+      const helloBack = document.getElementById('pp-hello-back');
+      helloFlipBtn?.addEventListener('click', () => {
+        const isFront = !helloFront?.classList.contains('hidden');
+        helloFront?.classList.toggle('hidden', isFront);
+        helloBack?.classList.toggle('hidden', !isFront);
       });
 
       renderSpread();

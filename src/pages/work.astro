@@ -46,44 +46,49 @@ const spreads = [
       </p>
     </section>
 
-    <section class="space-y-10">
-      {spreads.map((s) => (
-        <article id={s.id} class={`nb-card nb-card-lg rounded-3xl ${s.bg} p-6 sm:p-10 space-y-6`}>
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-[#141413]/20">
-            <div class="space-y-1">
-              <span class="inline-block rounded-full bg-[#141413] text-[#FAF6ED] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider">{s.category}</span>
-              <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-[#141413] pt-2">{s.title}</h2>
+    <section class="divide-y-2 divide-[#141413]/20">
+      {spreads.map((s, idx) => (
+        <article id={s.id} class="py-10 sm:py-12 first:pt-2 space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2.5">
+                <span class={`inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#141413] ${s.bg} text-[11px] font-extrabold text-[#141413]`}>0{idx + 1}</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">{s.category}</span>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-[#141413] leading-tight">{s.title}</h2>
             </div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#141413]/80">{s.period}</span>
+            <span class="rounded-full border border-[#141413]/30 bg-[#FFF8EA] px-3.5 py-1 text-xs font-bold text-[#141413]">{s.period}</span>
           </div>
 
-          <p class="text-base sm:text-lg text-[#141413] leading-relaxed max-w-4xl">{s.thesis}</p>
+          <p class="font-serif text-lg sm:text-xl text-[#141413]/90 leading-relaxed max-w-4xl">{s.thesis}</p>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="rounded-2xl border-2 border-[#141413] bg-white p-5 space-y-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C]">The Challenge</span>
+          <!-- Clean 3-Column Hairline Editorial Split (No Nested Cards) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-[#141413]/20 pt-2">
+            <div class="md:pr-6 space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#EA580C]">The Challenge</span>
               <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{s.challenge}</p>
             </div>
-            <div class="rounded-2xl border-2 border-[#141413] bg-white p-5 space-y-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F766E]">The Solution</span>
+            <div class="md:px-6 space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#0F766E]">The Solution</span>
               <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{s.solution}</p>
             </div>
-            <div class="rounded-2xl border-2 border-[#141413] bg-white p-5 space-y-1.5">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">The Outcome</span>
+            <div class="md:pl-6 space-y-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#141413]">The Outcome</span>
               <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{s.outcome}</p>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
+          <!-- Inline Metrics Strip + CTA -->
+          <div class={`rounded-2xl ${s.bg} border border-[#141413]/25 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4`}>
+            <div class="flex flex-wrap items-center gap-x-8 gap-y-2">
               {s.metrics.map((m) => (
-                <div class="rounded-xl border-2 border-[#141413] bg-white px-3.5 py-2.5">
-                  <span class="block text-[10px] font-bold uppercase text-[#4A4455]">{m.label}</span>
-                  <span class="block text-xs sm:text-sm font-extrabold text-[#141413] mt-0.5">{m.val}</span>
+                <div>
+                  <span class="block text-[9.5px] font-extrabold uppercase tracking-wider text-[#141413]/65">{m.label}</span>
+                  <span class="block text-xs sm:text-sm font-extrabold text-[#141413]">{m.val}</span>
                 </div>
               ))}
             </div>
-            <a href={s.href} class="nb-btn bg-[#141413] text-[#FAF6ED] shrink-0">Inspect Deep Dive →</a>
+            <a href={s.href} class="nb-btn bg-[#141413] text-[#FAF6ED] text-xs py-2 px-4 shrink-0">Inspect Deep Dive →</a>
           </div>
         </article>
       ))}

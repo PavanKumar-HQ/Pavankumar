@@ -14,50 +14,49 @@ import { NOTES } from '../../data/site';
       </p>
     </section>
 
-    <!-- Image-1 Split Interactive Reader -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-5 space-y-3" id="nb-notes-list">
+    <!-- Clean Editorial Index + Paper Reading Sheet -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div class="lg:col-span-5 divide-y-2 divide-[#141413]/15 border-y-2 border-[#141413]/15" id="nb-notes-list">
         {NOTES.map((n, idx) => (
           <button
             type="button"
-            class={`nb-np-tab w-full text-left rounded-2xl border-2 border-[#141413] shadow-[4px_4px_0px_#141413] p-4 flex items-center justify-between gap-3 transition-all cursor-pointer ${idx === 0 ? 'bg-[#DDD6FE]' : 'bg-white hover:bg-[#FFF8EA]'}`}
+            class={`nb-np-tab w-full text-left py-4 px-3.5 flex items-start justify-between gap-3 transition-colors cursor-pointer ${idx === 0 ? 'bg-[#FEF08A]/70' : 'bg-transparent hover:bg-[#FFF8EA]'}`}
             data-slug={n.slug}
           >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="rounded-lg bg-[#141413] text-[#FAF6ED] px-2.5 py-1 text-[11px] font-extrabold shrink-0">N-{n.num}</span>
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="mt-0.5 rounded-md bg-[#141413] text-[#FAF6ED] px-2 py-0.5 text-[10px] font-extrabold shrink-0">N-{n.num}</span>
               <div class="min-w-0">
-                <p class="text-sm font-bold text-[#141413] truncate">{n.title}</p>
-                <p class="text-xs text-[#4A4455] truncate">{n.readTime}</p>
+                <p class="font-serif text-base font-bold text-[#141413] leading-snug">{n.title}</p>
+                <p class="text-[11px] font-bold text-[#4A4455] mt-1">{n.catLabel} · {n.readTime}</p>
               </div>
             </div>
-            <span class="rounded-full border border-[#141413] bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shrink-0 hidden sm:inline-block">{n.catLabel}</span>
           </button>
         ))}
       </div>
 
-      <div class="lg:col-span-7 nb-card nb-card-lg relative rounded-3xl p-6 sm:p-8 pt-9 space-y-5">
-        <span class="nb-tape -top-3 left-1/2 -translate-x-1/2" aria-hidden="true"></span>
+      <div class="lg:col-span-7 relative rounded-2xl bg-[#FFF8EA] border border-[#141413]/15 shadow-[0_14px_34px_rgba(20,20,19,0.08)] p-6 sm:p-9 space-y-6">
+        <span class="nb-tape -top-3 left-1/2 -translate-x-1/2 opacity-80" aria-hidden="true"></span>
         <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#141413]/15">
-          <span id="nb-np-cat" class="rounded-full border-2 border-[#141413] bg-[#BBF7D0] px-3 py-0.5 text-[11px] font-extrabold uppercase text-[#141413]">{NOTES[0].catLabel}</span>
+          <span id="nb-np-cat" class="rounded-full border border-[#141413] bg-[#BBF7D0] px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413]">{NOTES[0].catLabel}</span>
           <span id="nb-np-vol" class="text-xs font-bold text-[#4A4455] uppercase">Note {NOTES[0].num} · {NOTES[0].readTime}</span>
         </div>
 
-        <h2 id="nb-np-title" class="font-serif text-2xl sm:text-4xl font-bold uppercase tracking-tight text-[#141413] leading-[1.08]">
+        <h2 id="nb-np-title" class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-[#141413] leading-[1.12]">
           {NOTES[0].title}
         </h2>
 
-        <div class="rounded-2xl border-2 border-[#141413] bg-[#EDE9FE] p-4 sm:p-5 space-y-1.5">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#5B21B6]">Summary</p>
-          <p id="nb-np-summary" class="text-sm sm:text-base text-[#141413] leading-relaxed">{NOTES[0].summary}</p>
-        </div>
+        <blockquote class="border-l-4 border-[#141413] pl-4 py-1 space-y-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Summary</p>
+          <p id="nb-np-summary" class="font-serif text-base sm:text-lg text-[#141413]/90 leading-relaxed">{NOTES[0].summary}</p>
+        </blockquote>
 
-        <div class="space-y-2.5">
-          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Key Ideas &amp; Takeaways:</p>
-          <div id="nb-np-points" class="space-y-2">
+        <div class="space-y-3 pt-1">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Key Ideas &amp; Takeaways</p>
+          <div id="nb-np-points" class="space-y-2.5 divide-y divide-[#141413]/10">
             {NOTES[0].paragraphs.map((p) => (
-              <div class="rounded-xl border border-[#141413]/30 bg-[#FFF8EA] px-4 py-3 text-xs sm:text-sm text-[#141413] leading-relaxed">
-                • {p}
-              </div>
+              <p class="pt-2.5 first:pt-0 text-xs sm:text-sm text-[#4A4455] leading-relaxed">
+                — {p}
+              </p>
             ))}
           </div>
         </div>
@@ -84,15 +83,15 @@ import { NOTES } from '../../data/site';
           const slug = tab.getAttribute('data-slug');
           const n = NOTES.find((x) => x.slug === slug);
           if (!n) return;
-          tabs.forEach((t) => { t.classList.remove('bg-[#DDD6FE]'); t.classList.add('bg-white'); });
-          tab.classList.remove('bg-white'); tab.classList.add('bg-[#DDD6FE]');
+          tabs.forEach((t) => { t.classList.remove('bg-[#FEF08A]/70'); t.classList.add('bg-transparent'); });
+          tab.classList.remove('bg-transparent'); tab.classList.add('bg-[#FEF08A]/70');
           if (cat) cat.textContent = n.catLabel;
           if (vol) vol.textContent = `Note ${n.num} · ${n.readTime}`;
           if (title) title.textContent = n.title;
           if (summary) summary.textContent = n.summary;
           if (points) {
             points.innerHTML = n.paragraphs
-              .map((p) => `<div class="rounded-xl border border-[#141413]/30 bg-[#FFF8EA] px-4 py-3 text-xs sm:text-sm text-[#141413] leading-relaxed">• ${p}</div>`)
+              .map((p) => `<p class="pt-2.5 first:pt-0 text-xs sm:text-sm text-[#4A4455] leading-relaxed">— ${p}</p>`)
               .join('');
           }
           if (link) link.href = `/notes/${n.slug}`;

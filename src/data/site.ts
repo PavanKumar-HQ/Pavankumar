@@ -10,7 +10,7 @@ export const PROFILE = {
   githubHandle: 'PavanKumar-HQ',
   linkedinUrl: 'https://www.linkedin.com/in/pavankumarofficialcareers/',
   brandexUrl: 'https://www.brandex.co.in',
-  portrait: '/media/hero-portrait.jpg',
+  portrait: '/media/hero-portrait.webp',
 };
 
 export const VENTURES = [
@@ -108,7 +108,7 @@ export const EDUCATION = [
     period: 'Oct 2026 – Present',
     status: 'Active',
     accent: 'bg-[#BBF7D0]',
-    logo: '/media/pesu-logo.png',
+    logo: '/media/pesu-logo.webp',
     tags: ['Computer Programming', 'MCA', 'Bengaluru'],
   },
   {
@@ -118,7 +118,7 @@ export const EDUCATION = [
     period: 'Aug 2023 – Sep 2026',
     status: 'Completed',
     accent: 'bg-[#FEF08A]',
-    logo: '/media/kle-logo.png',
+    logo: '/media/kle-logo.webp',
     tags: ['BCA', 'Computer Applications'],
   },
   {
@@ -128,7 +128,7 @@ export const EDUCATION = [
     period: 'Jun 2021 – Feb 2023',
     status: 'Completed',
     accent: 'bg-[#BAE6FD]',
-    logo: '/media/kle-logo.png',
+    logo: '/media/kle-logo.webp',
     tags: ['PCMB', 'Science'],
   },
   {
@@ -138,7 +138,7 @@ export const EDUCATION = [
     period: 'Jan 2011 – Feb 2020',
     status: 'Completed',
     accent: 'bg-[#DDD6FE]',
-    logo: '/media/mount-senoria-logo.jpg',
+    logo: '/media/mount-senoria-logo.webp',
     tags: ['ICSE', 'High School'],
   },
 ];
@@ -148,42 +148,42 @@ export const CERTIFICATES = [
     title: 'Build Your Generative AI Productivity Skills',
     issuer: 'Microsoft & LinkedIn',
     meta: 'Verified Credential',
-    image: '/media/cert-cybersecurity.jpg',
+    image: '/media/cert-cybersecurity.webp',
     url: 'https://www.linkedin.com/learning/certificates/488485fc38ef76fca03c9d3eab26e7260b1aa2de317709e1c1422542bdefab76',
   },
   {
     title: 'Career Essentials in Cybersecurity',
     issuer: 'Microsoft & LinkedIn',
     meta: 'Jun 2024',
-    image: '/media/cert-genai-productivity.jpg',
+    image: '/media/cert-genai-productivity.webp',
     url: 'https://www.linkedin.com/learning/certificates/84ac74d95c815dda8a24162901ff7bad1e5a41de60234da782b019c0d3389b4b',
   },
   {
     title: 'Generative AI for Educators',
     issuer: 'Google',
     meta: 'Jun 2025 · Score 83 · ID 391448388',
-    image: '/media/cert-google-genai-educators-full.jpg',
+    image: '/media/cert-google-genai-educators-full.webp',
     url: 'https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480',
   },
   {
     title: 'Google AI for K12 Educators',
     issuer: 'Google',
     meta: 'Jun 2025 · Score 89 · ID 391506670',
-    image: '/media/cert-google-k12-full.jpg',
+    image: '/media/cert-google-k12-full.webp',
     url: 'https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480',
   },
   {
     title: 'Google AI for Higher Education',
     issuer: 'Google',
     meta: 'Jun 2025 · Score 75 · ID 391509643',
-    image: '/media/cert-google-higher-ed-full.jpg',
+    image: '/media/cert-google-higher-ed-full.webp',
     url: 'https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480',
   },
   {
     title: 'I Teach AI Responsibly',
     issuer: 'Google',
     meta: 'Jun 2025 · ID 391512276',
-    image: '/media/cert-google-responsible-ai-full.png',
+    image: '/media/cert-google-responsible-ai-full.webp',
     url: 'https://skillshop.exceedlms.com/profiles/4ffe8b6621ed4db78c38a2658f333480',
   },
 ];
@@ -195,7 +195,7 @@ export const INTERNSHIPS = [
     role: 'AIML Intern',
     period: 'Nov 2025 (1 month)',
     bg: 'bg-[#FEF08A]',
-    logo: '/media/epicminds-logo.png',
+    logo: '/media/epicminds-logo.webp',
     summary:
       'Prepared design and requirement documents, reviewed technical flows and project structure, and supported development and testing tasks.',
     challenge:
@@ -217,7 +217,7 @@ export const INTERNSHIPS = [
     role: 'AI Research Intern',
     period: 'Jul – Oct 2025 (4 months)',
     bg: 'bg-[#DDD6FE]',
-    logo: '/media/sanna-logo.png',
+    logo: '/media/sanna-logo.webp',
     summary:
       'Worked on client outreach through cold calls and emails, and explored how AI tools enhance business communication and client engagement.',
     challenge:
@@ -254,7 +254,7 @@ export const VOLUNTEERING_TABS = [
     desc: 'Community-led peer learning, collaborative problem solving, and hands-on student engagement through interactive coding sessions.',
     tags: ['Peer Learning', 'Collaboration', 'Live Demos'],
     bg: 'bg-[#FEF08A]',
-    img: '/media/stage-session.jpg',
+    img: '/media/stage-session.webp',
   },
   {
     id: 'geniusphere',
@@ -285,7 +285,7 @@ export const MOMENTS = [
     cat: 'brandex',
     tag: 'BRANDEX',
     bg: 'bg-[#BAE6FD]',
-    src: '/media/brandex-strategy.jpg',
+    src: '/media/brandex-strategy.webp',
     done: 'Mapped end-to-end operational workflows, separating deterministic validation from LLM extraction.',
     outcome: 'Delivered a cleaner, audit-friendly pipeline ready for daily use.',
   },
@@ -335,7 +335,7 @@ export const MOMENTS = [
     cat: 'geniusphere',
     tag: 'GENIUSPHERE',
     bg: 'bg-[#FEF08A]',
-    src: '/media/stage-session.jpg',
+    src: '/media/stage-session.webp',
     done: 'On-stage and classroom sessions making complex technology ideas easier to understand.',
     outcome: 'Turned abstract concepts into practical, relatable classroom conversations.',
   },
@@ -423,7 +423,7 @@ export const NOTES = [
     summary:
       'Deterministic validation in document-to-itinerary workflows matters more than clever prompts.',
     quote: 'A demo only has to work once on stage. Production software has to handle messy scans at 9 PM.',
-    image: '/media/brandex-strategy.jpg',
+    image: '/media/brandex-strategy.webp',
     paragraphs: [
       'A demo only has to work once on stage. Production software has to handle messy scans, unexpected date formats, and tired teams at 9 PM.',
       'While building document-to-itinerary workflows at Brandex, I learned quickly that deterministic validation, structured schemas, and clean fallback review steps beat clever prompts every single time.',
@@ -460,7 +460,7 @@ export const NOTES = [
     summary:
       'Mental models from reading balance sheets, compounding curves, and framing candid street moments.',
     quote: 'Engineering teaches systems; finance teaches incentives; photography teaches restraint.',
-    image: '/media/stage-session.jpg',
+    image: '/media/stage-session.webp',
     paragraphs: [
       'Engineering teaches you how systems work. Finance teaches you why incentives, risk, and compounding decide whether those systems survive.',
       'Photography trains your eye for framing, restraint, and knowing what to leave out — the exact same discipline behind good product UI.',
@@ -473,42 +473,42 @@ export const BOOKS = [
   {
     title: 'Atomic Habits',
     author: 'James Clear',
-    spine: '/media/spine-atomic-habits.png',
+    spine: '/media/spine-atomic-habits.webp',
     height: 256,
     note: 'Systems beat goals — small repeatable habits compound faster than willpower.',
   },
   {
     title: 'The Psychology of Money',
     author: 'Morgan Housel',
-    spine: '/media/spine-psych-money.png',
+    spine: '/media/spine-psych-money.webp',
     height: 248,
     note: 'Wealth is mostly behavior, patience, and surviving long enough for compounding to work.',
   },
   {
     title: 'Shoe Dog',
     author: 'Phil Knight',
-    spine: '/media/spine-shoe-dog.png',
+    spine: '/media/spine-shoe-dog.webp',
     height: 264,
     note: 'An honest look at how messy, uncertain, and human building a real company actually is.',
   },
   {
     title: 'Zero to One',
     author: 'Peter Thiel',
-    spine: '/media/spine-zero-to-one.png',
+    spine: '/media/spine-zero-to-one.webp',
     height: 242,
     note: 'Contrarian thinking and building products that create genuinely new value.',
   },
   {
     title: 'Steve Jobs',
     author: 'Walter Isaacson',
-    spine: '/media/spine-steve-jobs.png',
+    spine: '/media/spine-steve-jobs.webp',
     height: 278,
     note: "Taste, craft, and staying obsessive about the tiny details people feel even when they can't name them.",
   },
   {
     title: 'Meditations',
     author: 'Marcus Aurelius',
-    spine: '/media/spine-meditations.png',
+    spine: '/media/spine-meditations.webp',
     height: 250,
     note: 'Practical calm for noisy days — focus on what you control and keep moving.',
   },
@@ -608,7 +608,7 @@ export const JOURNEY = [
     period: 'Jan 2024 – Present • Bengaluru',
     theme: 'Founder & MD',
     bg: 'bg-[#BBF7D0]',
-    image: '/media/stage-session.jpg',
+    image: '/media/stage-session.webp',
     caption: 'Bengaluru • Geniusphere workshops & unplugged CS',
     summary: 'Founded Geniusphere to make learning practical — empowering students with Technology, Finance, and Professional skills.',
     facts: [
@@ -624,7 +624,7 @@ export const JOURNEY = [
     period: 'Jul – Nov 2025 • Bengaluru',
     theme: 'Industry Internships',
     bg: 'bg-[#FECDD3]',
-    image: '/media/brandex-strategy.jpg',
+    image: '/media/brandex-strategy.webp',
     caption: 'Bengaluru • AI Research & AIML Internships',
     summary: 'Interned at Sanna Innovations (AI Research Intern, Jul–Oct 2025) and Epicminds Information Technology (AIML Intern, Nov 2025).',
     facts: [

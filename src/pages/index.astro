@@ -288,28 +288,47 @@ const featuredMoments = MOMENTS.slice(0, 4);
       </a>
     </div>
 
-    <!-- Varied-Size Asymmetric Editorial Grid (1 Lead Feature + 2 Compact Side Cards) -->
+    <!-- Varied-Size Asymmetric Editorial Grid (Tactile Passport Teaser + 2 Compact Side Cards) -->
     <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      {featuredMoments[0] && (
-        <a href="/moments" class="lg:col-span-7 nb-card nb-card-hover group rounded-3xl p-4 sm:p-6 bg-[#FFF8EA] flex flex-col justify-between gap-4">
-          <div class="space-y-4">
-            <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
-              <img src={featuredMoments[0].src} alt={featuredMoments[0].title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" decoding="async" />
-              <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${featuredMoments[0].bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{featuredMoments[0].tag}</span>
-            </div>
-            <div class="space-y-1.5 px-1">
-              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#141413] leading-snug group-hover:underline">{featuredMoments[0].title}</h3>
-              <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{featuredMoments[0].done}</p>
-            </div>
+      <a href="/moments" class="lg:col-span-7 group relative rounded-3xl border-2 border-[#141413] shadow-[6px_6px_0px_#141413] hover:-translate-y-1 hover:shadow-[8px_8px_0px_#141413] transition-all overflow-hidden bg-[#467A56] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <!-- Subtle Cutting Mat Grid -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+        <!-- Mini Closed Builder Passport -->
+        <div class="relative z-10 shrink-0">
+          <div aria-hidden="true" class="absolute -top-3 left-5 w-20 h-8 rounded-t bg-[#E0F2FE] border border-[#141413]/20 -rotate-3 px-2 pt-1">
+            <span class="font-serif text-[8px] font-bold text-[#141413] block">Greetings from</span>
           </div>
-          <div class="px-1 pt-3 border-t border-[#141413]/15 flex items-center justify-between gap-3">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Featured Session</span>
-            <span class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
-              Inspect Story →
+          <div class="relative w-40 sm:w-44 aspect-[3/4] rounded-l-md rounded-r-2xl bg-[#2D4089] border border-[#1B2961] p-3.5 shadow-[0_18px_32px_rgba(8,16,28,0.45)] -rotate-2 group-hover:rotate-0 group-hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between items-center text-center">
+            <span aria-hidden="true" class="absolute inset-y-0 left-2.5 w-[2px] bg-[#162152]/65"></span>
+            <div class="w-full flex items-start justify-between pl-1.5">
+              <span class="font-mono text-[6px] tracking-widest text-[#E2E8F0]/75">BLR</span>
+              <span class="font-sans text-[11px] font-extrabold leading-none text-[#E2E8F0]">BUILDER<br/>PASSPORT</span>
+              <span class="font-mono text-[6px] text-[#E2E8F0]/75">26</span>
+            </div>
+            <div class="w-16 h-16 rounded-full border border-dashed border-[#B8C4E8]/45 flex items-center justify-center">
+              <span class="font-mono text-[8px] font-bold text-[#B8C4E8] tracking-widest">P · S</span>
+            </div>
+            <span class="font-mono text-[7px] tracking-[0.2em] text-[#E2E8F0]/85">PAVAN KUMAR.S</span>
+          </div>
+        </div>
+
+        <!-- Copy + CTA -->
+        <div class="relative z-10 flex-1 text-center sm:text-left space-y-3 text-[#FAF6ED]">
+          <span class="inline-block rounded-full bg-[#FBBF24] text-[#141413] border border-[#141413] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">Interactive Field Scrapbook</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+            Flip through my Builder Passport &amp; field moments.
+          </h3>
+          <p class="text-xs sm:text-sm text-[#FAF6ED]/85 leading-relaxed">
+            Workshops, Brandex sprints, hackathons, and campus memories — packaged as a tactile 2-page scrapbook.
+          </p>
+          <div class="pt-1">
+            <span class="inline-flex items-center gap-2 rounded-full bg-[#FAF6ED] text-[#141413] border-2 border-[#141413] px-4 py-2 text-xs font-extrabold uppercase tracking-wider shadow-[3px_3px_0px_#141413] group-hover:bg-[#FBBF24] transition-colors">
+              Tap to Open Passport ↗
             </span>
           </div>
-        </a>
-      )}
+        </div>
+      </a>
 
       <div class="lg:col-span-5 flex flex-col gap-3.5 sm:gap-5 justify-between">
         {featuredMoments.slice(1, 3).map((m) => (
@@ -630,7 +649,7 @@ const featuredMoments = MOMENTS.slice(0, 4);
       </div>
 
       <div class="lg:col-span-7 relative pt-6 lg:pt-0">
-        <img src="/media/mascot-star.png" alt="Star mascot" class="pointer-events-none select-none absolute -top-3 lg:-top-9 right-6 z-20 w-16 sm:w-20 h-auto drop-shadow-md" />
+        <img src="/media/mascot-star.webp" alt="Star mascot" class="pointer-events-none select-none absolute -top-3 lg:-top-9 right-6 z-20 w-16 sm:w-20 h-auto drop-shadow-md" />
         <form id="nb-contact-form" class="nb-card nb-card-lg relative z-10 rounded-3xl overflow-hidden">
           <div class="h-2 w-full border-b-2 border-[#141413]" style="background:repeating-linear-gradient(90deg, #FBBF24 0 28px, #FFFFFF 28px 36px, #141413 36px 64px, #FFFFFF 64px 72px);"></div>
           <div class="p-6 sm:p-8 space-y-6">

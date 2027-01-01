@@ -15,10 +15,10 @@ import {
       <div class="relative max-w-4xl mx-auto">
         <div class="relative z-0 flex items-end justify-between px-4 sm:px-10 -mb-6 sm:-mb-7 pointer-events-none">
           <button id="nb-mascot-left" type="button" class="pointer-events-auto relative cursor-pointer focus:outline-none transition-transform duration-300 hover:-translate-y-1" aria-label="Detective mascot">
-            <img src="/media/mascot-detective.png" alt="Peeking detective mascot" class="w-[96px] sm:w-[116px] h-auto block select-none" draggable="false" />
+            <img src="/media/mascot-detective.webp" alt="Peeking detective mascot" class="w-[96px] sm:w-[116px] h-auto block select-none" draggable="false" />
           </button>
           <button id="nb-mascot-right" type="button" class="pointer-events-auto relative cursor-pointer focus:outline-none transition-transform duration-300 hover:-translate-y-1" aria-label="Star mascot">
-            <img src="/media/mascot-star.png" alt="Peeking star mascot" class="w-[88px] sm:w-[104px] h-auto block select-none" draggable="false" />
+            <img src="/media/mascot-star.webp" alt="Peeking star mascot" class="w-[88px] sm:w-[104px] h-auto block select-none" draggable="false" />
           </button>
         </div>
 
@@ -46,9 +46,9 @@ import {
       </div>
     </section>
 
-    <!-- 2. EDUCATION -->
-    <section class="space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+    <!-- 2. EDUCATION (Editorial Ledger Rows — No Card Grid) -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4 pb-3 border-b-2 border-[#141413]">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Education</h2>
         <a href={PROFILE.orcidUrl} target="_blank" rel="noopener noreferrer" class="nb-pill nb-pill-hover bg-[#141413] text-[#FAF6ED] px-4 py-1.5 text-xs font-bold">
           <span class="opacity-70">ORCID</span>
@@ -57,26 +57,26 @@ import {
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+      <div class="divide-y-2 divide-[#141413]/15">
         {EDUCATION.map((ed) => (
-          <div class="nb-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3">
-            <div class="flex items-center justify-between gap-3">
-              <div class={`h-10 w-12 sm:h-12 sm:w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
+          <div class="group py-4 sm:py-5 px-2 -mx-2 rounded-xl hover:bg-[#FFF8EA] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-4 min-w-0">
+              <div class={`h-11 w-12 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
                 <img src={ed.logo} alt={ed.school} class="h-full w-full object-contain" />
               </div>
-              <span class={`rounded-full border border-[#141413] ${ed.accent} px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#141413] whitespace-nowrap shrink-0`}>{ed.period}</span>
+              <div class="min-w-0">
+                <h3 class="text-base sm:text-lg font-bold text-[#141413] leading-snug">{ed.school}</h3>
+                <p class="text-xs sm:text-sm text-[#4A4455] mt-0.5 leading-snug">{ed.degree}</p>
+              </div>
             </div>
-            <div>
-              <h3 class="text-sm sm:text-base font-bold text-[#141413] leading-snug">{ed.school}</h3>
-              <p class="text-xs sm:text-sm text-[#4A4455] mt-0.5 leading-snug">{ed.degree}</p>
-            </div>
+            <span class={`self-start sm:self-center rounded-full border border-[#141413] ${ed.accent} px-3 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#141413] whitespace-nowrap shrink-0`}>{ed.period}</span>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- 3. CERTIFICATES (Swipeable on Mobile, 3-Column Framed Gallery on Desktop) -->
-    <section id="certificates" class="space-y-3 sm:space-y-4">
+    <!-- 3. CERTIFICATES (Pinned Wall Strip — Distinct from Ledger & Internships) -->
+    <section id="certificates" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Certificates</h2>
         <span class="text-[11px] sm:text-xs font-bold text-[#4A4455]">
@@ -84,67 +84,76 @@ import {
           <span class="hidden sm:inline">Tap any certificate to inspect</span>
         </span>
       </div>
-      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 no-scrollbar">
-        {CERTIFICATES.map((c) => (
-          <div class="nb-card nb-card-hover w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl p-3 flex flex-col justify-between gap-2.5 bg-[#FFF8EA]">
-            <button type="button" class="nb-cert-open text-left cursor-pointer group space-y-2.5" data-csrc={c.image} data-ctitle={c.title} data-curl={c.url}>
-              <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border-2 border-[#141413] bg-white p-2 flex items-center justify-center">
-                <img src={c.image} alt={c.title} loading="lazy" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4 pt-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 no-scrollbar">
+        {CERTIFICATES.map((c, idx) => {
+          const tilt = idx % 3 === 0 ? 'sm:-rotate-1' : idx % 3 === 1 ? 'sm:rotate-1' : 'sm:-rotate-[0.5deg]';
+          return (
+            <div class={`relative w-[76vw] max-w-[285px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-xl bg-white p-3 shadow-[0_10px_24px_rgba(20,20,19,0.12)] border border-[#141413]/15 hover:rotate-0 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-2.5 ${tilt}`}>
+              <span class="nb-tape -top-2.5 left-1/2 -translate-x-1/2 scale-75 opacity-80" aria-hidden="true"></span>
+              <button type="button" class="nb-cert-open text-left cursor-pointer group space-y-2.5" data-csrc={c.image} data-ctitle={c.title} data-curl={c.url}>
+                <div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#FAF6ED] p-2 flex items-center justify-center">
+                  <img src={c.image} alt={c.title} loading="lazy" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
+                </div>
+                <div class="px-1">
+                  <p class="font-serif text-sm font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">{c.title}</p>
+                  <p class="text-[11px] font-medium text-[#4A4455] mt-1 truncate">{c.issuer} · {c.meta}</p>
+                </div>
+              </button>
+              <div class="px-1 pt-2 border-t border-dashed border-[#141413]/15 flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Verified</span>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-[#141413] hover:underline">Verify ↗</a>
               </div>
-              <div class="px-1">
-                <p class="text-sm font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">{c.title}</p>
-                <p class="text-[11px] font-medium text-[#4A4455] mt-1 truncate">{c.issuer} · {c.meta}</p>
-              </div>
-            </button>
-            <div class="px-1 pt-2 border-t border-[#141413]/15 flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">Verified</span>
-              <a href={c.url} target="_blank" rel="noopener noreferrer" class="nb-pill nb-pill-hover bg-[#FEF08A] px-3 py-1 text-[11px] font-extrabold text-[#141413]">Verify ↗</a>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
 
-    <!-- 4. INTERNSHIPS (Clean Full-Width Header + Body Layout) -->
-    <section id="internships" class="space-y-4">
-      <div class="flex items-center justify-between gap-4">
+    <!-- 4. INTERNSHIPS (Clean Open Editorial Split) -->
+    <section id="internships" class="space-y-5">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b-2 border-[#141413]">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Internships</h2>
         <a href="/work" class="text-xs font-extrabold text-[#141413] hover:underline">View spreads →</a>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="divide-y-2 divide-[#141413]/15">
         {INTERNSHIPS.map((it) => (
-          <a href={`/work#${it.id}`} class={`nb-card nb-card-hover rounded-3xl ${it.bg} p-6 flex flex-col justify-between gap-4`}>
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-[#141413]/15">
-              <div class="bg-white border-2 border-[#141413] rounded-xl px-3 py-1.5 inline-flex items-center justify-center shrink-0">
-                <img src={it.logo} alt={it.company} class="h-6 w-auto object-contain" />
+          <a
+            href={`/work#${it.id}`}
+            class="group py-5 px-2 -mx-2 rounded-xl hover:bg-[#FFF8EA] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-start"
+          >
+            <div class="md:col-span-5 flex items-center gap-3.5">
+              <div class={`h-11 w-14 rounded-xl ${it.bg} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
+                <img src={it.logo} alt={it.company} class="h-full w-full object-contain" />
               </div>
-              <span class="rounded-full bg-white border-2 border-[#141413] px-3 py-1 text-[11px] font-extrabold text-[#141413] shrink-0">{it.period}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#141413]">{it.company}</p>
+                <span class="inline-block mt-1 rounded-full border border-[#141413]/30 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#4A4455] whitespace-nowrap">{it.period}</span>
+              </div>
             </div>
-            <div class="space-y-1.5">
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#141413] leading-snug">{it.role}</h3>
-              <p class="text-xs font-extrabold uppercase tracking-wider text-[#141413]/75">{it.company}</p>
-              <p class="text-xs sm:text-sm text-[#141413]/90 pt-1 leading-relaxed">{it.summary}</p>
+            <div class="md:col-span-7">
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#141413] leading-snug group-hover:underline">{it.role}</h3>
+              <p class="text-xs sm:text-sm text-[#4A4455] mt-1 leading-relaxed">{it.summary}</p>
             </div>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- 4B. SKILLS & LANGUAGES -->
-    <section class="nb-card rounded-3xl bg-[#FFF8EA] p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <div class="space-y-2.5">
+    <!-- 4B. SKILLS & LANGUAGES (Open Typographic Split — No Outer Card) -->
+    <section class="py-6 border-y-2 border-dashed border-[#141413]/25 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10">
+      <div class="space-y-3 sm:pr-6 sm:border-r-2 sm:border-dashed sm:border-[#141413]/20">
         <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#4A4455]">Core Strengths</h3>
         <div class="flex flex-wrap gap-2">
           {['Training Workshops', 'Product Analysis', 'Workflow Automation', 'Teamwork'].map((sk) => (
-            <span class="rounded-full bg-white border-2 border-[#141413] px-3 py-1 text-xs font-bold text-[#141413]">{sk}</span>
+            <span class="rounded-full bg-[#FEF08A] border border-[#141413] px-3.5 py-1 text-xs font-bold text-[#141413]">{sk}</span>
           ))}
         </div>
       </div>
-      <div class="space-y-2.5">
+      <div class="space-y-3">
         <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#4A4455]">Languages</h3>
         <div class="flex flex-wrap gap-2">
           {['English (Professional)', 'Telugu (Native)', 'Kannada', 'Tamil'].map((lang) => (
-            <span class="rounded-full bg-white border-2 border-[#141413] px-3 py-1 text-xs font-bold text-[#141413]">{lang}</span>
+            <span class="rounded-full bg-white border border-[#141413] px-3.5 py-1 text-xs font-bold text-[#141413]">{lang}</span>
           ))}
         </div>
       </div>
