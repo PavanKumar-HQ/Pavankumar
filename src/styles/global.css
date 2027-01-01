@@ -155,16 +155,26 @@
 .nb-shelf-row {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
   padding: 18px 10px 0;
+}
+
+@media (min-width: 640px) {
+  .nb-shelf-row {
+    justify-content: center;
+  }
 }
 
 .nb-book-spine {
   position: relative;
   flex: 0 0 auto;
-  width: 58px;
+  scroll-snap-align: center;
+  width: 52px;
+  max-height: 155px;
   border-radius: 6px 6px 2px 2px;
   border: 2px solid #141413;
   overflow: hidden;
@@ -172,6 +182,13 @@
   box-shadow: 3px 0px 0px rgba(20, 20, 19, 0.22);
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .nb-book-spine {
+    width: 58px;
+    max-height: none;
+  }
 }
 
 .nb-book-spine img {

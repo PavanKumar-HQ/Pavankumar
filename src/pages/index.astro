@@ -283,8 +283,8 @@ const featuredMoments = MOMENTS.slice(0, 4);
         </h2>
         <p class="text-sm text-[#4A4455] mt-1">Workshops, campus meetups &amp; hackathon reels</p>
       </div>
-      <a href="/moments" class="nb-pill nb-pill-hover bg-[#141413] text-[#FAF6ED] px-4 py-2 text-xs font-extrabold uppercase tracking-wider shrink-0">
-        View full archive →
+      <a href="/moments" class="nb-pill nb-pill-hover bg-[#3B52E5] text-[#FAF6ED] px-4 py-2 text-xs font-extrabold uppercase tracking-wider shrink-0">
+        Open Photo Passport →
       </a>
     </div>
 
@@ -311,20 +311,21 @@ const featuredMoments = MOMENTS.slice(0, 4);
         </a>
       )}
 
-      <div class="lg:col-span-5 flex flex-col gap-5 justify-between">
+      <div class="lg:col-span-5 flex flex-col gap-3.5 sm:gap-5 justify-between">
         {featuredMoments.slice(1, 3).map((m) => (
-          <a href="/moments" class="nb-card nb-card-hover group rounded-3xl p-4 bg-white flex flex-col sm:flex-row gap-4 items-stretch flex-1">
-            <div class="relative sm:w-40 shrink-0 rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] sm:aspect-auto bg-[#FAF6ED]">
+          <a href="/moments" class="nb-card nb-card-hover group rounded-2xl sm:rounded-3xl p-3 sm:p-4 bg-white flex flex-row gap-3.5 sm:gap-4 items-stretch flex-1">
+            <div class="relative w-24 sm:w-40 shrink-0 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-[#141413] aspect-square sm:aspect-auto bg-[#FAF6ED]">
               <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-              <span class={`absolute top-2.5 left-2.5 rounded-full border border-[#141413] ${m.bg} px-2 py-0.5 text-[9px] font-extrabold uppercase text-[#141413]`}>{m.tag}</span>
+              <span class={`hidden sm:inline-block absolute top-2.5 left-2.5 rounded-full border border-[#141413] ${m.bg} px-2 py-0.5 text-[9px] font-extrabold uppercase text-[#141413]`}>{m.tag}</span>
             </div>
-            <div class="flex flex-col justify-between gap-3 flex-1 min-w-0">
+            <div class="flex flex-col justify-between gap-2 flex-1 min-w-0">
               <div>
-                <h3 class="font-serif text-lg sm:text-xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h3>
-                <p class="text-xs text-[#4A4455] mt-1 line-clamp-2 leading-relaxed">{m.done}</p>
+                <span class={`sm:hidden inline-block rounded-full border border-[#141413] ${m.bg} px-2 py-0.5 text-[9px] font-extrabold uppercase text-[#141413] mb-1`}>{m.tag}</span>
+                <h3 class="font-serif text-base sm:text-xl font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">{m.title}</h3>
+                <p class="text-xs text-[#4A4455] mt-1 line-clamp-2 leading-relaxed hidden sm:block">{m.done}</p>
               </div>
               <div class="flex justify-end">
-                <span class="nb-pill nb-pill-hover bg-[#FAF6ED] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
+                <span class="nb-pill nb-pill-hover bg-[#FAF6ED] px-3 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">
                   Inspect →
                 </span>
               </div>
@@ -334,13 +335,13 @@ const featuredMoments = MOMENTS.slice(0, 4);
       </div>
     </div>
 
-    <!-- Horizontal Reels Marquee -->
-    <div class="relative w-full overflow-x-auto md:overflow-hidden py-2">
-      <div class="nb-reel-track flex w-max gap-5 px-5 sm:px-8">
-        {[...MOMENTS, ...MOMENTS].map((m) => (
+    <!-- Horizontal Reels: Smooth Touch Snap on Mobile, Auto-Marquee on Desktop -->
+    <div class="relative w-full overflow-x-auto md:overflow-hidden py-2 snap-x snap-mandatory md:snap-none no-scrollbar">
+      <div class="nb-reel-track flex w-max gap-4 sm:gap-5 px-5 sm:px-8">
+        {[...MOMENTS, ...MOMENTS].map((m, idx) => (
           <a
             href="/moments"
-            class="group w-[250px] sm:w-[290px] shrink-0 rounded-2xl bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] hover:-translate-y-1 hover:shadow-[6px_6px_0px_#141413] transition-all overflow-hidden flex flex-col"
+            class={`group w-[72vw] max-w-[260px] sm:w-[290px] sm:max-w-none shrink-0 snap-start rounded-2xl bg-white border-2 border-[#141413] shadow-[4px_4px_0px_#141413] hover:-translate-y-1 hover:shadow-[6px_6px_0px_#141413] transition-all overflow-hidden flex flex-col ${idx >= MOMENTS.length ? 'hidden md:flex' : ''}`}
           >
             <div class={`h-2 w-full ${m.bg} border-b-2 border-[#141413]`}></div>
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF6ED]">
@@ -352,11 +353,11 @@ const featuredMoments = MOMENTS.slice(0, 4);
                 decoding="async"
               />
             </div>
-            <div class="px-4 py-3 flex items-center justify-between gap-3 bg-white border-t-2 border-[#141413] flex-1">
-              <h3 class="font-serif text-[15px] font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">
+            <div class="px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-between gap-2.5 bg-white border-t-2 border-[#141413] flex-1">
+              <h3 class="font-serif text-sm sm:text-[15px] font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">
                 {m.title}
               </h3>
-              <span class={`shrink-0 rounded-full border border-[#141413] ${m.bg} px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#141413]`}>
+              <span class={`shrink-0 rounded-full border border-[#141413] ${m.bg} px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#141413]`}>
                 {m.tag}
               </span>
             </div>
@@ -370,11 +371,13 @@ const featuredMoments = MOMENTS.slice(0, 4);
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
       }
-      .nb-reel-track {
-        animation: nb-reel-scroll 52s linear infinite;
-      }
-      .nb-reel-track:hover {
-        animation-play-state: paused;
+      @media (min-width: 768px) {
+        .nb-reel-track {
+          animation: nb-reel-scroll 52s linear infinite;
+        }
+        .nb-reel-track:hover {
+          animation-play-state: paused;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .nb-reel-track {
@@ -453,13 +456,16 @@ const featuredMoments = MOMENTS.slice(0, 4);
   </section>
 
   <!-- 10. BOOKSHELF -->
-  <section id="shelf" class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 py-14 md:py-16 space-y-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Bookshelf</h2>
+  <section id="shelf" class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8 py-10 sm:py-14 md:py-16 space-y-4 sm:space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Bookshelf</h2>
+        <p class="text-[11px] font-bold text-[#4A4455] sm:hidden mt-0.5">Swipe &amp; tap a spine →</p>
+      </div>
       <a href="/about" class="nb-pill nb-pill-hover bg-white px-4 py-2 text-xs font-extrabold text-[#141413]">About &amp; GitHub →</a>
     </div>
 
-    <div class="nb-card rounded-3xl p-6 sm:p-9 pb-7">
+    <div class="nb-card rounded-3xl p-4 sm:p-9 pb-6 sm:pb-7">
       <div class="nb-shelf-row no-scrollbar">
         {BOOKS.map((b, idx) => (
           <button
@@ -510,12 +516,12 @@ const featuredMoments = MOMENTS.slice(0, 4);
         </div>
       </div>
 
-      <div class="lg:col-span-8 space-y-5">
+      <div class="lg:col-span-8 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-5 px-5 sm:mx-0 sm:px-0 lg:block lg:space-y-5 lg:overflow-visible lg:pb-0 no-scrollbar">
         {JOURNEY.map((ch, idx) => (
-          <div class="flex items-stretch gap-3 sm:gap-5">
-            <!-- Dedicated Timeline Rail Column -->
-            <div class="relative flex flex-col items-center w-9 sm:w-11 shrink-0 pt-5">
-              <span class={`relative z-10 inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full ${ch.bg} border-2 border-[#141413] shadow-[2px_2px_0px_#141413] text-xs font-extrabold text-[#141413]`}>
+          <div class="flex items-stretch gap-3 sm:gap-5 w-[82vw] max-w-[330px] sm:w-auto sm:max-w-none shrink-0 snap-start lg:w-full">
+            <!-- Dedicated Timeline Rail Column (Desktop) -->
+            <div class="relative hidden lg:flex flex-col items-center w-11 shrink-0 pt-5">
+              <span class={`relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full ${ch.bg} border-2 border-[#141413] shadow-[2px_2px_0px_#141413] text-xs font-extrabold text-[#141413]`}>
                 0{idx + 1}
               </span>
               {idx < JOURNEY.length - 1 && (
@@ -524,17 +530,17 @@ const featuredMoments = MOMENTS.slice(0, 4);
             </div>
 
             <!-- Milestone Card -->
-            <a href="/journey" class="nb-card nb-card-hover flex-1 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href="/journey" class="nb-card nb-card-hover flex-1 rounded-2xl p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
               <div class="w-full sm:w-44 h-28 rounded-xl overflow-hidden border-2 border-[#141413] shrink-0">
                 <img src={ch.image} alt={ch.title} class="w-full h-full object-cover" loading="lazy" />
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <span class={`inline-block rounded-full border border-[#141413] ${ch.bg} px-2.5 py-0.5 text-[10px] font-extrabold text-[#141413]`}>{ch.period}</span>
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">{ch.theme}</span>
+                  <span class={`inline-block rounded-full border border-[#141413] ${ch.bg} px-2.5 py-0.5 text-[10px] font-extrabold text-[#141413] whitespace-nowrap`}>{ch.period}</span>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455] truncate">{ch.theme}</span>
                 </div>
-                <h3 class="text-base font-bold text-[#141413]">{ch.title}</h3>
-                <p class="text-xs sm:text-sm text-[#4A4455] mt-1 leading-relaxed">{ch.summary}</p>
+                <h3 class="text-sm sm:text-base font-bold text-[#141413]">{ch.title}</h3>
+                <p class="text-xs sm:text-sm text-[#4A4455] mt-1 leading-relaxed line-clamp-3 sm:line-clamp-none">{ch.summary}</p>
               </div>
             </a>
           </div>

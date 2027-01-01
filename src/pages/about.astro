@@ -9,7 +9,7 @@ import {
 } from '../data/site';
 ---
 <BaseLayout title="About — Pavan Kumar S." active="about">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-28 pb-24 space-y-16">
+  <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-24 sm:pt-28 pb-16 sm:pb-24 space-y-10 sm:space-y-16">
     <!-- 1. PEEKING MASCOTS + GREETING CARD -->
     <section class="pt-4">
       <div class="relative max-w-4xl mx-auto">
@@ -57,40 +57,43 @@ import {
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
         {EDUCATION.map((ed) => (
-          <div class="nb-card rounded-2xl p-5 flex flex-col justify-between gap-3">
-            <div class="flex items-start justify-between gap-3">
-              <div class={`h-12 w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
+          <div class="nb-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class={`h-10 w-12 sm:h-12 sm:w-14 rounded-xl ${ed.accent} border-2 border-[#141413] p-1.5 flex items-center justify-center shrink-0`}>
                 <img src={ed.logo} alt={ed.school} class="h-full w-full object-contain" />
               </div>
-              <span class={`rounded-full border border-[#141413] ${ed.accent} px-3 py-0.5 text-[11px] font-extrabold text-[#141413] shrink-0`}>{ed.period}</span>
+              <span class={`rounded-full border border-[#141413] ${ed.accent} px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#141413] whitespace-nowrap shrink-0`}>{ed.period}</span>
             </div>
             <div>
-              <h3 class="text-base font-bold text-[#141413] leading-snug">{ed.school}</h3>
-              <p class="text-xs sm:text-sm text-[#4A4455] mt-1 leading-snug">{ed.degree}</p>
+              <h3 class="text-sm sm:text-base font-bold text-[#141413] leading-snug">{ed.school}</h3>
+              <p class="text-xs sm:text-sm text-[#4A4455] mt-0.5 leading-snug">{ed.degree}</p>
             </div>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- 3. CERTIFICATES (3-Column Framed Gallery — Distinct from Education & Internships) -->
-    <section id="certificates" class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
+    <!-- 3. CERTIFICATES (Swipeable on Mobile, 3-Column Framed Gallery on Desktop) -->
+    <section id="certificates" class="space-y-3 sm:space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Certificates</h2>
-        <span class="text-xs font-bold text-[#4A4455]">Tap any certificate to inspect</span>
+        <span class="text-[11px] sm:text-xs font-bold text-[#4A4455]">
+          <span class="sm:hidden">Swipe &amp; tap to inspect →</span>
+          <span class="hidden sm:inline">Tap any certificate to inspect</span>
+        </span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-5 no-scrollbar">
         {CERTIFICATES.map((c) => (
-          <div class="nb-card nb-card-hover rounded-2xl p-3 flex flex-col justify-between gap-3 bg-[#FFF8EA]">
-            <button type="button" class="nb-cert-open text-left cursor-pointer group space-y-3" data-csrc={c.image} data-ctitle={c.title} data-curl={c.url}>
+          <div class="nb-card nb-card-hover w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-start rounded-2xl p-3 flex flex-col justify-between gap-2.5 bg-[#FFF8EA]">
+            <button type="button" class="nb-cert-open text-left cursor-pointer group space-y-2.5" data-csrc={c.image} data-ctitle={c.title} data-curl={c.url}>
               <div class="aspect-[4/3] w-full rounded-xl overflow-hidden border-2 border-[#141413] bg-white p-2 flex items-center justify-center">
                 <img src={c.image} alt={c.title} loading="lazy" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300" />
               </div>
               <div class="px-1">
-                <p class="text-sm font-bold text-[#141413] leading-snug group-hover:underline">{c.title}</p>
-                <p class="text-[11px] font-medium text-[#4A4455] mt-1">{c.issuer} · {c.meta}</p>
+                <p class="text-sm font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">{c.title}</p>
+                <p class="text-[11px] font-medium text-[#4A4455] mt-1 truncate">{c.issuer} · {c.meta}</p>
               </div>
             </button>
             <div class="px-1 pt-2 border-t border-[#141413]/15 flex items-center justify-between">
@@ -148,9 +151,12 @@ import {
     </section>
 
     <!-- 5. BOOKSHELF -->
-    <section class="space-y-4">
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Bookshelf</h2>
-      <div class="nb-card rounded-3xl p-6 sm:p-9 pb-7">
+    <section class="space-y-3 sm:space-y-4">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#141413]">Bookshelf</h2>
+        <span class="text-[11px] font-bold text-[#4A4455] sm:hidden">Swipe &amp; tap a spine →</span>
+      </div>
+      <div class="nb-card rounded-3xl p-4 sm:p-9 pb-6 sm:pb-7">
         <div class="nb-shelf-row no-scrollbar">
           {BOOKS.map((b, idx) => (
             <button

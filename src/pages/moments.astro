@@ -11,98 +11,139 @@ const filters = [
   { key: 'education', label: 'Education' },
 ];
 ---
-<BaseLayout title="Photos & Workshop Archive — Pavan Kumar S." active="media">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-24 space-y-10">
-    <section class="pb-8 border-b-2 border-[#141413] space-y-4">
-      <a href="/" class="nb-pill nb-pill-hover bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#141413] w-fit">← Back to Home</a>
-      <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-[#141413] pt-2">
-        Photos &amp; Workshop Archive
-      </h1>
-      <p class="text-base sm:text-lg text-[#4A4455] max-w-2xl">
-        Every classroom session, product sprint, hackathon, and campus meetup across Bengaluru — click any frame for the full story.
-      </p>
-      <div class="flex flex-wrap gap-2 pt-2" id="nb-moments-filters">
+<BaseLayout title="Photo Passport — Pavan Kumar S." active="media">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Permanent+Marker&display=swap" />
+
+  <div class="photo-passport-mat relative min-h-screen w-full pt-24 pb-16 px-3 sm:px-6 md:px-8 overflow-hidden flex flex-col items-center justify-center">
+    <!-- Green Cutting Mat Grid + Ruler Marks -->
+    <div aria-hidden="true" class="mat-grid pointer-events-none absolute inset-0 z-0"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed bottom-0 left-0 right-0 h-5 z-0 hidden md:flex items-start justify-between px-8 border-t border-white/25 font-mono text-[9px] text-white/45 select-none">
+      {Array.from({ length: 20 }, (_, i) => (
+        <span class="relative pt-0.5">
+          <span class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-1.5 bg-white/35"></span>
+          {i + 1}
+        </span>
+      ))}
+    </div>
+
+    <!-- Soft Botanical Leaf Shadows -->
+    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full z-30 opacity-90" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="momLeafBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
+      </defs>
+      <g filter="url(#momLeafBlur)" fill="#0B1B10" opacity="0.2">
+        <ellipse cx="220" cy="220" rx="150" ry="52" transform="rotate(-32 220 220)" />
+        <ellipse cx="380" cy="310" rx="120" ry="42" transform="rotate(-18 380 310)" />
+        <ellipse cx="1180" cy="200" rx="170" ry="56" transform="rotate(26 1180 200)" />
+        <ellipse cx="1060" cy="580" rx="165" ry="55" transform="rotate(-24 1060 580)" />
+      </g>
+    </svg>
+
+    <div class="relative z-20 w-full max-w-5xl">
+      <!-- Top Controls: Spread Counter + Prev / Next -->
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 rounded-full bg-[#FAF6ED]/95 border-2 border-[#141413] px-3.5 py-1 shadow-[3px_3px_0px_#141413]">
+          <span class="w-2 h-2 rounded-full bg-[#3B52E5] border border-[#141413]"></span>
+          <span class="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-[#141413]">Photo Scrapbook · 2-Page View</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="pp-mom-prev" type="button" class="rounded-full bg-[#FAF6ED] border-2 border-[#141413] px-3.5 py-1 text-xs font-extrabold text-[#141413] shadow-[2px_2px_0px_#141413] hover:-translate-y-0.5 transition-transform cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            ← Prev
+          </button>
+          <span id="pp-mom-counter" class="rounded-full bg-[#141413] text-[#FAF6ED] px-3 py-1 font-mono text-[11px] font-bold tracking-wider">
+            01 / 01
+          </span>
+          <button id="pp-mom-next" type="button" class="rounded-full bg-[#FBBF24] border-2 border-[#141413] px-3.5 py-1 text-xs font-extrabold text-[#141413] shadow-[2px_2px_0px_#141413] hover:-translate-y-0.5 transition-transform cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Peeking Category Bookmark Tabs -->
+      <div class="flex overflow-x-auto no-scrollbar items-end gap-1.5 pl-4 sm:pl-10 -mb-1 relative z-10" id="nb-moments-filters">
         {filters.map((f, idx) => (
           <button
             type="button"
-            class={`nb-mom-filter nb-pill nb-pill-hover px-4 py-1.5 text-xs font-extrabold cursor-pointer ${idx === 0 ? 'bg-[#FBBF24] text-[#141413]' : 'bg-white text-[#141413]'}`}
+            class={`nb-mom-filter shrink-0 whitespace-nowrap rounded-t-lg border-2 border-b-0 border-[#132678] px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider transition-transform hover:-translate-y-0.5 cursor-pointer ${idx === 0 ? 'bg-[#FBBF24] text-[#141413]' : 'bg-[#FAF6ED] text-[#141413]/85'}`}
             data-filter={f.key}
           >
             {f.label}
           </button>
         ))}
       </div>
-    </section>
 
-    <!-- Varied 12-Column Editorial Session Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-6" id="nb-moments-grid">
-      {MOMENTS.map((m, idx) => {
-        const isSpotlight = idx === 0;
-        const spanClass = isSpotlight
-          ? 'md:col-span-12'
-          : idx % 5 === 1 || idx % 5 === 2
-            ? 'md:col-span-6'
-            : 'md:col-span-4';
+      <!-- Cobalt-Blue Leatherette Passport Cover -->
+      <div class="rounded-[22px] sm:rounded-[28px] p-1.5 sm:p-2 bg-[#1D39A8] shadow-[0_26px_55px_rgba(8,16,28,0.5),0_6px_16px_rgba(8,16,28,0.32)] border border-[#132678]">
+        <!-- Warm Cream 2-Page Spread -->
+        <div class="relative rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#F4F0E6] paper-grain">
+          <!-- Center Gutter Spine Shadow (Desktop 2-Page View) -->
+          <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-12 z-20 spine-gutter"></div>
+          <div aria-hidden="true" class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] z-20 bg-[#1D39A8]/70"></div>
 
-        return isSpotlight ? (
-          <article
-            class={`nb-mom-card nb-card nb-card-hover group relative rounded-3xl p-5 sm:p-6 bg-[#FFF8EA] cursor-pointer ${spanClass} grid grid-cols-1 lg:grid-cols-12 gap-6 items-center`}
-            data-cat={m.cat}
-            data-title={m.title}
-            data-tag={m.tag}
-            data-src={m.src}
-            data-done={m.done}
-            data-outcome={m.outcome}
-          >
-            <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
-              <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-              <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{m.tag}</span>
-            </div>
-            <div class="lg:col-span-5 flex flex-col justify-between gap-4 h-full py-1">
-              <div class="space-y-2.5">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C]">Featured Field Record</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h2>
-                <p class="text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
+          <!-- Vertical Edge Tab -->
+          <div aria-hidden="true" class="hidden lg:flex pointer-events-none absolute right-2 top-8 z-20 select-none opacity-40 font-mono text-[10px] tracking-[0.26em] text-[#141413]" style="writing-mode: vertical-rl;">
+            B L R · S C R A P B O O K
+          </div>
+
+          <!-- 2-Page Container (Populated dynamically per spread & filter) -->
+          <div id="pp-mom-spread" class="grid grid-cols-1 md:grid-cols-2 min-h-[520px] md:h-[550px]">
+            <!-- Left Page -->
+            <div class="relative p-5 sm:p-7 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#141413]/10">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span id="pp-mom-badge" class="inline-flex items-center justify-center rounded-full bg-[#141413] text-[#FAF6ED] px-2.5 py-0.5 font-mono text-[9px] font-bold">PAGE 01</span>
+                    <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-[#4A4455]">Photo Scrapbook</span>
+                  </div>
+                  <h1 id="pp-mom-heading" class="pp-display text-3xl sm:text-4xl text-[#3B52E5] tracking-tight uppercase leading-none" style="text-shadow: 2px 2px 0px #F06262;">
+                    FIELD ARCHIVE
+                  </h1>
+                </div>
+                <div class="border-2 border-[#141413]/75 rounded-sm px-2.5 py-1 text-center -rotate-3 select-none opacity-80 shrink-0">
+                  <p class="font-mono text-[6.5px] tracking-[0.18em] uppercase text-[#141413]">BENGALURU</p>
+                  <p class="pp-display text-sm text-[#141413] leading-none">VERIFIED</p>
+                </div>
               </div>
-              <div class="pt-3 border-t border-[#141413]/15 flex items-center justify-between gap-3">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Bengaluru</span>
-                <span class="nb-pill nb-pill-hover bg-[#FBBF24] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">Open Story →</span>
+
+              <div id="pp-mom-left" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 my-3 flex-1 items-center"></div>
+
+              <p class="font-mono text-[9px] tracking-[0.14em] uppercase text-[#4A4455]">
+                Tap any taped print to inspect full story
+              </p>
+            </div>
+
+            <!-- Right Page -->
+            <div class="relative p-5 sm:p-7 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-[#4A4455]">Scrapbook · Field Prints</span>
+                <span id="pp-mom-sub" class="pp-marker text-sm text-[#E06D6D] -rotate-2">Bengaluru Memories</span>
+              </div>
+
+              <div id="pp-mom-right" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-4 my-3 flex-1 items-center"></div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-dashed border-[#141413]/15">
+                <span class="font-mono text-[9px] tracking-[0.14em] uppercase text-[#4A4455]">Pavan Kumar S.</span>
+                <span class="font-mono text-[9px] font-bold text-[#3B52E5]">← / → Flip Pages</span>
               </div>
             </div>
-          </article>
-        ) : (
-          <article
-            class={`nb-mom-card nb-card nb-card-hover group relative rounded-3xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-4 h-full ${spanClass}`}
-            data-cat={m.cat}
-            data-title={m.title}
-            data-tag={m.tag}
-            data-src={m.src}
-            data-done={m.done}
-            data-outcome={m.outcome}
-          >
-            <div class="space-y-4">
-              <div class="relative rounded-2xl overflow-hidden border-2 border-[#141413] aspect-[16/10] bg-[#FAF6ED]">
-                <img src={m.src} alt={m.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <span class={`absolute top-3 left-3 rounded-full border-2 border-[#141413] ${m.bg} px-3 py-0.5 text-[10px] font-extrabold uppercase text-[#141413] shadow-[2px_2px_0px_#141413]`}>{m.tag}</span>
-              </div>
-              <div class="px-1 space-y-1.5">
-                <h2 class="font-serif text-xl font-bold text-[#141413] leading-snug group-hover:underline">{m.title}</h2>
-                <p class="text-xs sm:text-sm text-[#4A4455] leading-relaxed">{m.done}</p>
-              </div>
-            </div>
-            <div class="px-1 pt-3 border-t border-[#141413]/15 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4A4455]">Bengaluru</span>
-              <span class="nb-pill nb-pill-hover bg-[#FAF6ED] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#141413]">Open Story →</span>
-            </div>
-          </article>
-        );
-      })}
-    </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Page Pills -->
+      <nav id="pp-mom-dots" aria-label="Scrapbook Pages" class="mt-4 flex flex-wrap items-center justify-center gap-2"></nav>
+    </div>
   </div>
+
+  <!-- Hidden Source Data for Client Pagination -->
+  <script id="pp-mom-data" type="application/json" set:html={JSON.stringify(MOMENTS)}></script>
 
   <!-- Moment Lightbox -->
   <div id="nb-mom-modal" class="hidden fixed inset-0 z-[120] bg-[#141413]/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="nb-card nb-card-lg max-w-3xl w-full rounded-3xl overflow-hidden bg-white grid grid-cols-1 md:grid-cols-2">
+    <div class="nb-card nb-card-lg max-w-3xl w-full rounded-3xl overflow-hidden bg-[#F4F0E6] grid grid-cols-1 md:grid-cols-2">
       <div class="bg-[#141413] min-h-[240px]">
         <img id="nb-mm-img" src="" alt="" class="w-full h-full object-cover" />
       </div>
@@ -114,11 +155,11 @@ const filters = [
           </div>
           <h3 id="nb-mm-title" class="font-serif text-2xl font-bold text-[#141413]">Title</h3>
           <div>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A4455]">What was done</p>
+            <p class="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#4A4455]">What was done</p>
             <p id="nb-mm-done" class="text-sm text-[#141413] mt-1 leading-relaxed"></p>
           </div>
-          <div class="rounded-xl border-2 border-[#141413] bg-[#FFF8EA] p-3">
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#0F766E]">Outcome</p>
+          <div class="rounded-xl border-2 border-[#141413] bg-white p-3">
+            <p class="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#0F766E]">Outcome</p>
             <p id="nb-mm-out" class="text-sm text-[#141413] mt-1 leading-relaxed"></p>
           </div>
         </div>
@@ -126,22 +167,66 @@ const filters = [
     </div>
   </div>
 
+  <style>
+    .pp-display {
+      font-family: 'Anton', Impact, sans-serif;
+    }
+    .pp-marker {
+      font-family: 'Permanent Marker', cursive;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .photo-passport-mat {
+      background-color: #467A56;
+      background-image: radial-gradient(circle at 48% 35%, rgba(132, 196, 146, 0.35), rgba(32, 64, 44, 0.65));
+    }
+    .mat-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(20, 20, 19, 0.035) 1px, transparent 0);
+      background-size: 9px 9px;
+    }
+    .spine-gutter {
+      background: linear-gradient(
+        to right,
+        rgba(20, 20, 19, 0) 0%,
+        rgba(20, 20, 19, 0.08) 42%,
+        rgba(20, 20, 19, 0.16) 50%,
+        rgba(20, 20, 19, 0.08) 58%,
+        rgba(20, 20, 19, 0) 100%
+      );
+    }
+    .scrap-flip {
+      animation: scrapFlip 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes scrapFlip {
+      from { opacity: 0; transform: perspective(1200px) rotateY(-3deg) scale(0.99); }
+      to { opacity: 1; transform: perspective(1200px) rotateY(0deg) scale(1); }
+    }
+  </style>
+
   <script is:inline>
     (function () {
-      const filters = document.querySelectorAll('.nb-mom-filter');
-      const cards = document.querySelectorAll('.nb-mom-card');
-      filters.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const f = btn.getAttribute('data-filter');
-          filters.forEach((b) => { b.classList.remove('bg-[#FBBF24]'); b.classList.add('bg-white'); });
-          btn.classList.remove('bg-white');
-          btn.classList.add('bg-[#FBBF24]');
-          cards.forEach((c) => {
-            const cat = c.getAttribute('data-cat') || '';
-            c.style.display = f === 'all' || cat.includes(f || '') ? '' : 'none';
-          });
-        });
-      });
+      const rawData = document.getElementById('pp-mom-data')?.textContent || '[]';
+      const allMoments = JSON.parse(rawData);
+
+      const leftEl = document.getElementById('pp-mom-left');
+      const rightEl = document.getElementById('pp-mom-right');
+      const spreadEl = document.getElementById('pp-mom-spread');
+      const prevBtn = document.getElementById('pp-mom-prev');
+      const nextBtn = document.getElementById('pp-mom-next');
+      const counterEl = document.getElementById('pp-mom-counter');
+      const badgeEl = document.getElementById('pp-mom-badge');
+      const headingEl = document.getElementById('pp-mom-heading');
+      const dotsEl = document.getElementById('pp-mom-dots');
+      const filterBtns = Array.from(document.querySelectorAll('.nb-mom-filter'));
 
       const modal = document.getElementById('nb-mom-modal');
       const mImg = document.getElementById('nb-mm-img');
@@ -150,18 +235,137 @@ const filters = [
       const mDone = document.getElementById('nb-mm-done');
       const mOut = document.getElementById('nb-mm-out');
 
-      cards.forEach((c) => {
-        c.addEventListener('click', () => {
-          if (mImg) mImg.src = c.getAttribute('data-src') || '';
-          if (mTag) mTag.textContent = c.getAttribute('data-tag') || '';
-          if (mTitle) mTitle.textContent = c.getAttribute('data-title') || '';
-          if (mDone) mDone.textContent = c.getAttribute('data-done') || '';
-          if (mOut) mOut.textContent = c.getAttribute('data-outcome') || '';
+      let activeFilter = 'all';
+      let currentSpread = 0;
+
+      const headings = {
+        all: 'FIELD ARCHIVE',
+        brandex: 'BRANDEX PRINTS',
+        geniusphere: 'GENIUSPHERE',
+        varsity: 'VARSITY TRIBE',
+        volunteering: 'HACKATHONS',
+        education: 'CAMPUS & STUDY',
+      };
+
+      function createPrintCard(m, idx, isLeft) {
+        const rot = idx % 2 === 0 ? (isLeft ? '-rotate-1' : 'rotate-1') : (isLeft ? 'rotate-1' : '-rotate-1');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `group relative w-full text-left bg-white rounded-xl border-2 border-[#141413] shadow-[4px_4px_0px_#141413] hover:shadow-[6px_6px_0px_#141413] hover:rotate-0 hover:-translate-y-0.5 transition-all duration-200 p-2.5 sm:p-3 flex items-center gap-3.5 cursor-pointer ${rot}`;
+        btn.innerHTML = `
+          <span class="nb-tape -top-2.5 left-1/2 -translate-x-1/2 scale-75" aria-hidden="true"></span>
+          <div class="w-24 sm:w-28 h-20 sm:h-24 shrink-0 rounded-lg overflow-hidden border-2 border-[#141413] bg-[#FAF6ED]">
+            <img src="${m.src}" alt="${m.title.replace(/"/g, '&quot;')}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <span class="inline-block rounded-sm border border-dotted border-[#141413] ${m.bg} px-2 py-0.5 font-mono text-[8.5px] font-bold uppercase text-[#141413] mb-1">${m.tag}</span>
+            <h2 class="font-serif text-sm sm:text-base font-bold text-[#141413] leading-snug line-clamp-2 group-hover:underline">${m.title}</h2>
+            <p class="text-[11px] text-[#4A4455] line-clamp-2 mt-0.5 leading-snug">${m.done}</p>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          if (mImg) mImg.src = m.src || '';
+          if (mTag) mTag.textContent = m.tag || '';
+          if (mTitle) mTitle.textContent = m.title || '';
+          if (mDone) mDone.textContent = m.done || '';
+          if (mOut) mOut.textContent = m.outcome || '';
           modal?.classList.remove('hidden');
         });
+        return btn;
+      }
+
+      function renderSpread() {
+        const list = activeFilter === 'all'
+          ? allMoments
+          : allMoments.filter((m) => (m.cat || '').includes(activeFilter));
+
+        const perSpread = 4;
+        const totalSpreads = Math.max(1, Math.ceil(list.length / perSpread));
+        currentSpread = Math.max(0, Math.min(totalSpreads - 1, currentSpread));
+
+        const slice = list.slice(currentSpread * perSpread, currentSpread * perSpread + perSpread);
+        const leftItems = slice.slice(0, 2);
+        const rightItems = slice.slice(2, 4);
+
+        if (leftEl) {
+          leftEl.innerHTML = '';
+          leftItems.forEach((m, i) => leftEl.appendChild(createPrintCard(m, i, true)));
+        }
+
+        if (rightEl) {
+          rightEl.innerHTML = '';
+          if (rightItems.length > 0) {
+            rightItems.forEach((m, i) => rightEl.appendChild(createPrintCard(m, i, false)));
+          } else {
+            const note = document.createElement('div');
+            note.className = 'rounded-2xl border-2 border-dashed border-[#141413]/25 bg-[#FAF6ED]/70 p-6 text-center space-y-2';
+            note.innerHTML = `
+              <p class="pp-marker text-2xl text-[#3B52E5] -rotate-2">End of Chapter</p>
+              <p class="font-serif text-sm text-[#4A4455]">Switch tabs above or flip back to browse more field prints.</p>
+            `;
+            rightEl.appendChild(note);
+          }
+        }
+
+        if (badgeEl) badgeEl.textContent = 'SPREAD 0' + (currentSpread + 1);
+        if (headingEl) headingEl.textContent = headings[activeFilter] || 'FIELD ARCHIVE';
+        if (counterEl) counterEl.textContent = '0' + (currentSpread + 1) + ' / 0' + totalSpreads;
+        if (prevBtn) prevBtn.disabled = currentSpread === 0;
+        if (nextBtn) nextBtn.disabled = currentSpread === totalSpreads - 1;
+
+        if (dotsEl) {
+          dotsEl.innerHTML = '';
+          for (let i = 0; i < totalSpreads; i++) {
+            const d = document.createElement('button');
+            d.type = 'button';
+            d.textContent = 'Spread 0' + (i + 1);
+            d.className = `rounded-full border-2 border-[#141413] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider shadow-[2px_2px_0px_#141413] cursor-pointer transition-transform hover:-translate-y-0.5 ${i === currentSpread ? 'bg-[#FBBF24] text-[#141413]' : 'bg-white/95 text-[#141413]'}`;
+            d.addEventListener('click', () => {
+              currentSpread = i;
+              renderSpread();
+            });
+            dotsEl.appendChild(d);
+          }
+        }
+
+        if (spreadEl) {
+          spreadEl.classList.remove('scrap-flip');
+          void spreadEl.offsetWidth;
+          spreadEl.classList.add('scrap-flip');
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          currentSpread = 0;
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-[#FBBF24]');
+            b.classList.add('bg-[#FAF6ED]');
+          });
+          btn.classList.remove('bg-[#FAF6ED]');
+          btn.classList.add('bg-[#FBBF24]');
+          renderSpread();
+        });
       });
+
+      prevBtn?.addEventListener('click', () => { currentSpread--; renderSpread(); });
+      nextBtn?.addEventListener('click', () => { currentSpread++; renderSpread(); });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          modal?.classList.add('hidden');
+          return;
+        }
+        if (modal && !modal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') { currentSpread++; renderSpread(); }
+        if (e.key === 'ArrowLeft') { currentSpread--; renderSpread(); }
+      });
+
       document.getElementById('nb-mm-close')?.addEventListener('click', () => modal?.classList.add('hidden'));
       modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      renderSpread();
     })();
   </script>
 </BaseLayout>
